@@ -17,7 +17,7 @@ Cognitive and anthropological analogies are stated strictly as **architectural i
 | Domain | Verified Public Result | Falsification / Confound Exposed |
 |---|---|---|
 | **Anthropology & Folklore** | `Atlas-8` atomics hit `100%` coverage (`275.2 b` MDL) across 8 traditions where `Propp-31` and `Campbell-17` score `0%` on *Kishotenketsu* and *Qasida* (`p = 0.0002`). | Raw `F0` pitch confounded prosody (`75.6%` raw vs `95.33%` speaker-centered); finite-sample hard splits raised MSE `+36.9%`. |
-| **ML Systems (`Qwen3.5-4B`)** | 4-bit NVMe KV-beaming into `5`–`7` full-attention layers reaches **`100.0%` recall** (`32/32` 1-hop; `24/24` 2-hop & 3-hop), **0 fact prefill FLOPs**, **`17.08×` speedup at 2,048 tok** (`142.5` vs `2,433.5 ms`). | Zero-oracle Anti-Hebbian repulsion failed hard overrides (`0.0%` vs `87.5%` verbal) and hurt innocent recall (`95% → 67.5%`). `144 B` bitmask bluff probes fell to `0.502` (chance) once confounds were removed. |
+| **ML Systems (`Qwen3.5-4B`)** | Native CUDA `sm_70`/`sm_89` 0-ULP G1 Sockets (`32/32` sanitizer clean; `tile=128` `-0.0009 bpb`). 4-bit `TOCK` KV hits `100%` (`K=1`, `17.08×` at `2,048` tok) & `49.3%` prose `bpb`. | Self-falsified `TOCK` multi-hop: 1 rival chain dropped `100% → 33–46%` (`K=4` zero-DeltaNet picked Slot 0 `24/24`). Killed `-C` (`0%`) & `144 B` probe (`0.502`). |
 | **Blinded Studies** | 7/8 IR/PoliSci archives (`BRINE-MAPS`) and 4/4 historical 2.5D writing/signing suites remain **cryptographically sealed blind (`0` bits opened)**. | Zero unblinded evaluation metrics appear anywhere in this repository. |
 
 ## Repository Map

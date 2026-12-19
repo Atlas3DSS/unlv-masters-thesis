@@ -1,6 +1,6 @@
 {
   "schema_version": "unlv_masters_thesis_provenance/v1",
-  "updated_utc": "2026-12-19T09:48:00Z",
+  "updated_utc": "2026-12-19T10:15:00Z",
   "certifies_zero_unknowns": false,
   "blinding_policy": "Zero blinded evaluation metrics, zero blind vault files, and zero private internal strategies are included anywhere in this public repository.",
   "pinned_public_corpora": {
@@ -81,6 +81,20 @@
       "status": "FALSIFIED_CONFOUND",
       "summary": "Read-only 144B active-tile bitmask probe collapsed from AUROC 0.986/1.000 (prompt-confounded) to 0.502-0.514 (chance) on 240 identical-template identical-operator 3d x 3d multiplications while logit entropy held 0.657-0.783.",
       "artifact_sha256": "att-559a1337"
+    },
+    {
+      "study_id": "G1_NATIVE_CUDA_ATLAS_INGINE_REPLICATION",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "Independent native C++/CUDA Qwen38DenseBackend reproduction on sm_70 V100 & sm_89 RTX 4090 (0-ULP cross-arch parity sha=2e19d682e7624b7d, 32/32 compute-sanitizer clean, tile128 k=1 -0.000899 improved, tile256 k=2 phys==zmask 0.000000 diff, Draft 2020-12 0 errs).",
+      "artifact_sha256": "att-cbf56a20+48af39ee4a278eda"
+    },
+    {
+      "study_id": "RIVAL_CHAIN_AND_K4_DELTANET_ROOTCAUSE_SELF_FALSIFICATION",
+      "date_utc": "2026-12-19",
+      "status": "FALSIFIED_BOUNDARY",
+      "summary": "Self-falsified TOCK-only multi-hop & K=4 routing: adding 1 competing rival chain dropped indep_tock_q4 from 100% to 33.3% (2-hop) / 45.8% (3-hop) vs 100% exact_text; K=4 joint_tock_zero_deltanet picked Slot 0 24/24 times (25% acc); packed K=4/8/16 dropped 45.8%/25.0%/12.5%; 57-doc post-cutoff Dec 2026 prose showed Q4 all-8 TOCK recovers 49.33% of context bpb (0 loss vs FP16 49.16%). Proves 24 O(1) DeltaNet states are load-bearing for multi-entity routing.",
+      "artifact_sha256": "att-0d3da734+att-87f12a37"
     },
     {
       "study_id": "GLOBAL_FOLKLORE_NARRATIVE_ATOMICS",

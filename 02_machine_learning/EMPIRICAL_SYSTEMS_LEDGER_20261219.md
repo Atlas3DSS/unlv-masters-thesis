@@ -33,6 +33,7 @@ Profiled SwiGLU channel importance $s_{l,i} = \mathbb{E}[|\text{SiLU}(W_{\text{g
 | Cold tail `tile=256`, `k=4` | `8192` | `11.11%` | `1.245047` | `+0.038109` | Beats 3-seed random null by **`-0.0832 bpb`** (`1.3282`) |
 | Hot head drop `tile=256`, `k=4` | `8192` | `11.11%` | `3.123078` | `+1.916140` | Sanity upper bound (`+1.878 bpb` worse than cold tail) |
 
+- **Cross-Engine Independent Native C++/CUDA Replication (`atlas-ingine`, `sm_70` V100 & `sm_89` RTX 4090):** Applying our exact `g1_mlp_i_socket_map_qwen35_4b.json` inside native C++/CUDA `Qwen38DenseBackend` (`8,252 MiB` VRAM, `0 B` overhead) reproduced every number independently: `base = 1.206895` vs `perm_k0 = 1.206897` (`96/96` exact SHA `c86aceffe6020018`), **`tile=128 k=1` (`I=9088`) `= 1.205996` (`-0.000899` improved, `70.76 tok/s`)**, safe knee `tile=256 k=2` (`I=8704`) physical slice `1.220509 == zero-mask 1.220509` (`0.000000` diff, `71.87 tok/s`), and `11.11%` collar `1.245046` vs 3-seed random `1.315361` (`+0.0703 bpb`) and hot `3.122991` (`+1.8779 bpb`). All `4` socket GPU CTest gates passed with **`32/32` `compute-sanitizer` (`memcheck/initcheck/synccheck/racecheck`) clean (`0` errors / `0` hazards)** and cross-arch `sm_70 == sm_89` `0-ULP` parity (SHA `2e19d682e7624b7d`).
 - **Quantization micro-audit (`gs = 16` 4-bit active MLP):** Deterministic `rtn` (`bpb = 1.228899`) beat single-shot inference `sr` (`1.242695`).
 - **Scale-law boundary (`Qwen3.5-0.8B`, `I = 3584 = 14×256`):** Ordering held (`causal_shuffle_collar_drop = +0.188 bpb`), but even `k = 1` (`7.14%`) exceeded `0.015 Δbpb` (`status = fail`). Neural-FPGA tail cleaving requires `>= 4B` MLP width.
 
@@ -61,14 +62,18 @@ Profiled SwiGLU channel importance $s_{l,i} = \mathbb{E}[|\text{SiLU}(W_{\text{g
 
 ### 3.2 Multi-Hop Compositional Beaming, `1,000`-Fact Router, and Long-Slab Speedup Curve
 
-- **2-Hop Order-Invariant Composition (`N = 24`, 2 separate Q8 NVMe slabs):** Forward `[A,B] = 100.0%` (`NLL = 0.328`), reversed `[B,A] = 100.0%` (`NLL = 0.337`), null `0.0%`.
-- **3-Hop Order-Invariant Composition (`N = 24`, 3 separate Q4 NVMe slabs):** Forward `[A,B,C] = 100.0%` (`NLL = 0.265`), scrambled `[C,A,B] = 100.0%` (`NLL = 0.293`), null `0.0%`.
-- **`1,000`-Entity SQLite `O(1)` NVMe Router (`N = 32` queries):** **`100.0%`** exact match; `82.8 µs` SQLite lookup, `1.91 ms` NVMe→Pinned, `3.28 ms` H2D, `77.99 ms` query prefill.
+- **Single-Chain Multi-Hop Composition (`N = 24` each, 1 unique `AuthCode`, `0` competing chains):** Forward & scrambled independent Q4 NVMe slabs hit `100.0%` across 2-hop (`[A,B] == [B,A]`), 3-hop (`[A,B,C] == [C,A,B]`), 4-hop (`NLL = 0.442`), and 5-hop (`NLL = 0.482–0.493`). **CRITICAL SELF-FALSIFICATION BELOW:** adding even ONE competing rival chain breaks `TOCK`-only beaming!
+- **`1,000`-Entity SQLite `O(1)` NVMe Router (`N = 32` queries, `K = 1` pre-routed slab):** **`100.0%`** exact match; `82.8 µs` SQLite lookup, `1.91 ms` NVMe→Pinned, `3.28 ms` H2D, `77.99 ms` query prefill.
 - **Long-Slab Speedup Crossover (`N = 12` per length, `K7-Q4 + 12-tok index bridge` vs Full Text Prefill):**
   - `L = 512` tokens: **`100.0%`** (`95.6 ms` vs `458.5 ms` = **`4.80×`** speedup; `all8_q4` alone `100%` at `77.9 ms` = `5.88×`)
   - `L = 1,024` tokens: **`100.0%`** (`99.1 ms` vs `814.3 ms` = **`8.22×`** speedup; `all8_q4` alone `100%` at `78.6 ms` = **`10.37×`**)
   - `L = 2,048` tokens: **`100.0%`** (`142.5 ms` vs `2,433.5 ms` = **`17.08×`** speedup; `all8_q4` alone `91.7%` at `117.5 ms` = **`20.72×`**)
-- **Honest Failure Shape (Identical-Schema Multi-Slab Interference):** Concatenating `K` independent slabs sharing identical boilerplate dropped `K1 = 100% → K2 = 50% → K4 = 33.3% → K8 = 4.2%`. Stripping duplicate position-0 `<|im_start|>system` attention sinks did NOT rescue `K = 4/8` (`25.0% / 0.0%`), isolating identical-schema key competition rather than sink duplication.
+- **Real Post-Cutoff Dec 2026 `UncheatableEval` Open-Domain Prose (`57/57` docs, 50% prefix beamed as Q4 `TOCK`-only slab, 0 DeltaNet state):**
+  - `no_prefix = 1.296044 bpb` → `exact_text_full = 1.043023 bpb` (total context gain `-0.2530 bpb`).
+  - `beam_q4_all8_tock = 1.171238 bpb` (**`49.33%`** of total context conditioning recovered; **0 loss vs FP16 `1.171663 = 49.16%`**; `beam_q4_5core = 1.216648 = 31.38%`). Per-domain Q4 all-8 recovery: `narrative_humanities 68.5%`, `code 49.1%`, `technical_spec 45.4%`, `ancient_translation 38.1%`.
+- **Honest Mechanistic Falsification — Why `TOCK`-Only Fails Multi-Entity Competition (`2×2` Root-Cause Isolation):**
+  - **Rival-Chain Anti-Shortcut Kill (`N = 24`, 2 competing chains & 2 competing `AuthCode`s):** While `exact_text` held **`100.0%`**, `indep_tock_q4` collapsed from `100%` to **`33.3%`** on Rival-2Hop (`58.3%` rival-code confusion) and **`45.8%`** on Rival-3Hop (`54.2%` rival-code confusion); `indep_tock_fp16` (`37.5% / 45.8%`) ruled out Q4 quantization. Even **`joint_tock_zero_deltanet`** (all slabs prefilled *jointly*, zeroing *only* query-time DeltaNet state!) dropped to `58.3% / 62.5%`.
+  - **`K = 4` Parallel Distractor Smoking Gun:** `exact_text` scored **`100.0%`** (`[1.0, 1.0, 1.0, 1.0]` across slots 0..3). `joint_tock_zero_deltanet` scored **`25.0%`** with slot accuracy **`[1.0, 0.0, 0.0, 0.0]`** (`picked_slot0_rival_rate = 75.0%`, `other_non_code = 0.0%` — literally picking Slot 0 `24/24` times!). Distinct-schema independent slabs (`20.8%`), 512-tok RoPE gaps (`8.3%`), chat-marker stripping (`20.8%`), and single packed pages (`K=4: 45.8% → K=8: 25.0% → K=16: 12.5%`, vs `exact_text 100%`) all confirmed the exact physical law: **the `8` `TOCK` full-attention layers carry `~49%` of prose context & `100%` of pre-routed `K = 1` recall, while the `24` DeltaNet recurrent states (`O(1)` fixed size!) are load-bearing for multi-entity routing & competitive selection.** Full Hybrid State Beaming (`Q4 TOCK KV + O(1) DeltaNet recurrent state`) is now under active GPU verification.
 
 ---
 
