@@ -84,6 +84,6 @@ Four traffic-flow physics primitives were tested against hard baselines (**1 SUR
 
 ### 6.1 Targeted V2 Remakes & Final Standing Survivors (`PVFT-TRAFFIC-REMAKE-V2-01`, `att-ba6dde49`)
 
-- **T2-V2 String-Stability Gain Switch — SURVIVED:** Online contraction check ($\hat{g} < 0.95 	o 	ext{M80}$, $\hat{g} \ge 0.95 	o 	ext{M81}$) solved **`95.75%`** (`100%` good wells, `91.5%` unstable wells) in `5.55` mean steps vs `66.25%` (`7.04` steps) best baseline (**`+29.5 pp`**).
+- **T2-V2 String-Stability Gain Switch — SURVIVED:** Online contraction check ($\hat{g} < 0.95 \to \text{M80}$, $\hat{g} \ge 0.95 \to \text{M81}$) solved **`95.75%`** (`100%` good wells, `91.5%` unstable wells) in `5.55` mean steps vs `66.25%` (`7.04` steps) best baseline (**`+29.5 pp`**).
 - **T3-V2 $O(1)$ VL / N-Gram Hash Headway — SURVIVED on Decode/M81, CONFIRMED OFF on Prefill:** Reached **`100.0%`** of $O(N^2)$ all-pairs (`10.20` modes, `88.33% pass@16`) at **`8.65×`** fewer ops (`13,455` vs `116,343`), while confirming prefill diversity hurts vs hub targeting (`12` vs `25` free kills).
 - **T1-V2 LWR Crest-Deadband Sonar — FALSIFIED (Brine Pool):** Lifted throughput **`+31.2%`** (`74.61` vs `56.88`), p50 (`14.0` vs `83.0`), and cut jams `75.0% -> 7.7%`, but linear `-1` backoff during abrupt `8 -> 3` drops held p99 cut vs `static_util` at `-58.0%` (`2.0 pp` short of `-60%` gate). Parked in Brine Pool pending multiplicative AIMD backoff.
