@@ -1,6 +1,6 @@
 {
   "schema_version": "unlv_masters_thesis_provenance/v1",
-  "updated_utc": "2026-12-19T10:15:00Z",
+  "updated_utc": "2026-12-19T10:33:00Z",
   "certifies_zero_unknowns": false,
   "blinding_policy": "Zero blinded evaluation metrics, zero blind vault files, and zero private internal strategies are included anywhere in this public repository.",
   "pinned_public_corpora": {
@@ -95,6 +95,27 @@
       "status": "FALSIFIED_BOUNDARY",
       "summary": "Self-falsified TOCK-only multi-hop & K=4 routing: adding 1 competing rival chain dropped indep_tock_q4 from 100% to 33.3% (2-hop) / 45.8% (3-hop) vs 100% exact_text; K=4 joint_tock_zero_deltanet picked Slot 0 24/24 times (25% acc); packed K=4/8/16 dropped 45.8%/25.0%/12.5%; 57-doc post-cutoff Dec 2026 prose showed Q4 all-8 TOCK recovers 49.33% of context bpb (0 loss vs FP16 49.16%). Proves 24 O(1) DeltaNet states are load-bearing for multi-entity routing.",
       "artifact_sha256": "att-0d3da734+att-87f12a37"
+    },
+    {
+      "study_id": "FULL_HYBRID_STATE_BEAMING_4B_AND_08B",
+      "date_utc": "2026-12-19",
+      "status": "PASS_WITH_ALGEBRAIC_KILL",
+      "summary": "Qwen3.5-4B (12.75 MB O(1) Q8 GDN + Q4 TOCK KV, 0 prefix FLOPs): 98.90% post-cutoff Dec 2026 prose bpb recovery (vs -42.1% GDN-only, 55.1% TOCK-only); 100.0% (24/24) on Packed K=4/8/16 (4.23x/6.70x/12.23x speedup) & Rival-2/3Hop (2-hop NLL 0.164044 vs exact 0.164048). Replicated at 0.8B (97.36%, 100% K=16). Naive linear GDN state summation falsified (K=4 8.3%-25.0%).",
+      "artifact_sha256": "att-39524e85+att-be724c9b"
+    },
+    {
+      "study_id": "G1_OOD_MULTILINGUAL_IMAGING_AND_BALANCED_HALF_DMA_REMEDY",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "Exposed 4-6x multilingual OOD penalty (+0.0819 bpb at 5.56%) under English-only G1 calibration & imaged shared mid-layer skeleton (L8-23 Jaccard 0.38-0.61) vs domain-local early/late charts (0.058-0.182). Strict 50/50 disjoint balanced 4-domain max calibration cut multilingual penalty 3.54x (+0.0137); Half-DMA L0-7/L24-31 hot-swap beat full-32L swap on 3/4 domains at 50% DMA.",
+      "artifact_sha256": "att-9ebeaecb+att-aa530324"
+    },
+    {
+      "study_id": "GRAPH_ISOMORPHISM_EMPIRICAL_SYMMETRY_BREAKING_AUDIT",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "12 canonical pairs incl. Shrikhande vs 4x4 Rook SRG(16,6,2,2) (zero complexity claims): 1-WL 50% (0% hard non-iso), raw Qwen3.5-4B 66.7%, exact IR+WL+nogood 100% (189 nodes vs 714 unpruned on n<=10), VL-backed Qwen3.5-4B 100%.",
+      "artifact_sha256": "att-9000bc5c"
     },
     {
       "study_id": "GLOBAL_FOLKLORE_NARRATIVE_ATOMICS",
