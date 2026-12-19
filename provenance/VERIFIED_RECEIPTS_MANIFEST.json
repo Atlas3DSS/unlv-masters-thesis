@@ -1,6 +1,6 @@
 {
   "schema_version": "unlv_masters_thesis_provenance/v1",
-  "updated_utc": "2026-12-19T10:33:00Z",
+  "updated_utc": "2026-12-19T10:45:00Z",
   "certifies_zero_unknowns": false,
   "blinding_policy": "Zero blinded evaluation metrics, zero blind vault files, and zero private internal strategies are included anywhere in this public repository.",
   "pinned_public_corpora": {
@@ -116,6 +116,27 @@
       "status": "PASS",
       "summary": "12 canonical pairs incl. Shrikhande vs 4x4 Rook SRG(16,6,2,2) (zero complexity claims): 1-WL 50% (0% hard non-iso), raw Qwen3.5-4B 66.7%, exact IR+WL+nogood 100% (189 nodes vs 714 unpruned on n<=10), VL-backed Qwen3.5-4B 100%.",
       "artifact_sha256": "att-9000bc5c"
+    },
+    {
+      "study_id": "HYBRID_LONG4K_37X_AND_EARLY12_GDN_PARETO",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "EARLY_12_GDN (L0-15, 6.375 MB Q8 = half state) keeps 100.0% (24/24, NLL 0.3848 < all-24 0.3875) on Packed K=16 & 89.5% prose bpb while LATE_12 (12.5%) & UPPER_16 (16.7%, missing L0-7) collapse. Long-context L=4090 K=16 hits 100.0% (12/12, NLL 0.5962 < exact 0.6010) at 37.475x speedup (89.1 vs 3339.7 ms).",
+      "artifact_sha256": "att-dca49af5"
+    },
+    {
+      "study_id": "HYBRID_LIVE_REVISION_AND_32K_OFFSET_INVARIANCE",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "Live 28-tok contradiction override on pre-baked K=16 slab hits 100% NEW_CODE (0% stale) + 100% unmodified neighbors on Q4 TOCK + Q4 GDN (93.75% Q8 vs 68.75% TOCK-only); K=16 RoPE offset shift invariant to 4e-6 nats across 0..32,768 (100% at all offsets).",
+      "artifact_sha256": "att-a9142f2e"
+    },
+    {
+      "study_id": "G1_MULTILINGUAL_BALANCED_V2_SOCKET_MAP_EXPORT",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "Drop-in V2 Qwen3.5-4B G1 socket map (sha256=191d070fb6c42481): 0-ULP gauge parity (base==perm=1.206938), 57/57 Dec 2026 safe knee tile256 k=2 (+0.014722 <= 0.015) with 3.0x lower held-out multilingual penalty (+0.0275 vs +0.0819), 3-seed collar +0.0781 bpb.",
+      "artifact_sha256": "att-5b6829a0+191d070fb6c42481"
     },
     {
       "study_id": "GLOBAL_FOLKLORE_NARRATIVE_ATOMICS",
