@@ -53,3 +53,21 @@ To prevent ontology bias and hub-degree confounding, every hypergraph was built 
 Comparing against exact degree- and width-preserving nulls falsifies the naive hypothesis that real cross-layer cascades globally out-prune random wiring, and separates the phenomenon into two clean components:
 1. **Hub degree heterogeneity + high ternary arity (`86.4%` `w >= 3`) is sufficient** to generate the logistic percolation S-curve (`R² = 0.992`) and rising marginal free-kill peak (`0.00 -> 1.15` kills/probe).
 2. **Real stack topology beyond degree/width concentrates failures into modular 3-way fault pockets (`z = +9.72` to `+52.40`)** anchored on `L4_EPISTEMIC` verification primitives coupled to `L2_MEMORY` and `L1_TRUNK`. Those pockets build larger primed `w = 2` reservoirs (`z = +3.28`) and release sharper local stick-slip avalanches (`burstiness z = +11.42`) without collapsing orthogonal domains into one entangled global graph (`>=3`-layer span `z = -10.25`, global unsupervised free kills `z = -15.36`).
+
+## 5. Follow-Up 8-Primitive Falsification Gauntlet (`PVFT-GEOMECH-TOPO-PRIMITIVES-01`)
+
+**Standalone Public Repo:** `https://github.com/Atlas3DSS/atlas-geomech-topo-primitives`
+
+Eight geomechanics, materials-science, algebraic-topology, percolation, and order-theory primitives were pre-registered (with prospective priors logged prior to execution) and tested head-to-head against simpler baselines and `R = 100` rewired nulls on the `669`-record thesis-clean corpus (**4 SURVIVED · 4 FALSIFIED**):
+
+| ID | Candidate Primitive | Measured Outcome | Verdict |
+|---|---|---|---|
+| **P6A** | **Sperner Minimal Antichain Core** (Birkhoff / Duquenne–Guigues) | **`575 -> 111` irreducible clauses (`5.18×` compression)** with **`100.0%` (`1.0000`) exact unit-prop retention** across 30 random orders (`<0.1 ms` pre-MTD2x2 gate). | **SURVIVED** |
+| **P4** | **$k$-Core Corona `max w=2` Scheduler** (Dorogovtsev–Goltsev–Mendes) | **Unsup `B` (`w>=3`):** `AUC = 0.2806` (`17` probes to 50%) vs Dynamic Deg `0.1965` (`42`), Static Hub `0.1621` (`47`), Random `0.0912` (`60.4`) = **`2.76×` fewer probes than Static Hub, `3.55×` fewer than Random**. **Canon `A` (`w>=3`):** `0.4948` beats all baselines. | **SURVIVED** |
+| **P3** | **Cook–Gordon Cross-Layer 1-Bit Airlock** | Under `10%` injected FP nogoods: cuts false kills **`15.10 -> 4.55` (`-69.9%`)** while lifting true kills **`12.00 -> 17.50` (`145.8%`)** (holds across `5%` & `20%` FP). | **SURVIVED** |
+| **P7** | **Deborah Adaptive Throttle** (Little's Law) | Stationary: identical to fixed `cap=6`. Non-stationary latency spikes (`3 -> 16` ticks): **`0` false reconciles & `238` verified** vs `cap=6` (`50` false, `190` verified) & `cap=12` (`137` false, `139` verified). | **SURVIVED** |
+| **P2** | **Terzaghi–Biot Gas/Pore Pressure** | Worse than pure `Corona w=2` across every $\gamma \in [0.01, 1.0]$ (`0.3650` vs `0.4948`, `-0.130` AUC). Dead weight. | **FALSIFIED** |
+| **P5** | **$H_1$ Unfilled-Cycle Holdout** (`Pre-EXP9 -> EXP9`) | `3,169` hollow triangles hit `4.01%` vs random `4.16%` (`lift = 0.964×`) and degree-stratified null `133.8 ± 9.1` (`z = -0.75, p = 0.801`). | **FALSIFIED** |
+| **P1** | **Dieterich–Ruina RSF Online Stickiness** | Beat fixed `λ=1.0` on *mean* (`65.15%` vs `62.22%`, `+2.93 pp`), failed pre-registered **minimax** gate (`61.43%` vs `61.78%`, `-0.352 pp` exploration tax on sticky). | **FALSIFIED** |
+| **P6B** | **Flat-Map Inter-Layer Shear Faults** | 2D flat map loses `88.7%` variance (`z = +21.39` vs null) with severe `~0.61` shear *both* intra-layer (`0.619`) and inter-layer (`0.609`; contrast `z = -1.15, p = 0.822`). | **FALSIFIED** |
+

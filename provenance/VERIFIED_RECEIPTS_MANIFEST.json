@@ -158,6 +158,13 @@
       "status": "PASS_WITH_HONEST_NULL_SPLIT",
       "summary": "669 thesis-clean verified nogoods (5 isolation-flagged excluded, 0 blind positives) vs R=200 exact degree+width-preserving rewired nulls across canonical L0..L5 & unsupervised extractors (1200/1200 rewiring checks PASS): 86.4% ternary+ (w>=3), logistic percolation R2=0.992 crushes linear (dAIC=-129.4) & exp (-135.4), +87 EXP9 blind MTD (+14.5% edges) -> +39.9% free kills (2.74x), 3-way motif repeat mass z=+11.06/+52.40, burstiness z=+11.42, primed w=2 reservoir z=+3.28 (p=0.00995); honest split: canonical random free kills z=+0.95 p=0.388 (null not beaten) and unsup global free kills z=-15.36 due to localized modular pockets (cross-layer>=3 z=-10.25). Standalone repo: Atlas3DSS/atlas-nogood-hypergraph.",
       "artifact_sha256": "att-4e3a1a0b"
+    },
+    {
+      "study_id": "PVFT_GEOMECH_TOPO_PRIMITIVES_01",
+      "date_utc": "2026-12-19",
+      "status": "4_SURVIVED_4_FALSIFIED",
+      "summary": "Pre-registered 8-primitive gauntlet on 669 thesis-clean nogoods + noisy-oracle & burst controls: SURVIVED = Sperner/Birkhoff minimal antichain (575->111 = 5.18x, 100.0% retention), k-core Corona max-w=2 (2.76x fewer probes than static hub, 3.55x vs random on unsup w>=3), Cook-Gordon cross-layer 1-bit airlock (-69.9% false kills, 145.8% true kills at 10% FP), Deborah/Little's-Law adaptive throttle (0 false reconciles vs 50-137 fixed caps under latency spikes). FALSIFIED = Terzaghi pore-pressure (-0.130 AUC), H1 hollow cycles on Pre-EXP9->EXP9 (lift=0.964x, p=0.801), RSF minimax (-0.352 pp despite +2.93 pp mean), inter-layer-only flat-map shear (0.61 shear both intra & inter, z=-1.15). Standalone repo: Atlas3DSS/atlas-geomech-topo-primitives.",
+      "artifact_sha256": "att-e96b30a1"
     }
   ],
   "sealed_blind_studies_zero_bits_exposed": [
