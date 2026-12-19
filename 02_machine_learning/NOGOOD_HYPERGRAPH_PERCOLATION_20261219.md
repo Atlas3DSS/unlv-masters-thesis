@@ -1,0 +1,55 @@
+# Nogood Hypergraph Percolation & Modular 3-Way Fault Pockets (`PVFT-NOGOOD-HYPERGRAPH-SLIP-01`)
+
+**Date:** `2026-12-19` · **Standalone Public Repo:** `https://github.com/Atlas3DSS/atlas-nogood-hypergraph` · **Epistemic Stamp:** `certifies_zero_unknowns: false`
+
+![Atlas Nogood Hypergraph vs 200 Exact Rewired Nulls](nogood_hypergraph_slip_chart.png)
+
+## 1. Research Question & Link to CS/ML Portfolio
+
+In [CS_ML_TRACK_PORTFOLIO.md](CS_ML_TRACK_PORTFOLIO.md), Glass Test 1 establishes that a scalar failure-decay dial $\lambda$ cannot summarize error persistence across binary verifiers. A second structural question arises when failure clauses accumulate across an entire multi-layer ML stack (`L0` silicon/quantization through `L5` modalities): **how does verified nogood pruning scale with stack depth?**
+
+Three competing functional hypotheses were pre-registered and tested empirically against the real verified Atlas nogood corpus (`669` thesis-clean records = `610` rich structured nogoods including `+87` blind `EXP9` `2×2` Mirror Twin Darkly clauses + `59` low-bit fail flags; `5` isolation-flagged non-thesis records excluded before execution; `0` blind positive evaluation metrics accessed):
+1. **Linear / Constant pruning:** each verified nogood removes a fixed independent fraction of candidates.
+2. **Exponential pruning:** independent binary cuts multiply ($2^k$).
+3. **CDCL Ternary Clause-Width Shrinkage ($3 \to 2 \to 1$) & Percolation Slip:** multi-layer nogoods behave as ternary+ hyperedges $\neg(v_1 \wedge v_2 \wedge \dots \wedge v_w)$; pinning shared interface primitives first *squishes* width-3+ knots into a primed width-2 reservoir (flat early regime), then triggers unit-propagation bursts ($w = 2 \to 1$) that kill dependent primitives and subsume upper cones with zero extra probes before saturating at the irreducible physical core.
+
+## 2. Method & Exact Configuration-Model Null Control
+
+To prevent ontology bias and hub-degree confounding, every hypergraph was built under **two orthogonal extractors** and tested against **`R = 200` exact bipartite Maslov-Sneppen rewired null hypergraphs** (`1,200/1,200` exact degree- and width-invariance checks passed):
+- **Extractor A (Canonical 6-Layer Stack Ontology):** `48` explicit primitives across `L0_SILICON`, `L1_TRUNK`, `L2_MEMORY`, `L3_CONTROL`, `L4_EPISTEMIC`, and `L5_MODALITY`.
+- **Extractor B (Blind Unsupervised Co-Occurrence):** top `120` technical content tokens (`df ∈ [5, 0.35·N]`), zero human curation.
+- **Exact Rewired Null:** swaps `(hyperedge, node)` incidences while preserving EVERY node degree $d(v)$ and EVERY hyperedge width $|e|$ identically with zero parallel edges.
+
+## 3. Empirical Results (`669` Thesis-Clean Records, `R = 200` Nulls × `40` Random Orders)
+
+### 3.1 Growth Curve Fit (Linear vs Exponential vs Logistic Percolation)
+
+- **Ternary Dominance:** `497 / 575` (`86.4%`) of canonical multi-primitive nogoods have width `w >= 3` (mean width `5.11`), and `94.1%` bridge `>= 2` stack layers (`63.7%` bridge `>= 3`).
+- **AIC Model Selection:** Logistic percolation crushes both Linear and Exponential on every arm:
+  - Canonical `w >= 2`: Logistic **`R² = 0.9916`** (`AIC = -42.4`) vs Linear (`R² = 0.456`, **`ΔAIC = -129.4`**) and Exponential (`R² = 0.383`, **`ΔAIC = -135.4`**).
+  - Canonical `w >= 3` (ternary-only): Logistic **`R² = 0.9920`** (`ΔAIC = -64.2` vs Linear, `-74.9` vs Exponential).
+  - Unsupervised `B` (`w >= 3`): Logistic **`R² = 0.9896`** (`ΔAIC = -225.7` vs Linear, `-118.3` vs Exponential).
+- **Measured Rising Marginal Leverage ("Anti-Friction" Slip Peak, Canonical `w >= 3`):** Marginal free kills per probe begin at `0.00` (step 1; `6.60` clauses squish `3 -> 2`), climb through `0.25 -> 0.28 -> 0.53` as the primed `w = 2` reservoir peaks at `17.7` knots, surge to **`1.10–1.15` free kills/probe** at steps 5–7 (`3.70×` peak-to-initial), and free `35.5%–42.9%` of primitives under random order (`30/48 = 62.5%` under greedy hub order) before saturating.
+- **Wave-to-Wave Super-Linear Leverage (`+87` Blind `EXP9` MTD Nogoods):** Adding `+14.5%` canonical multi-primitive edges (`502` pre-EXP9 -> `575` post-EXP9-MTD, prior to GPU unblinding) lifted random-order free kills by **`+39.9%`** (`14.73 -> 20.60`, **`2.74×`** marginal return), early-kill AUC by `+37.3%` (`0.223 -> 0.307`), and max single-step slip by `+39.1%` (`4.48 -> 6.23`).
+
+### 3.2 Real Hypergraph vs `R = 200` Degree- & Width-Preserving Nulls (Honest Split)
+
+| Metric | Real Atlas | Rewired Null (`R = 200`) | `z` | `p` (2-sided) | Outcome |
+|---|---:|---:|---:|---:|---|
+| **A (`w>=2`) 3-Way Motif Repeat Mass** | **`48,905`** | `32,922 ± 1,445` | **`+11.06`** | **`0.00995`** | **REAL >> NULL** |
+| **A (`w>=3`) 3-Way Motif Repeat Mass** | **`48,905`** | `34,318 ± 1,501` | **`+9.72`** | **`0.00995`** | **REAL >> NULL** |
+| **B (Unsup `w>=3`) 3-Way Motif Repeat Mass** | **`18,397`** | `6,351 ± 230` | **`+52.40`** | **`0.00995`** | **REAL >> NULL** |
+| **A (`w>=3`) Edge Pairs Sharing `>=3` Nodes** | **`18,895`** | `16,483 ± 312` | **`+7.72`** | **`0.00995`** | **REAL >> NULL** |
+| **A (`w>=2` full) Primed `w=2` Reservoir Peak** | **`66.35`** | `53.34 ± 3.97` | **`+3.28`** | **`0.00995`** | **REAL > NULL** |
+| **A (`w>=2` full) Ternary-Origin Slips** | **`7.95`** | `5.43 ± 0.87` | **`+2.91`** | **`0.00995`** | **REAL > NULL** |
+| **B (Unsup `w>=3`) Cascade Burstiness** | **`0.3409`** | `0.2365 ± 0.0091` | **`+11.42`** | **`0.00995`** | **REAL >> NULL** |
+| **B (Unsup `w>=3`) Cascade Fano Factor** | **`1.4315`** | `1.3016 ± 0.0388` | **`+3.35`** | **`0.00995`** | **REAL > NULL** |
+| **A (`w>=3`) Total Free Kills (random)** | `17.03` | `16.36 ± 0.70` | `+0.95` | `0.388` | **Null not beaten** |
+| **B (Unsup `w>=3`) Total Free Kills (random)** | `30.40` | `39.31 ± 0.58` | **`-15.36`** | **`0.00995`** | **REAL < NULL (modular)** |
+| **A (`w>=3`) `>=3`-Layer Span Fraction** | `63.7%` | `78.5% ± 1.5%` | **`-10.25`** | **`0.00995`** | **REAL < NULL (localized)** |
+
+## 4. Mechanistic Conclusion & Honest Falsification
+
+Comparing against exact degree- and width-preserving nulls falsifies the naive hypothesis that real cross-layer cascades globally out-prune random wiring, and separates the phenomenon into two clean components:
+1. **Hub degree heterogeneity + high ternary arity (`86.4%` `w >= 3`) is sufficient** to generate the logistic percolation S-curve (`R² = 0.992`) and rising marginal free-kill peak (`0.00 -> 1.15` kills/probe).
+2. **Real stack topology beyond degree/width concentrates failures into modular 3-way fault pockets (`z = +9.72` to `+52.40`)** anchored on `L4_EPISTEMIC` verification primitives coupled to `L2_MEMORY` and `L1_TRUNK`. Those pockets build larger primed `w = 2` reservoirs (`z = +3.28`) and release sharper local stick-slip avalanches (`burstiness z = +11.42`) without collapsing orthogonal domains into one entangled global graph (`>=3`-layer span `z = -10.25`, global unsupervised free kills `z = -15.36`).

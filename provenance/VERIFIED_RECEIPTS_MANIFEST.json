@@ -151,6 +151,13 @@
       "status": "PASS",
       "summary": "+6.359 semitone unseen-speaker acoustic pitch steering across 12/12 strictly unseen speakers (p=0.000244, 0 DSP at eval, Whisper 1-WER=0.9240).",
       "artifact_sha256": "att-39c1db32"
+    },
+    {
+      "study_id": "PVFT_NOGOOD_HYPERGRAPH_SLIP_01",
+      "date_utc": "2026-12-19",
+      "status": "PASS_WITH_HONEST_NULL_SPLIT",
+      "summary": "669 thesis-clean verified nogoods (5 isolation-flagged excluded, 0 blind positives) vs R=200 exact degree+width-preserving rewired nulls across canonical L0..L5 & unsupervised extractors (1200/1200 rewiring checks PASS): 86.4% ternary+ (w>=3), logistic percolation R2=0.992 crushes linear (dAIC=-129.4) & exp (-135.4), +87 EXP9 blind MTD (+14.5% edges) -> +39.9% free kills (2.74x), 3-way motif repeat mass z=+11.06/+52.40, burstiness z=+11.42, primed w=2 reservoir z=+3.28 (p=0.00995); honest split: canonical random free kills z=+0.95 p=0.388 (null not beaten) and unsup global free kills z=-15.36 due to localized modular pockets (cross-layer>=3 z=-10.25). Standalone repo: Atlas3DSS/atlas-nogood-hypergraph.",
+      "artifact_sha256": "att-4e3a1a0b"
     }
   ],
   "sealed_blind_studies_zero_bits_exposed": [
