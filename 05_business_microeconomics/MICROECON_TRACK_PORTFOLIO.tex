@@ -1,0 +1,242 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: SINGLE FRONT PAGE (ZERO CHROME, HUMAN-READABLE)
+% ============================================================================
+\singlespacing
+\thispagestyle{empty}
+
+\begin{center}
+  {\large\bfseries Microeconomics and Applied Economic History (Effective Capitalism)}\\[2pt]
+  {\small Thesis-Track Master Portfolio --- Western Oregon University Right-of-First-Refusal Consideration}\\[3pt]
+  {\small\bfseries Prospective Candidate: William Tatum} \quad|\quad {\small Western Oregon University, Monmouth, Oregon}\\
+  {\footnotesize Proposed Interdisciplinary / Multi-Department Pathway: Economics, Quantitative Methods, History, and Public Policy (WOU IRB Governance Where Applicable)}
+\end{center}
+
+\vspace{1pt}
+\hrule
+\vspace{5pt}
+
+{\small
+\textbf{Candidate Posture and Committee Mandate.}
+I am not asking a faculty committee to rubber-stamp a pre-decided conclusion or endorse an untested thesis claim. I request Western Oregon University's right-of-first-refusal multi-department oversight---spanning economics, quantitative methods, history, and public policy, with WOU IRB authority where human-subjects research applies---to put demanding disciplinary scrutiny over this work, assign hard falsifiable questions, and brutally challenge and dismantle my blind spots and assumptions. Faculty advisors are needed as the independent domain-knowledge accumulators and empirical reality checks one prospective researcher cannot be alone; my job is to execute the rigorous empirical work. The Top 3 doable real-world test questions below and the pre-audited papers on Pages~2+ serve both as my rationale for why these three seams rose to the top and as a vetted fallback menu of alternative testable seams if faculty judge any of the Top~3 wrong or prefer a sharper cut.
+
+\textbf{Human-Readable Minimal Viable Abstract.}
+Across four pre-audited empirical syntheses (48 consolidated formal and empirical refutations, plus 42 internal claims and candidate designs excluded or corrected on self-audit), aggregate market proxies routinely invert actual incidence: advertised rates conflate sorting with repayment effort; mean microcredit gains mask zero or negative median profits in 5 of 7 randomized trials ($N = 35{,}303$); national grain totals miss rural mortality gradients; global cereal indices diverge from local retail prices; and canal transit counts double-count diverted sailings without measuring lost deliveries. Four core quantities remain unmeasured: whether post-disbursement credit incentives clear break-even subsidy and household-harm bounds in unselected frames; whether historical railways cut British Indian drought mortality by $\ge 0.005$ log points per $100\text{ mm}$ rain deficit across registration bounds; whether verified local retail staple spikes raise food-protest onset hazard once global shocks and non-food unrest are held fixed; and what share of missing 2024 Suez tonnage remained missing at destination after 120 days. Each seam tests whether a headline intervention or market count creates real surplus or shifts uncounted costs when the accounting boundary expands.
+
+\textbf{Top 3 Highest-Salience Doable Real-World Test Questions.}
+\emph{Every test below is executable by one graduate researcher on a laptop using public open datasets, accessible archives, and local code---zero institutional field funding required.}
+\begin{enumerate}
+  \setlength{\itemsep}{2.5pt}
+  \setlength{\parsep}{0pt}
+  \setlength{\topsep}{2pt}
+  \item \textbf{Dynamic Credit Incentives Beyond Entry Selection (Core Microeconomics --- Archived Replication Gate \& Break-Even Calibration).}
+  Re-audit the published post-disbursement dynamic-incentive default contrast and standard error from the South African credit experiment (\href{https://doi.org/10.3982/ECTA5781}{Karlan and Zinman, 2009}), comparing funded repeat borrowers offered a conditional future-rate discount against comparable clients on ordinary future terms with advertised and current rates fixed; pair with reproducible simulated break-even power calibration ($b = K/L$) prior to any WOU IRB or lender outreach.
+  \emph{Kill criterion:} For funded repeat borrowers on identical current terms, a nonnegative 95\% confidence interval for the default-rate difference (conditional discount minus ordinary terms) rejects a default reduction in this sample; a wholly negative 95\% interval favors a post-entry repayment response, while equal-budget unconditional rebates, first-time borrowers, net lender surplus, and household distress remain unmeasured until an IRB-governed two-stage field trial runs.
+
+  \item \textbf{Rail Access and Drought Mortality in British India, 1870--1930 (Applied Economic History --- Single-Province Archival Transcription).}
+  Select one British Indian province strictly by archival completeness before inspecting outcomes; transcribe district deaths from provincial Sanitary Reports and link census denominators, annual rain-gauge totals, and dated railway openings across 1870--1930 (\href{https://www.lse.ac.uk/economics/Assets/Documents/personal-pages/robin-burgess/railroads-and-the-demise-of-famine.pdf}{Burgess and Donaldson working paper}). Compare 10 years before and 10 years after each opening (omitting the opening year) against same-province non-rail districts, bounding differential under-registration via independent registration audits.
+  \emph{Kill criterion:} Across all admissible registration corrections, a 95\% upper confidence limit below $0.005$ log points of mortality attenuation per $100\text{ mm}$ rainfall deficit rejects material rail protection in covered districts; a lower limit above $0.005$ supports it, while straddling bounds, pre-trend divergence, or unbounded under-registration leaves the test unresolved.
+
+  \item \textbf{Suez-to-Cape Matched Cargo Pass-Through at 120 Days, 2024 vs.\ 2023 (Trade \& Supply-Chain Incidence --- Public Manifest \& Customs Reconciliation).}
+  Using the Cape-open episode alone, pre-freeze an origin--destination commodity cohort identifiable in public manifests and official destination customs records with recorded mass and route (\href{https://www.imf.org/en/Blogs/Articles/2024/03/07/red-sea-attacks-disrupt-global-trade}{IMF, 2024}). For January--June 2024 vs.\ 2023, deduplicate transshipments, allow 120 days for receipt, adjust for demand via unaffected same-commodity pairs, compute $\rho$ as demand-adjusted destination tonnage shortfall divided by Suez transit tonnage shortfall, and bound unmatched legs and unobserved tonnage.
+  \emph{Kill criterion:} At 120 days, a 95\% confidence interval for $\rho$ reaching or exceeding $0.85$ fails the open-bypass buffering criterion (with positive evidence that $\ge 85\%$ persisted only when the lower limit itself reaches $0.85$); an interval wholly below $0.85$ favors open-bypass buffering, with missing-cargo bounds capable of crossing $0.85$ or reversing the shortfall taking precedence as unresolved.
+\end{enumerate}
+}
+
+\clearpage
+
+% ============================================================================
+% PAGES 2+: SUBHEADED SUPPORTING PAPERS PORTFOLIO
+% ============================================================================
+\onehalfspacing
+\setlength{\parskip}{6pt}
+
+\section{Supporting Papers Portfolio: Why These 3 and Vetted Fallback Options}
+
+The five subheaded dossiers below document the main thesis proposal and all four pre-audited empirical syntheses in this track. Each records the dead ends pruned with verified links, internal self-audit exclusions, how the paper either feeds one of the Top~3 or serves as a committee-ready fallback seam, its exact doable \textbf{Final Single Decisive Test Statement}, and exact relative file pointers.
+
+\subsection{Main Thesis Proposal --- Microeconomics: Effective Capitalism}
+
+\textbf{Portfolio role.} Establishes the unifying theoretical architecture for \textbf{Top Question 1} (credit contract incidence), frames \textbf{Top Question 2} (British India rail mortality) and \textbf{Top Question 3} (maritime chokepoint pass-through) as comparative incidence designs, and supplies two additional laptop-executable comparative fallback seams (South African municipal bulk-electricity vs.\ loan arrears; eastern DRC 3T/gold mine certification).
+
+\textbf{Theory, rival mechanisms, and decision rules.}
+In a two-period borrower effort model, a conditional future-rate discount $d$ adds $p(e,\theta)q(\theta)V(d,\theta)$ to expected utility, yielding marginal effort incentive $(\partial p/\partial e)\,qV$. Borrowers certain to pay collect the discount without improving collections; borrowers who will not renew face negligible incentive. The design separates four competing mechanisms: \emph{selection} (offer rates alter entry), \emph{income relief} (equal-expected-value cash transfers), \emph{relationship retention} (repeat borrowing without charge-off reductions), and \emph{payment substitution} (lower study-lender arrears offset by external arrears or missed essential consumption). Foundational scholarship includes adverse selection (\href{https://doi.org/10.2307/1879431}{Akerlof, 1970}), private-values bilateral impossibility (\href{https://doi.org/10.1016/0022-0531(83)90048-0}{Myerson and Satterthwaite, 1983}), experimental credit decomposition (\href{https://doi.org/10.3982/ECTA5781}{Karlan and Zinman, 2009}), and entitlement/purchasing-power incidence (Sen, 1981).
+
+If WOU IRB and a lending partner approve fieldwork, Stage~1 randomizes permissible advertised rates across an unselected solicitation frame (first-time and repeat clients, branch/gender/risk strata), and Stage~2 independently randomizes funded borrowers after funds irrevocably clear across $T$ (conditional future-rate discount of $200$, $400$, or $600\text{ bps}$ with equal weights), $C1$ (equal-expected-cost unconditional rebate at the same future horizon), and $C2$ (standard terms, zero discount). Defining $\Delta$ as delinquency reduction in $T$ vs.\ $C1$, $K$ as projected present cost per $T$ borrower of all redeemed discounts plus incremental administration vs.\ $C2$, and $L$ as projected net recovery per delinquency averted, the break-even threshold is $b = K/L$. Materiality is rejected if the simultaneous upper 95\% bound on $\Delta \le b$ or pooled $T$ delinquency $\ge C2$; self-financing requires a positive lower bound on incremental discounted net lender revenue vs.\ $C2$ and lower net charge-offs; household protection fails if external delinquency, rollover, or essential-consumption distress rises vs.\ $C2$ (lower bound $>0$) and requires upper bounds (including missing-outcome uncertainty) below $1$ percentage point for affirmative evidence. No partner, microdata access, or funding is presumed: Term~1 produces the formal model, Karlan--Zinman audit, simulated power/unit-economics feasibility memorandum, and identification boundaries, ensuring the thesis remains defensible even if a full loan cycle exceeds the degree timetable.
+
+\textbf{Ancillary comparative fallback seams inside the Main Proposal.}
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \item \emph{South African Municipal Bulk-Electricity vs.\ Loan Arrears (30 June 2024):} Join National Treasury aged-creditor items \texttt{0100} and \texttt{0600} to published municipal accounts (\href{https://municipaldata.treasury.gov.za/docs}{South African National Treasury municipal data}). Among bulk-power purchasers with a loan instalment due $>90$ days earlier and undisputed electricity invoices $>90$ days overdue reaching $\ge 1\%$ of annual bulk purchases, bound the equal-entity share carrying no loan instalment $>90$ days overdue. \emph{Cutoff:} A worst-case lower bound above $50\%$ establishes that a loan-only monitor misses a majority of materially electricity-delinquent municipal borrowers; a worst-case upper bound at or below $50\%$ establishes that it misses at most half.
+  \item \emph{Eastern DRC 3T/Gold Mine Certification and Basin Violence:} Link dated first audits to IPIS site revisits and geolocated ACLED/UCDP armed-group-initiated events (\href{https://ipisresearch.be/wp-content/uploads/2021/03/executive-summary-20210216.pdf}{IPIS due-diligence evaluation}). \emph{Cutoff:} Over 24 post-audit months (80\% power for a 15\% decline), basin-wide reduction defeats displacement alone if and only if the upper 95\% bound on unique attacks within $0\text{--}75\text{ km}$ is below $-15\%$, upper bounds in the $25\text{--}75\text{ km}$ and $75\text{--}125\text{ km}$ rings are at most $+5\%$, and matched IPIS revisits show declining armed presence and illegal taxation at audited and neighboring unaudited sites.
+\end{itemize}
+
+\textbf{Final Single Decisive Test Statement (Immediately Executable Gate).}
+For funded repeat borrowers on the same current terms, a wholly negative interval for the default-rate difference between conditional-discount and ordinary-term assignments favors a repayment response beyond entry selection, while a nonnegative interval rejects a default reduction in this sample.
+
+{\raggedright\small
+\textbf{Relative path pointers.}
+\emph{Provenance Note:} Consolidated from the WOU/UNLV Microeconomics proposal (\texttt{WOU\_MICROECON\_EFFECTIVE\_CAP\_PROPOSAL.md}) and closing decisive-test addendum; see \texttt{UNLV\_MICROECON\_ADAPTATION\_MEMO.md}.
+\par}
+
+\subsection{Pre-Audited Paper 1 --- Microeconomics Via-Negativa}
+
+\textbf{Portfolio role.} Directly feeds \textbf{Top Question 1} and anchors the Main Thesis Proposal across four audited areas (bilateral mechanism design, credit/information asymmetry, bargaining/externalities/capped liability, and network scale/switching costs/corporate myopia).
+
+\textbf{Core pruned dead ends (12 consolidated refutations with verified citations).}
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}
+  \item \emph{Budget-balanced efficient bilateral trade:} Impossible under private values with Bayesian IC and interim IR without an external subsidy (minimum expected subsidy $1/6$ on $U[0,1]^2$; \href{https://doi.org/10.1016/0022-0531(83)90048-0}{Myerson and Satterthwaite, 1983}).
+  \item \emph{Self-funding VCG pivot or truthful midpoint pricing:} Pivot transfers generate a cash deficit equal to full surplus ($v=80, c=30 \Rightarrow$ deficit $50$); midpoint pricing ($55$) breaks dominant-strategy truthfulness (buyer shades to $60$, pays $45$, gains $10$; \href{https://ranger.uta.edu/~weems/NOTES6319/PAPERSTWO/groves.pdf}{Groves, 1973}; \href{https://doi.org/10.1287/opre.31.5.835}{Chatterjee and Samuelson, 1983}).
+  \item \emph{Direct mechanisms guaranteeing lab equilibrium gains:} Uniform direct mechanism Exp.~3 ($N=10$, 10 trades) captured 57\% of available gains (80\% of linear-equilibrium gains) vs.\ 86\% (90\%) in distribution-matched uniform sealed-bid Exp.~1 ($N=14$, 28 trades; \href{https://doi.org/10.1016/0022-0531(89)90124-5}{Radner and Schotter, 1989}).
+  \item \emph{Hidden defects collapsing used-good resale or explaining full first-year drops:} Danish car registries (1992--2009) decompose first-year loss into $\sim 12\%$ inferred lemons discount plus $\sim 19\%$ expected depreciation (\href{https://doi.org/10.3982/QE1822}{Blundell et al., 2023/2024}); U.S.\ repair data separate hidden-defect selection (engines, transmissions, cold-weather A/C) from observable sorting (\href{https://doi.org/10.1111/1756-2171.12045}{Peterson and Schneider, 2014}).
+  \item \emph{Character narratives screening repayment or single rate-default slopes identifying mechanism:} Prosper.com identity claims raised funding odds yet predicted worse repayment (\href{https://doi.org/10.1509/jmkr.48.SPL.S138}{Herzenstein, Sonenshein, and Dholakia, 2011}); 58,000 randomized South African credit offers showed stronger moral hazard among men and adverse selection among women (\href{https://doi.org/10.3982/ECTA5781}{Karlan and Zinman, 2009}).
+  \item \emph{Microcredit reliably raising median profit:} Across 7 harmonized RCTs ($N = 35{,}303$), take-up rose in 7/7 sites yet median fortnightly profit QTE was $\le 0$ in 5/7 sites (strictly positive at 95\% CI in 0/7), profit variance expanded in 7/7 sites (mean SD ratio $1.98\times$), and prior-owner rankings reversed in Mexico and Mongolia (\href{https://doi.org/10.1257/app.20170299}{Meager, 2019}).
+  \item \emph{Frictionless Coasean assembly or eminent domain reliably recovering holdout losses:} Oil unitization stalled in OK/TX/WY (1948--1975; \href{https://doi.org/10.1086/261326}{Libecap and Wiggins, 1985}); Los Angeles assembly parcels carried 15--40\% premiums (\href{https://doi.org/10.1257/pol.20130399}{Brooks and Lutz, 2016}); two-seller labs lost 19.4\% mean surplus under eminent domain vs.\ 18.8\% under voluntary bargaining (\href{https://digitalcommons.chapman.edu/esi_pubs/157/}{Winn and McCarter, 2018}).
+  \item \emph{Uniform fuel tax capturing most local exhaust DWL:} California inspection and odometer data imply the optimal second-best uniform gasoline tax removes less than one-third of modeled local criteria-pollutant DWL (\href{https://doi.org/10.1257/pol.20160508}{Knittel and Sandler, 2018}).
+  \item \emph{Capped payouts measuring full catastrophe tail risk:} Of 51 major U.S.\ vessel oil spills ($\ge \$1\text{M}$, 1990--2006), 10 exceeded statutory caps, shifting $\sim\$252\text{M}$ onto the federal trust fund (\href{https://www.gao.gov/assets/a266460.html}{U.S.\ GAO, 2007}; \href{https://doi.org/10.1016/0144-8188(86)90038-4}{Shavell, 1986}).
+  \item \emph{Utility scale economies persisting across every merger:} Ontario municipal electricity distributors (1993--1995) reached minimum efficient scale near $\sim 20{,}000$ customers (\href{https://ideas.repec.org/a/jae/japmet/v15y2000i2p187-210.html}{Yatchew, 2000}; \href{https://ideas.repec.org/a/aea/aecrev/v67y1977i5p809-22.html}{Baumol, 1977}).
+  \item \emph{Acquisition competition neutralizing switching costs or single choice screens shifting dominant search:} Post-1993 U.S.\ 800-number portability lowered AT\&T/MCI toll-free prices relative to ordinary toll service (\href{https://doi.org/10.1111/j.1756-2171.2007.tb00049.x}{Viard, 2007}); a desktop choice screen moved $\sim 1.1\text{--}1.2\%$ of users vs.\ 58\% accepting a \$10 rival trial with 33\% unpaid retention among takers (\href{https://doi.org/10.3386/w33410}{Allcott et al., 2025/2026}).
+  \item \emph{EPS-threshold buybacks having no real effect or quarterly-reporting repeal restoring investment:} U.S.\ fuzzy RD shows buyback firms near zero EPS surprise cut capex, R\&D, and employment (\href{https://doi.org/10.1016/j.jfineco.2015.08.008}{Almeida, Fos, and Kronlund, 2016}); the UK's 2014 quarterly-reporting repeal produced little measurable investment recovery while lowering analyst coverage (\href{https://doi.org/10.1561/108.00000051}{Nallareddy, Pozen, and Rajgopal, 2021}).
+\end{enumerate}
+
+\textbf{Internal self-audit exclusions (7 defects caught).} Killed 3 candidate experimental designs (circular Myerson--Satterthwaite theorem test, substitute-site endowment confound in Winn--McCarter replication, volunteer-selected desktop-search recency test); replaced confounded Radner--Schotter Exp.~5 comparator with distribution-matched Exp.~1; replaced broken secondary lecture link and superseded 2019 draft with primary published sources; added equal-budget $C1$, unselected stratification, and external-distress checks to the surviving credit protocol.
+
+\textbf{Final Single Decisive Test Statement.}
+For funded repeat borrowers on the same current terms, a wholly negative interval for the default-rate difference between conditional-discount and ordinary-term assignments favors a repayment response beyond entry selection, while a nonnegative interval rejects a default reduction in this sample.
+
+{\raggedright\small
+\textbf{Source Dossier.} Archived Microeconomics explainer bundle \texttt{02\_1270\_Microecon} (available upon committee request).
+\par}
+
+\subsection{Pre-Audited Paper 2 --- Global Famine Failures}
+
+\textbf{Portfolio role.} Directly feeds \textbf{Top Question 2} (and Proposal Comparative Test~2). Serves as the highest-leverage standalone zero-partner original-archive seam if faculty prefer brand-new primary empirical transcription over lender recruitment.
+
+\textbf{Core pruned dead ends (7 consolidated refutations with verified citations).}
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}
+  \item \emph{National grain output locates highest-risk rural areas:} Higher-producing rural areas in China (1959--61) suffered higher mortality (\href{https://business.columbia.edu/faculty/research/institutional-causes-chinas-great-famine-1959-1961}{Meng, Qian, and Yared}); regional productivity did not explain the 1933 Soviet mortality gradient (\href{https://academic.oup.com/restud/article-abstract/92/5/3276/7754909}{Markevich, Naumenko, and Qian}).
+  \item \emph{Grain markets must collapse for famine to occur:} French prices in 1693--94 and 1709--10 are consistent with trade modestly easing crises during mass mortality while leaving landless purchasing power unmeasured (\href{https://www.cambridge.org/core/journals/journal-of-economic-history/article/abs/famine-and-market-in-ancien-regime-france/A01CEF4F777ADEB4CEAFF68AAABA93CC}{Ancien R\'egime France study}).
+  \item \emph{Ireland lacked prepared-relief delivery capacity:} Soup kitchens fed roughly three million people at their summer 1847 peak, though coverage and deaths averted require separate denominators (\href{https://www.rte.ie/history/the-great-irish-famine/2020/0629/1150367-the-great-irish-famine/}{RT\'E}; \href{https://nationalarchives.ie/help-with-research/research-guides/famine-records-distress-papers-and-the-relief-commission/}{National Archives of Ireland}).
+  \item \emph{Early warning guarantees protection or declaration dates peak deaths:} Somalia received warnings before failure; mortality peaked May--August 2011 spanning the July declaration (\href{https://academic.oup.com/book/12643/chapter-abstract/162586167}{Warning and response}; \href{https://fews.net/east-africa/somalia/special-report/may-2013}{FEWS NET, 2013}; \href{https://www.ipcinfo.org/fileadmin/user_upload/ipcinfo/docs/IPC-Guidance-Note-on-Famine.pdf}{IPC Guidance}).
+  \item \emph{Short export bans reliably shield domestic buyers without spillovers:} Across 13 African maize bans, domestic prices and volatility exceeded simulated no-ban levels (\href{https://doi.org/10.1016/j.foodpol.2017.07.003}{Porteous, 2017}), while combined 2006--08 insulation policies amplified world prices (\href{https://www.imf.org/external/np/seminars/eng/2011/trade/pdf/session1-martin-paper.pdf}{Martin and Anderson, 2011}).
+  \item \emph{State granaries self-maintain independently of fiscal incentives:} More frequent central Qing relief correlated with lower local storage (\href{https://spot.colorado.edu/~shiue/Shiue\%20proofs1.pdf}{Shiue}).
+  \item \emph{Settled-farming grain balances measure pastoral exposure:} Kazakh forced collectivization targeted mobile herders and breeding herds, omitting pasture access (\href{https://academic.oup.com/cornell-scholarship-online/book/15707/chapter-abstract/170494941}{Cameron}).
+\end{enumerate}
+
+\textbf{Internal self-audit exclusions (21 node claims + 4 rejected designs).} Excluded the cadre-rank study as settled evidence following the 2023 editorial expression of concern (\href{https://doi.org/10.1017/S0003055423000060}{Editorial Expression of Concern, 2023}); separated Burgess and Donaldson's 2010 ordinal famine-index paper (1875--1919; \href{https://doi.org/10.1257/aer.100.2.449}{Burgess and Donaldson, 2010}) from their separate 1870--1930 all-cause mortality working paper (\href{https://www.lse.ac.uk/economics/Assets/Documents/personal-pages/robin-burgess/railroads-and-the-demise-of-famine.pdf}{Table~5}, reporting $0.098$ log points per metre, giving the $0.005$ per $100\text{ mm}$ cutoff); excluded non-comparable policy attribution sums (\href{https://doi.org/10.1086/430804}{Li and Yang}), Bengal hoarding verdicts (\href{https://doi.org/10.1177/001946469002700403}{Goswami}), unverified Irish calorie shares (\href{https://doi.org/10.1017/S0021121400024093}{Bourke}), misstated Indian export-ban denominators (\href{https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1941139\&lang=2\&reg=48}{Government of India notice}), and 4 bundled/circular candidate designs.
+
+\textbf{Final Single Decisive Test Statement.}
+Across all admissible registration corrections, a lower confidence limit above 0.005 log points of attenuation per 100 mm deficit favors material rail protection, while an upper limit below 0.005 favors weaker or absent protection in the covered districts.
+
+{\raggedright\small
+\textbf{Source Dossier.} Archived Global Famine explainer bundle \texttt{05\_1273\_Famine} (available upon committee request).
+\par}
+
+\subsection{Pre-Audited Paper 3 --- Food Prices, Local Retail Pass-Through, and Protest Onset}
+
+\textbf{Portfolio role.} \textbf{Primary vetted fallback seam.} Executable on a laptop using public \href{https://fpma.fao.org/}{FAO FPMA} / WFP VAM retail quotes, pre-shock LSMS/HBS household basket weights, and blind-coded \href{https://acleddata.com/methodology/countrytime-period-coverage}{ACLED} event narratives post-coverage-start. Ready to replace any of the Top~3 if faculty prefer contemporary consumer-incidence shift-share econometrics (with Rotemberg-weight and shock-balance diagnostics) over historical archival transcription or maritime manifest matching.
+
+\textbf{Core pruned dead ends (8 consolidated refutations with verified citations).}
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}
+  \item \emph{Global peaks give urban diets a common shock:} Across 155 cereal series in 52 countries (2007--08 rice spike across 42 countries), domestic increases exceeded world increases in 10 and were below half in 17; 2010--11 wheat/maize spiked without rice (\href{https://www.fao.org/4/md548E/md548E.pdf}{FAO CCP 12/5}).
+  \item \emph{Volatility drives unrest and English news totals locate affected cities:} Across 1990--2011, unrest correlated positively with international price level and not volatility, using world-month English story counts (\href{https://academic.oup.com/ajae/article-abstract/97/1/1/135390}{Bellemare}).
+  \item \emph{World prices alone determine which cities mobilize:} At least 14 African countries recorded 2007--08 riots while other exposed countries recorded none (\href{https://ideas.repec.org/a/eee/jfpoli/v39y2013icp28-39.html}{Berazneva and Lee, 2013}); stronger associations in democracies across 55 cities (1961--2010) entangle organization rights and reporting (\href{https://doi.org/10.1177/0022343314561599}{Hendrix and Haggard, 2015}).
+  \item \emph{``Bread riot'' labels or annual totals isolate food motives:} Egypt's Jan~1977 uprising followed austerity preserving the baladi loaf price (\href{https://doi.org/10.1177/00223433231168188}{Ketchley, Eibl, and Gunning}); Maputo's Sept~2010 protests combined a 30\% regulated bread hike with transport/currency shocks (\href{https://www.fao.org/4/ak354e/ak354e00.pdf}{FAO Mozambique}); Iran's May~2022 subsidy protests differed from the Sept--Dec Mahsa Amini wave (\href{https://documents1.worldbank.org/curated/en/099340408012232699/pdf/IDU03b8c65ad0089804d57096be0796fe5acbca7.pdf\#page=27}{World Bank}; \href{https://www.amnesty.org/en/wp-content/uploads/2022/08/MDE1357892022ENGLISH.pdf\#page=8}{Amnesty}; \href{https://acleddata.com/report/anti-government-demonstrations-iran-long-term-challenge-islamic-republic}{ACLED}); UCDP VPP's 25-death annual cutoff omits under-threshold protests (\href{https://ucdp.uu.se/downloads/}{UCDP}).
+  \item \emph{Dry years predict Sahelian land disputes and formal titling settles them:} Mopti 1992--2009 appeals showed little contemporaneous climate relation (\href{https://doi.org/10.1177/0022343311427343}{Benjaminsen et al.}; \href{https://doi.org/10.1111/j.1475-4959.2008.00312.x}{Benjaminsen and Ba}); Niger fieldwork documented informal mediation (\href{https://www.ilri.org/knowledge/publications/conflict-management-decentralization-and-agropastoralism-dryland-west-africa}{Turner et al.}).
+  \item \emph{Pastoralist/ethnic actor labels identify land triggers:} Recoding 25 Mali incidents (1997--2017) classified 9 as farmer--herder and 2 as herder--herder (\href{https://www.iied.org/sites/default/files/pdfs/2021-01/10208IIED.pdf\#page=29}{Kr\"atli and Toulmin}; \href{https://ucdp.uu.se/nonstate/5486}{UCDP Dyad 5486}).
+  \item \emph{Ending the Black Sea Grain Initiative halted exports or raised prices uniformly:} A successor corridor plus EU Solidarity Lanes carried 78\%/22\% by Sept~2024 (\href{https://transport.ec.europa.eu/news-events/news/solidarity-lanes-latest-figures-september-2024-2024-10-17_en}{European Commission}); wheat rose 1.6\% in July~2023 and fell 3.8\% in August (\href{https://www.fao.org/newsroom/detail/fao-food-price-index-rebounds-in-july/}{FAO July}; \href{https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-august/}{FAO August}; \href{https://digitallibrary.un.org/record/4012486/files/A_77_898--S_2023_366-EN.pdf}{UN A/77/898}).
+  \item \emph{Historical food riots were mechanically price-driven or purely apolitical:} Galway (1845--46), Norwich (1740), Cirencester (1766), and Anbu (1747--48) show mediation, dock-to-road displacement, political claims, and reactive export controls (\href{https://doi.org/10.57132/jiss.37}{Cunningham}; \href{https://www.ias.edu/sites/default/files/sss/pdfs/Moral-Thompson.pdf}{Thompson}; \href{https://doi.org/10.23943/princeton/9780691213484.001.0001}{Macauley}; \href{https://doi.org/10.2307/2055449}{Wong}; \href{https://doi.org/10.1017/S0020859000001863}{Rose}; \href{https://cirenhistory.org.uk/cirencester-grain-riots/}{Black}).
+\end{enumerate}
+
+\textbf{Internal self-audit exclusions (7 defects caught).} Purged misattributed UN ACABQ budget report (\texttt{A/77/486}); excluded petroleum-subsidy analogies from food-subsidy buffering; dropped unreproduced Iran UCDP VPP CSV counts; rejected unverified Sahel village-season and 3-day Irish shipping-notice designs; sharpened the surviving onset design with multi-staple shift-share diagnostics, pre-divergence leads ($t-1, t-2$), non-food protest placebos, and zero-pass-through checks.
+
+\textbf{Final Single Decisive Test Statement.}
+With verified retail divergence and the timing and grievance checks passed, a wholly positive interval for the exposed-minus-insulated change in food-protest onset hazard two to six weeks later favors local price transmission, while an upper limit at or below zero rejects the predicted increase.
+
+{\raggedright\small
+\textbf{Source Dossier.} Archived Food-Price \& Protest explainer bundle \texttt{09\_1277\_Conflict\_Food} (available upon committee request).
+\par}
+
+\subsection{Pre-Audited Paper 4 --- Maritime Chokepoints and Ocean Access}
+
+\textbf{Portfolio role.} Directly feeds \textbf{Top Question 3} (and Proposal Comparative Test~4) on the Cape-open Suez cohort, with the capacity-capped Hormuz 2026 crude comparison and held-out RMSE predictive test ready if faculty prefer a two-regime trade-incidence thesis.
+
+\textbf{Core pruned dead ends (21 refutations grouped into 5 clusters with verified citations).}
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}
+  \item \emph{Gate declines, war-risk listings, and spot rates measure lost trade or physical closure:} Bab el-Mandeb oil fell from $8.7$ to $4.0\text{ mb/d}$ (2023 to Jan--Aug 2024) while Cape flows rose from $6.0$ to $9.2\text{ mb/d}$ (\href{https://www.eia.gov/TodayinEnergy/detail.php?id=63446}{EIA}); Suez volume fell 50\% YoY while Cape rose 74\% with $\ge 10$ added days (\href{https://www.imf.org/en/Blogs/Articles/2024/03/07/red-sea-attacks-disrupt-global-trade}{IMF}; \href{https://unctad.org/news/high-freight-rates-strain-global-supply-chains-threaten-vulnerable-economies}{UNCTAD}). Panama FY~2024 deep-draft transits fell 21\% to 9,944 from drought, not interdiction (\href{https://pancanal.com/en/the-canals-fy-2024-financial-results-reaffirm-its-focus-on-sustainability-and-vision-for-the-future/}{Panama Canal Authority}); $>62{,}000$ vessels passed Malacca under the 2005 war-risk listing (\href{https://publications.parliament.uk/pa/cm200506/cmselect/cmtran/1690/169004.htm}{UK Parliament}; \href{https://mdc.mima.gov.my/id/eprint/232/}{MIMA}).
+  \item \emph{Attacks uniformly determine closure and detours are costless:} Gulf oil continued during the 1980s Tanker War (\href{https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-018/h-gram-018-1.html}{NHHC}), whereas Mar--Jul 2026 Gulf crude outflows fell sharply with only partial eastbound Red Sea offset (\href{https://unctad.org/system/files/official-document/rmt2026_en.pdf\#page=37}{UNCTAD RMT 2026}). Suez resumed within days in March~2021 (\href{https://www.suezcanal.gov.eg/English/MediaCenter/News/Pages/31-3-2021.aspx}{SCA}) vs.\ 1967--75, when larger sea-distance increases drove larger bilateral trade contractions (\href{https://doi.org/10.1016/j.jdeveco.2021.102708}{Feyrer, 2021}).
+  \item \emph{Sovereign coasts determine port use or make port wars inevitable:} Bolivia handled $1{,}201{,}448$ tonnes through Arica in 2023 under the 1904 treaty despite no Chilean duty to negotiate sovereignty (\href{https://api.icj-cij.org/sites/default/files/case-related/153/153-20181001-JUD-01-00-EN.pdf}{ICJ, 2018}; \href{https://www.aspb.gob.bo/wp-content/uploads/2025/07/RPC-Final-2023.pdf\#page=5}{ASPB, 2023}); Assab moved Ethiopian cargo days after May~1998 hostilities began (\href{https://legal.un.org/riaa/cases/vol_XXVI/489-503.pdf}{Claims Commission}), and $>95\%$ of Ethiopian trade shifted via Djibouti by 2023 (\href{https://documents1.worldbank.org/curated/en/099060623041526206/pdf/P17448503747b00108c2a0fcf7e5c95fde.pdf\#page=7}{World Bank, 2023}); Black Sea grain shipments ($>32\text{M}$ metric tons) hinged on agreement terms distinct from Montreux warship rules (\href{https://www.everycrsreport.com/files/2022-08-05_R44000_1cc8ec9b06c6b368171c9e25e1497a0f71654604.pdf\#page=13}{CRS}; \href{https://www.un.org/en/node/185720}{UN}).
+  \item \emph{Overlapping claims preclude negotiated fishing or confer automatic EEZs:} The 1976 Oslo notes capped UK trawler effort (\href{https://treaties.un.org/doc/Publication/UNTS/Volume\%201032/v1032.pdf\#page=162}{UNTS Vol.\ 1032}); the 2004 Gulf of Tonkin treaty set up a common fishing zone (\href{https://treaties.un.org/Pages/showDetails.aspx?objid=080000028006ece3}{UN Treaty 41860}); the 2016 South China Sea award rejected historic rights beyond UNCLOS and found no EEZ entitlement at Mischief Reef or Second Thomas Shoal (\href{https://docs.pca-cpa.org/2016/07/PH-CN-20160712-Award.pdf\#page=493}{PCA Award, 2016}).
+  \item \emph{Direct consignment tracking, isolated losses, ruptures, or AIS gaps establish leakage, closure, or sabotage:} Early-1916 Dutch food exports to Germany were replaced by imports (\href{https://doi.org/10.15463/ie1418.11451}{Kramer}); 1915 sampled German neutral raw-material transshipments ($3.1\text{--}4.8\%$) fell to thousandths after rationing (\href{https://doi.org/10.1080/07075332.2024.2323497}{Scherner, 2024}); 93\% of Allied Arctic convoy cargo arrived despite PQ-17 (\href{https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/atlantic/Convoy-is-to-Scatter.html}{NHHC}); Nord Stream~1 had stopped flowing before rupture (\href{https://www.iea.org/files/318af78e-37c8-425a-b09e-ff89816ffeca/GasMarketReportQ42022-CCBY4.0.pdf}{IEA, 2022}); Hong Kong rerouted $\sim 80\%$ of cable capacity a month before physical repair (\href{https://www.info.gov.hk/gia/general/200701/15/P200701150192.htm}{HK Bulletin}); empty AIS lacks carriage and reception denominators (\href{https://www.elibrary.imf.org/view/journals/001/2025/093/article-A001-en.xml}{IMF, 2025}; \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC9629714/}{Welch et al., 2022}).
+\end{enumerate}
+
+\textbf{Internal self-audit exclusions (7 defects caught).} Killed misattributed CWP-26 PR10 citation and unverified CWP slide~31; replaced weak ``any positive difference'' criterion with the $\rho < 0.85$ bound and out-of-sample RMSE test; unbundled Suez duration from detour trade cost; rejected unrecoverable May~1998 Assab daily logs, unilateral Bolivian disruption-duration claims, and Scherner note-45 single-basket replication.
+
+\textbf{Final Single Decisive Test Statement.}
+For the matched Suez cohort at 120 days, an interval wholly below 0.85 favors open-bypass buffering, while an interval reaching or exceeding 0.85 fails the paper's buffering criterion, with positive evidence that at least 85\% of the gate loss persisted only when the lower limit itself reaches 0.85.
+
+{\raggedright\small
+\textbf{Source Dossier.} Archived Maritime Chokepoints explainer bundle \texttt{11\_1279\_Conflict\_Ocean} (available upon committee request).
+\par}
+
+\section{Committee Fallback Menu: Summary Comparison}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\singlespacing
+\caption{Doable Laptop-Executable Test Seams and Pre-Registered Kill Criteria (95\% CI)}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.4cm}
+  >{\raggedright\arraybackslash}p{3.4cm}
+  >{\raggedright\arraybackslash}p{3.9cm}
+  >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Priority / Option} & \textbf{Empirical Seam} & \textbf{Laptop Data Source} & \textbf{Exact Kill Criterion} \\
+\midrule
+Top 1 (Primary Gate) & Dynamic credit incentives beyond entry selection & Karlan \& Zinman (2009) archive + simulated $b=K/L$ calibration & Nonnegative CI on default-rate difference ($T$ minus ordinary terms) rejects default reduction. \\
+\addlinespace[4pt]
+Top 2 (Archival New Data) & British India rail access \& drought mortality (1870--1930) & One province's Sanitary Reports, censuses, rain gauges, rail dates & Upper CI $< 0.005$ log pts attenuation per $100\text{ mm}$ deficit across registration bounds rejects material protection. \\
+\addlinespace[4pt]
+Top 3 (Open Trade Data) & Suez-to-Cape cargo pass-through at 120 days (2024 vs.\ 2023) & Public manifests + official destination customs (Cape-open cohort) & CI for $\rho$ reaching or exceeding $0.85$ fails buffering (missing-cargo bounds crossing $0.85$ take precedence). \\
+\addlinespace[4pt]
+Primary Fallback & Local retail staple-price pass-through \& protest onset & FAO FPMA / WFP VAM retail quotes + LSMS/HBS + ACLED narratives & Upper CI $\le 0$ on 2--6 week onset hazard (or lead jump, equal non-food surge, or zero-pass-through effect) rejects transmission. \\
+\addlinespace[4pt]
+Ancillary Fallback A & South African municipal electricity vs.\ loan arrears & National Treasury items \texttt{0100}/\texttt{0600} + municipal accounts (30 Jun 2024) & Worst-case upper bound $\le 50\%$ rejects majority miss by loan-only monitor (lower bound $> 50\%$ establishes it). \\
+\addlinespace[4pt]
+Ancillary Fallback B & Eastern DRC 3T/gold mine certification \& basin violence & Dated first audits + IPIS revisits + ACLED/UCDP armed-group events & Fails to defeat displacement unless $0\text{--}75\text{ km}$ upper CI $< -15\%$, outer rings $\le +5\%$, and IPIS revisits decline. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Final Single Decisive Test Statement}
+
+As the zero-funding entry gate for this track's core \emph{Effective Capitalism} credit thesis---prior to any WOU IRB-approved field stage or committee-directed pivot to the standalone archival, retail-price, or customs seams above---the single decisive real-world test statement is:
+
+\begin{quote}
+\textbf{Final Single Decisive Test Statement.} For funded repeat borrowers on the same current terms, a wholly negative interval for the default-rate difference between conditional-discount and ordinary-term assignments favors a repayment response beyond entry selection, while a nonnegative interval rejects a default reduction in this sample.
+\end{quote}
+
+\noindent\texttt{certifies\_zero\_unknowns: false}
+
+\end{document}

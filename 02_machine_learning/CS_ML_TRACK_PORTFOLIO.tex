@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.02}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: SINGLE FRONT PAGE — ZERO CHROME
+% ============================================================================
+\begin{center}
+{\Large\bfseries Noisy-Oracle Nogood Learning, Phase-Boundary Verification Dials,\\[2pt]
+and Deterministic Governance}\\[4pt]
+{\normalsize Thesis-Track Master Portfolio \#4 --- Computer Science \& ML Systems}\\[2pt]
+{\footnotesize\texttt{certifies\_zero\_unknowns: false} \quad$\cdot$\quad
+Package: \href{./CS_ML_TRACK_PORTFOLIO.md}{\texttt{CS\_ML\_TRACK\_PORTFOLIO.md}},
+\href{./CS_ML_TRACK_PORTFOLIO.tex}{\texttt{CS\_ML\_TRACK\_PORTFOLIO.tex}},
+\href{./CS_OOO_AXIOM_BREAKS_ADDENDUM.md}{\texttt{CS\_OOO\_AXIOM\_BREAKS\_ADDENDUM.md}},
+\href{./EMPIRICAL_SYSTEMS_LEDGER_20261219.md}{\texttt{EMPIRICAL\_SYSTEMS\_LEDGER\_20261219.md}}}
+\end{center}
+
+\vspace{-3pt}
+\noindent\rule{\textwidth}{0.6pt}
+
+\paragraph{Candidate Posture \& Committee Mandate.}
+I hold a B.S.\ in Anthropology and apply explicitly under \textbf{conditional admission}, committing without reservation to complete all required Computer Science and mathematics bridge prerequisites (Operating Systems, Discrete Mathematics, Algorithms \& Data Structures, Probability \& Statistical Inference, Linear Algebra) with zero expectation of waiving foundational coursework. I am \textbf{not} asking faculty to rubber-stamp a pet claim or ratify a finished theory. I request \textbf{multi-department committee oversight} across \textbf{CS Systems / Formal Methods}, \textbf{Machine Learning / Statistics}, and \textbf{Verification / Program Analysis} so faculty act as independent domain accumulators and empirical wall-touchers---brutally challenging blind spots, enforcing control discipline, and pruning overclaims I cannot catch alone---while I execute the empirical engineering work. This front page presents a minimal viable abstract and the \textbf{Top 3 Highest-Salience Doable Glass Tests} (single Linux workstation, single Tesla V100 GPU, open-source repositories). Pages 2+ provide all \textbf{11 vetted supporting explainer papers (\texttt{GN01}--\texttt{GN11})} plus \textbf{four CS/ML systems benchmarks} as both rationale and a vetted menu of sharper thesis cuts.
+
+\paragraph{Minimal Viable Abstract.}
+LLM-guided search, program repair, and tool pipelines routinely treat failure memory as a scalar ``soft-decaying nogood'' dial $\lambda \in [0,1]$ indexed by verifier false-reject rate $\beta$ and trap density $\rho$, or rely on prompt text to govern side effects. Across eleven audits (\texttt{GN01}--\texttt{GN11}) and four systems dossiers, we establish three constraints before claiming any win: (1)~a $(\beta,\rho)$ dial is mathematically non-identifiable---at identical marginals ($\beta=\rho=1/2$), flipping only error persistence reverses the optimal retry decision by $\pm 10$ pp, single-verifier streams confound $(\beta,\rho)$, and omitted structural invariants invert rankings; (2)~in 3:1 hybrid \texttt{linear\_attention}/\texttt{full\_attention} models on length-matched flat prompts, linear layers oppose full-attention factual retrieval $5.5\times$--$6.0\times$ more strongly at 4B than 0.8B; and (3)~expiring a failure penalty cannot authorize a state-bound action, requiring a \emph{deterministic execution collar} enforcing $\operatorname{Effect}(x,s)\Rightarrow I(x,s)$ paired with a \emph{verified failure-clause store} and \emph{monotonic commit-or-keep verifier}.
+
+\paragraph{Top 3 Highest-Salience Doable Glass Tests (Single Linux Box / Single V100 / Open OSS Repos).}
+{\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}p{0.16\textwidth}p{0.28\textwidth}X@{}}
+\toprule
+\textbf{Protocol \& Scope} & \textbf{Hardware} & \textbf{Verified Anchor} & \textbf{Decisive Falsification Target} \\
+\midrule
+\textbf{1. Noisy-Oracle Nogood Phase Boundary} (SAT/CEGIS $\to$ ASan/pytest + LLM Judge) &
+1 Linux CPU + 1$\times$ V100 (serial) &
+Exact Python 3 enumeration ($\beta=\rho=\tfrac{1}{2}$): retry wins $+10$ pp under fresh errors ($\tfrac{3}{5}$ vs.\ $\tfrac{1}{2}$), loses $-10$ pp under sticky errors ($\tfrac{2}{5}$ vs.\ $\tfrac{1}{2}$); $\lambda$ ties reranking twin. &
+Sweep $\beta \in \{0,.01,.10,.30,.50\}$, $\rho \in \{.25,.50,.75\}$, fresh vs.\ sticky errors, and $1\%$ novelty ($\beta_{\text{novel}}=1, \beta_{\text{other}}=0$) on CNFs, finite-domain CEGIS ($\{-2,\dots,2\}$), and ASan/pytest repairs under matched CPU/GPU/token/RAM caps. \\
+\addlinespace[2.5pt]
+\textbf{2. Hybrid 3:1 Attention Tug-of-War \& Scale Collapse} (\texttt{Qwen3.5-0.8B} vs.\ \texttt{4B}) &
+1$\times$ Tesla V100-32GB ($\approx 90$ s/sweep) &
+Unconfounded flat-prompt V100 run (exact-zero nulls): \texttt{full\_attn} projects positively ($+0.17$ to $+0.34$) while \texttt{linear\_attn} pulls negatively ($-0.007$ in 0.8B vs.\ $-0.044$ in 4B), cutting 4B early-needle margin $46\%$--$50\%$ ($4.01 \to 2.02$--$2.16$). Truncation arm retired. &
+Run strictly length-matched causal layer/head patching at 0\,KB, 8\,KB, and 22\,KB across both scales to test whether ablating late negative \texttt{linear\_attn} layers (L29--L30 in 4B) recovers early-needle logit margin with zero clean-regime degradation. \\
+\addlinespace[2.5pt]
+\textbf{3. Prompt Rules vs.\ Deterministic Execution Collar} (OSS Replay + Effect-Sink Audit) &
+1 Linux CPU + ASan/UBSan + Cargo &
+30-target OSS benchmark (\texttt{tinyxml2}, \texttt{cJSON}, \texttt{rapidjson}, \texttt{stb}, \texttt{bytes}, \texttt{semver}, \texttt{itoa} + 10 decoys): $16/16$ ($100\%$) deterministic replays, $15/15$ real defects confirmed ($0$ refuted), $1$ low-impact crash caught in a decoy. &
+Matched-budget comparison of prompt-only failure notes vs.\ deterministic execution collar enforcing $\operatorname{Effect}(x,s)\Rightarrow I(x,s)$, exact-key caching, monotonic commit-or-keep verification, and inert effect-sink fault injection (false, unknown, revoked, restart). Any unauthorized effect fails the collar. \\
+\bottomrule
+\end{tabularx}
+}
+
+\clearpage
+
+% ============================================================================
+% PAGES 2+: CONSOLIDATED SYNTHESIS, ALL 11 GN01-GN11 PAPERS, ACT-1 BENCHMARKS
+% ============================================================================
+\section{Consolidated Synthesis: Exact Reversal Witness and Five-Layer Governance}
+
+Eleven blind audits (\texttt{GN01}--\texttt{GN11}) converge on one exact counterexample: identical marginal error and trap coordinates $(\beta, \rho)$ can require opposite retry decisions at equal compute budget.
+
+\subsection{Exact Two-Check Reversal Witness}
+Consider two encodings of the same search problem (a single Boolean SAT literal or two constant Boolean programs over $\{0,1\}$): one valid key and one trap ($\rho = 1/2$), prior $q = 4/5$ on rank~1 (proposal trap mass $1/5$), zero false accepts ($\alpha = 0$), and conditional valid-key false-reject rate $\beta = 1/2$. One proposal costs $1$, one check costs $10$, an active verified failure-clause store charges $1$ each for insertion/storage, aging, and lookup ($3$ total), and a memoryless restart charges $1$ for reranking under budget cap $26$ (permitting two checks under all policies; three checks require $\ge 33$). With independent error bits (Twin A) vs.\ a reused error bit on the valid key (Twin B), exact deadline success probabilities are:
+\begin{equation}
+S_A(\lambda) = q(1-\beta) + (1-q)\lambda(1-\beta) + q\beta(1-\lambda)(1-\beta), \qquad
+S_B(\lambda) = q(1-\beta) + (1-q)\lambda(1-\beta).
+\end{equation}
+Exact Python~3 fraction enumeration over all $2^4$ weighted tuples yields Table~\ref{tab:two-check}: greedy wins by $+10$ percentage points under independent errors and loses by $-10$ percentage points under persistent errors, while every interior $\lambda \in [0,1]$ linearly interpolates the endpoints and ties a memoryless reranking twin. Control checks match exact fractions: at $\beta=0$, permanent scores $1$ vs.\ greedy $4/5$; at cap $11$, every arm scores $2/5$; at $\beta=1$, every arm scores $0$; raising each store fee to $2$ raises two-check cost to $28 > 26$ and reduces persistent permanent to $2/5$.
+
+\begin{table}[h]
+\centering
+\caption{Exact two-check deadline success probabilities at $\beta = \rho = 1/2$, $q = 4/5$, cap $26$.}
+\label{tab:two-check}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Error Dependence & $\lambda = 0$ (Greedy) & $\lambda = 1/4$ & $\lambda = 1/2$ & $\lambda = 3/4$ & $\lambda = 1$ (Perm.) & Restart Twin \\
+\midrule
+Independent (fresh) & \textbf{3/5 (0.600)} & 23/40 & 11/20 & 21/40 & 1/2 (0.500) & Identical \\
+Persistent (sticky) & 2/5 (0.400) & 17/40 & 9/20 & 19/40 & \textbf{1/2 (0.500)} & Identical \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Five-Layer Deterministic Execution Collar Architecture}
+A single scalar decay dial cannot safely coordinate authorization, deterministic verification, advisory judges, candidate search, and human operator alerts (Table~\ref{tab:collar}).
+
+\begin{table}[h]
+\centering
+\caption{Layer-by-layer governance ruling for failure-clause decay and deterministic execution collars.}
+\label{tab:collar}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}p{0.31\textwidth}X@{}}
+\toprule
+\textbf{System Layer} & \textbf{Permitted Decay Role} & \textbf{Non-Negotiable Binding Invariant} \\
+\midrule
+L0: Hard Constitution Collar & \texttt{PROHIBITED\_HARD\_ONLY}; may only queue a fresh check. & $\operatorname{Effect}(x,s) \Rightarrow I(x,s)$. False, unknown, or revoked predicates fail closed at commit time. \\
+L1: Deterministic Verifiers & Exact-key failure cache; decay may schedule recheck. & Any changed artifact, input, flag, dependency, test, or environment requires a fresh check. \\
+L2: Noisy LLM Judges & Advisory evidence only; bounded retries, charged adjudication. & Measure Type-II loss of valid repairs, Type-I false admission, and cross-judge dependence; never waive L0/L1. \\
+L3: Candidate Search \& Repair & Reversible preferences, finite exclusions, Glover aspiration, restarts. & Monotonic commit-or-keep verifier preserves verified incumbent; keep suppressed candidates recoverable. \\
+L4: Operator Attention / UI & Pace duplicate reminders only. & Track distinct urgent incidents and explicit breaker resets independently; expiry never acknowledges. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Consolidated Pruned Dead Ends and Data-Absent Gaps}
+Eight dead ends were pruned across \texttt{GN01}--\texttt{GN11}:
+(1)~\emph{Permanent prefix bans from one rejection} (\texttt{GN01}, \texttt{GN05}, \texttt{GN11}): $V(A)=0, V(B)=1$ is consistent within family $\{A,B\}$, so prefix banning drops $B$.
+(2)~\emph{Selling discounted reject counts as a new Bayesian/UCB bandit} (\texttt{GN03}): fixed incidence obeys $M(\lambda w + e) = \lambda Mw + Me$ without providing regret bounds or exploration bonuses.
+(3)~\emph{Inferring $\beta$ from raw rejection rate $q$ or negative-only controls} (\texttt{GN06}, \texttt{GN08}): $q = \pi\beta + (1-\pi)(1-\alpha)$ confounds $(\pi,\beta)=(0.2,0)$ and $(0.8,0.75)$ at $q=0.80, \alpha=0$; negative-only controls satisfy $\partial\ell/\partial\beta \equiv 0$.
+(4)~\emph{Equalizing nominal attempts instead of total tokens/compute} (\texttt{GN07}): in the 6-token witness ($\beta=0$), plain restarts solve $37/64$ vs.\ $1/2$ for hard memory paying 2 rule tokens.
+(5)~\emph{Using $1\%$ average $\bar{\beta}$ to certify novel repairs} (\texttt{GN08}, \texttt{GN11}): $1\%$ novel mass with $\beta_{\text{novel}}=1, \beta_{\text{canon}}=0$ yields $\bar{\beta}=0.01$ while locking out every novel target.
+(6)~\emph{Treating an offline best-per-cell heat map as an online controller} (\texttt{GN09}): net block gain is capped by $\Delta\max(0,H-d)-C$ and requires explicit frontier restoration.
+(7)~\emph{Inferring universal runtime winners from NFL, CDCL, restarts, or biological analogies} (\texttt{GN01}, \texttt{GN02}, \texttt{GN04}, \texttt{GN10}): distinct-query symmetry omits clause pricing, and $\beta^k$ confirmation fails under frozen verdicts.
+(8)~\emph{Granting authority via aged denial or UI silence} (\texttt{GN11}): wiring eligibility directly to an effect sink violates Layer~0 whenever $k > \log\theta / \log\lambda$.
+
+\textbf{Unclosed Empirical Gaps (\texttt{certifies\_zero\_unknowns: false}):} Six quantities require live measurement under the proposed glass tests: (i)~live target prevalence, rank-weighted trap mass, recurrence, structural width, locality, and horizon; (ii)~conditional $(\alpha,\beta)$ with independent labels for conventional vs.\ novel repairs, persistence by lag, and cross-judge covariance; (iii)~scope and precision of exact keys, checked witnesses, and semantic failure notes beyond byte deduplication; (iv)~joint CPU/GPU time, FLOPs, KV occupancy, token displacement, and tail latency; (v)~online estimator sample cost vs.\ direct verification/ensembling and switching restoration cost; and (vi)~clean-regime non-degradation and atomic check-to-effect binding across real commit paths.
+
+% ============================================================================
+\section{Vetted Supporting Explainer Papers (\texttt{GN01}--\texttt{GN11})}
+
+\subsection{\texttt{GN01}: SAT CDCL, Clause Quality (LBD), and Luby Restarts}
+Sound prefix exclusion requires $F \models \neg P$, derived from implication graphs in GRASP \citep{marques1999grasp} and theory-consistent explanations in DPLL(T) \citep{nieuwenhuis2006dpllt}. Because $F \models C \implies \mathrm{Mod}(F \land C)=\mathrm{Mod}(F)$, clause deletion preserves soundness. Glucose scores clauses structurally by Literal Block Distance $\operatorname{LBD}_\tau(C) = |\{\operatorname{level}_\tau(u): u \in C\}|$, protecting glue clauses ($\operatorname{LBD}\le 2$) and purging half the database every $20{,}000 + 500j$ conflicts \citep{audemard2009glucose,audemard2012restarts}. Chaff ages branching activity (VSIDS) rather than clause validity using two-watched literals \citep{moskewicz2001chaff}. Universal Luby restarts $(1,1,2,1,1,2,4,\dots)$ achieve expected runtime $O(\ell(1+\log\ell))$ \citep{luby1993optimal} but supply neither deadline-optimal intervals nor clause retention constants; CDCL typically retains sound clauses across trail restarts \citep{huang2007restarts}. \emph{Audit ruling:} Keep the verified $\pm 10$ pp two-check reversal; reject any inference of a long-horizon aging schedule from one revisit. \emph{Local test:} Exact Python~3 enumeration (passed) scaled to multi-horizon SAT comparing tuned retries, cleared vs.\ retained Luby restarts, LBD deletion, finite tenure, confirmation-before-ban, and soft decay.
+
+\subsection{\texttt{GN02}: Tabu Search, Aspiration Criteria, and WalkSAT vs.\ CDCL}
+Prunes seven dead ends across 20 metaheuristic and SAT sources: (1)~static $\lambda$ repeats fixed-tenure Tabu Search \citep{glover1989tabu1,glover1990tabu2} and SAPS multiplicative smoothing \citep{hutter2002saps} without online stagnation reactivity \citep{battiti1994reactive,hoos2002adaptive}; (2)~uniform decay couples trap forgetting to error forgiveness, whereas decoupled $k$-sample Glover aspiration cuts unique-solution lockout from $\beta$ to $\beta^k$ \citep{bianchi2009survey}; (3)~deterministic Pure Greedy ($p=0$, no restarts) rigs the stateless baseline against WalkSAT \citep{selman1994walksat}, Sch\"oning's $O((4/3)^n\operatorname{poly}(n))$ random walk \citep{schoning1999probabilistic}, and probSAT + Luby restarts \citep{balint2012probsat}; (4)~Hard Permanent Nogood misrepresents LBD-managed CDCL with rapid restarts \citep{gomes1998boosting}; (5)~even at $\beta=0$, community modularity $Q$, clause-to-variable ratio $\alpha \approx 4.26$, resolution complexity, and SAT/UNSAT asymmetry govern the SLS-vs.-CDCL crossover \citep{chvatal1988many,pipatsrisawat2011power,ansotegui2012community,ansotegui2019community,balint2015sat2012,heule2019sat2018,froleyks2021sat2020}; (6)~step-matched budgets subsidize nogood maintenance against cache-hot $O(\text{avg\_degree})$ SLS flips \citep{hoos2004sls}; and (7)~width-$k$ generalized clauses scale false-reject blast radius from $1$ state to $2^{n-k}$ states. \emph{Audit ruling:} Treat published solver rankings as testable hypotheses requiring matched CPU cycles and separate UNSAT proof certificates. \emph{Local test:} Single pinned-core C++/Rust harness across random 3-SAT ($Q<0.25, \alpha=4.26$), high-$Q$ structured SAT ($Q>0.65$) + UNSAT, $n \in \{1000,5000\}$, and $\beta \in \{0,0.20\}$ comparing Adaptive WalkSAT, probSAT+Luby, Reactive Tabu+$k$-aspiration, LBD-CDCL+Luby, and frozen \texttt{StaticLambdaDial} on PAR-2 and solved fraction.
+
+\subsection{\texttt{GN03}: Noisy-Oracle Bandits, Incidence Twins, and Likelihood Updates}
+With fixed arm IDs, decision clock, retention $\gamma \in [0,1]$, and penalty scale $\eta$, discounted local loss $F_t(a) = \gamma F_{t-1}(a) + \mathbf{1}\{A_t=a\}r_t$ reproduces arm-table choices on coupled histories. Under fixed assignment-to-conjunction incidence matrix $M$ and disclosed reason increments $e_t$, additive reason weights $w_t = \gamma w_{t-1} + e_t$ satisfy exact incidence equivalence $p_t = Mw_t = \gamma p_{t-1} + Me_t$, whereas a local-only table misses nonzero off-arm entries of $Me_t$. This trace identity confers no regret bound from Discounted UCB \citep{garivier2011ducb}, Posterior Sampling \citep{russo2014posterior}, Successive Rejects \citep{audibert2010best}, or graph side-observation bandits \citep{mannor2011side}. Under conditionally independent retries with false-accept $\alpha$ and false-reject $\beta$, exact Bayesian log-odds obey $\log\frac{P(T\mid R,S)}{P(V\mid R,S)} = \log\frac{P(T)}{P(V)} + R\log\frac{1-\alpha}{\beta} + S\log\frac{\alpha}{1-\beta}$. A last-opportunity check at $\rho=\beta=1/2, \alpha=0$ confirms strict reversal: retry scores $1/6$ vs.\ switch $1/12$ under fresh noise, and $0$ vs.\ $1/12$ under persistent bits. \emph{Verified local witness \& audit ruling:} 192 paired 5-query CPU replays (100\,ms cap) showed $0$ mismatches between clause and incidence twins while local-only diverged on the first overlapping rejection; equivalence holds strictly under fixed incidence, coupled history, clock, and tie rules, and finite penalty at $\gamma=1$ is not a hard veto. \emph{Local test:} End-to-end CPU deadline benchmark comparing Greedy, Hard, Soft, incidence twin, Discounted UCB, and latent-trap Posterior Sampling.
+
+\subsection{\texttt{GN04}: No Free Lunch Theorems and 8-Coordinate Non-Identifiability}
+Exact No Free Lunch holds on $F \subseteq Y^X$ iff $F$ is closed under permutation (c.u.p.) and on prior $P(f)$ iff $P$ is orbit-invariant \citep{wolpert1997nfl,schumacher2001nfl,igel2003nfl,igel2004nfl,rowe2009nfl}; low Kolmogorov complexity does not break NFL because polynomial-time c.u.p.\ classes satisfy exact NFL. Meta-optimization over $\lambda \in [0,1]$ obeys NFL conservation, and on non-c.u.p.\ distributions intermediate $\lambda \in (0,1)$ can lose to both endpoints ($U(\lambda;\theta) < \min\{U(0;\theta),U(1;\theta)\}$). Solver gap $\Delta(a_1,a_2;\theta)$ depends on at least eight coordinates $\theta = (\beta,\rho,w,\mathrm{tw},\delta,l,|S^*|,\kappa)$: minimal resolution width $w$ \citep{bensasson2001width,atserias2011clause}, primal treewidth $\mathrm{tw}$ \citep{dechter1989tree,dechter1990enhancement}, deception $\delta$ and autocorrelation length $l$ \citep{weinberger1990correlated,whitley1991deception}, solution multiplicity $|S^*|$ (first-touch survival $1-\beta^{|S^*|}$), and overhead ratio $\kappa = c_{\text{nogood}}/c_{\text{eval}}$ \citep{droste2006upper}. Whenever $\nabla_z \Delta \neq \mathbf{0}$ for $z=(w,\mathrm{tw},\delta,l,|S^*|,\kappa)$, projecting $\Delta=0$ onto $(\beta,\rho)$ is non-identifiable \citep{rice1976selection}. \emph{Audit ruling:} Killed universal quantifiers (``reverses at \emph{every} fixed $(\beta,\rho)$'') and the $90\%$-oracle refutation shortcut; at fixed $|X|$ and $\rho$, $|S^*|$ cannot vary independently. \emph{Local test:} Matched-compute CPU harness ($\kappa \in \{0.01,0.1,1.0\}$, $n \in \{16,\dots,20\}$) across four iso-$(\beta,\rho)$ suites testing c.u.p.\ null parity and cross-family rank inversions.
+
+\subsection{\texttt{GN05}: CEGIS Witnesses vs.\ Semantic LLM Failure Notes}
+In Counterexample-Guided Inductive Synthesis \citep{solarlezama2008sketching}, a genuine witness $w$ defines a sound filter $K_w = \{p \in P : S(p,w)\} \supseteq G$. Targeting identity on $D=\{-1,0,1\}$, witness $p(-1)=-1$ eliminates both \texttt{abs(x)} and \texttt{max(x,-x)} while sparing \texttt{abs(x) if x >= 0 else x}; the prose rule ``avoid \texttt{abs}'' fails both decisions. A note skipping only exact rejected bytes is duplicated identically by a hash set. Published verbal reflection (Reflexion \citep{shinn2023reflexion}: HumanEval $0.80\to 0.91$, MBPP $0.80\to 0.77$, hard Rust $0.52/0.60/0.68$) omits counts of valid unseen candidates vetoed by prose; intrinsic self-correction can degrade reasoning \citep{huang2024selfcorrect}, irrelevant text distracts LLMs \citep{shi2023distracted}, and test-time compute gains depend on difficulty \citep{snell2024testtime}. Even at $\beta=0, \rho=1/2$, exclusion precision flips optimal success between $1$ and $0$. \emph{Audit ruling:} Flagged the $\le 5$ pp prose-note ceiling as an unmeasured effect-size hypothesis. \emph{Local test:} Held-out byte-deduplicated finite-domain CPU replay (depth-$\le 3$ expressions over $\{-2,\dots,2\}$) comparing locked prose notes against exact-byte cache, CEGIS witnesses, and length-matched shuffled/neutral text controls via paired 95\% family-cluster bootstrap.
+
+\subsection{\texttt{GN06}: The Online Verifier-Noise Estimation Catch-22}
+On a single-verifier stream, $q = P(V=0) = \pi\beta + (1-\pi)(1-\alpha)$ leaves three unknowns $(\pi,\alpha,\beta)$ \citep{hui1980estimating,scott2013asymmetric}. At $\alpha=0$, $q=0.80$ is identical under $(\beta=0,\pi=0.20)$ (Hard Nogood optimal) and $(\beta=0.75,\pi=0.80)$ (Greedy optimal). Eight online estimators fail:
+(1)~single-verifier streams are underidentified;
+(2)~self-consistency re-querying measures variance $p_V(1-p_V)$, which is $0$ on deterministic errors \citep{berthon2021confidence,liu2023identifiability};
+(3)~$M=2$ disagreement gives 3 cells for 5 unknowns and biases $\hat{\beta}_1 = \beta_1 - c_1/(1-\beta_2)$ down by $-50\%$ to $-75\%$ under correlation $0.50$--$0.75$ \citep{vacek1985effect,pepe2007insights};
+(4)~$M\ge 3$ Dawid--Skene EM \citep{dawid1979maximum,allman2009identifiability,jaffe2015estimating,zhang2016spectral} fails under instance-dependent difficulty \citep{albert2004cautionary}: infinite-sample 3-verifier EM underestimates $\beta=0.224$ as $0.0330$ ($-85.3\%$, inflating $\hat{\rho}$ from $0.50$ to $0.6322$) and $\beta=0.20$ as $0.1112$ ($-44.4\%$);
+(5)~Hui--Walter depth stratification breaks when $\beta(d)$ increases with depth;
+(6)~negative-only trap control pools have $\partial\ell/\partial\beta \equiv 0$ (zero Fisher information for $\beta$; \citep{oleson2011programmatic});
+(7)~per-episode paired positive+negative controls require $n_+ \in [196,1153]$ ($200$--$600+$ calls/episode), suffer $1/(1-\alpha-\beta)^2$ variance blowup ($2.04\times$--$4.00\times$; \citep{scott2015rate}), and miss frontier TV shift $|\beta_{\text{frontier}}-\beta_{\text{pool}}|$; and
+(8)~closed-loop recovery updates suffer self-fulfilling censorship ($\hat{\beta}=0$), $p_{\text{solve}}$ attenuation, and pruning lockout spirals.
+\emph{Audit ruling:} Keep marginal non-identifiability and zero negative-pool Fisher information; test richer histories and direct $M$-verifier ensembling empirically. \emph{Local test:} Local CPU search benchmark ($B=200$ calls/episode, $\ge 200$ seeds) testing whether online estimators beat offline $\lambda_{\text{fixed}}$ and direct $M=3$ OR/majority ensembling by $>+2$ pp.
+
+\subsection{\texttt{GN07}: Compute and Context Parity Tax of Hard Nogoods}
+Exhaustive local enumeration over all $(4!)^3 = 13{,}824$ three-ranking tapes of four actions under exact feedback ($\beta=0$) and a 6-token/$6f$-FLOP budget proves plain greedy restarts solve $7{,}992/13{,}824$ ($37/64 = 57.81\%$) vs.\ $6{,}912/13{,}824$ ($50.00\%$) for hard nogoods paying a 2-token singleton ban fee ($1{,}728$ tapes favor plain vs.\ $648$ hard). Controls: a shared sound key covering all three traps solves $13{,}824/13{,}824$; a $0$-token free singleton solves $10{,}368/13{,}824$. For causal prompts of length $P$ with $k$ rule tokens and $D$ decode steps across $L$ layers, $h$ query heads, and head width $d$, logical attention FLOPs rise by
+\begin{equation}
+\Delta F_{\text{attn}} = 4Lhd\left[kP + \frac{k(k+1)}{2} + Dk\right],
+\end{equation}
+while live KV suffix memory rises by $2Lkh_{\text{kv}}db$ bytes \citep{dao2022flash,kwon2023vllm}, and window limits $P+k+D \le W$ risk evidence displacement and position effects \citep{liu2024lost}. \emph{Audit ruling:} Keep the finite token opportunity-cost witness; target GPU throughput and per-token distraction remain unmeasured. \emph{Local test:} Verified 13,824-tape witness extended to real traces metering FLOPs, logical/physical/cache-hit tokens, RSS/VRAM, evidence displacement, and wall-clock latency across faithful, neutral, shuffled, external-mask, and no-injection restart arms.
+
+\subsection{\texttt{GN08}: Non-IID Correlated False-Rejects Targeting True Novelty}
+By $\bar{\beta} = (1-\pi_{\text{novel}})\beta_{\text{canon}} + \pi_{\text{novel}}\beta_{\text{target}}$, setting $\bar{\beta}=\pi_{\text{novel}}=0.01$ and $\beta_{\text{canon}}=0$ yields $\beta_{\text{target}}=1.00$ ($100\times$ concentration), dropping depth-10 Hard Nogood survival from $0.9044$ to $9.77\times 10^{-14}$ ($\beta_{\text{target}}=0.95$) or $0$ ($\beta_{\text{target}}=1.0$). Under persistent mixture bias $Z(x^*)\sim\operatorname{Bernoulli}(\gamma)$ plus transient noise $\beta_{\text{iid}}$, three results bind scalar decay: (1)~Persistence Floor $\Pr[\text{all }m\text{ reject}] = \gamma + (1-\gamma)\beta_{\text{iid}}^m \ge \gamma$; (2)~Birth--Death trap equilibrium $k_{\text{eq}}=\lambda/(1-\lambda)$ capping $N_{\text{visits}}(x^*) < B/M_{\text{trap}}$; and (3)~Zeno Refresh-Trap ($1{,}881\times$ cooldown inflation at $\beta^*=0.95$ vs.\ $0.01$) and No-Feasible-Dial Inequality $M_{\text{trap}} > B / \lceil\ln 2 / (-\ln\beta^*)\rceil$. Monte Carlo checks ($M_{\text{trap}}=20, B=200$, $1{,}000$ trials) drop oracle-best Soft Nogood success from $1.000$ (IID) to $0.257$ ($\gamma=0$), $0.149$ ($\gamma=0.80$), and $0.000$ ($\gamma=1.0$) while spending $19.4\%$--$92.0\%$ of calls on leaked traps. Real-world novelty penalties are documented in peer review \citep{boudreau2016looking,wang2017bias}, software benchmarks ($61.1\%$ flagged in original SWE-bench, $59.4\%$ of $138$ frontier-failed SWE-bench Verified tasks, $31.08\%$ test-flawed passes in SWE-Bench+ \citep{aleithan2024swebenchplus,openai2026swebench}), LLM judges \citep{panickssery2024self,zheng2023judging}, Goodhart ratchets \citep{skalse2022reward,gao2023scaling,stroebl2024inference}, and adversarial-corruption bandits \citep{lykouris2018stochastic,zhong2021pss}. \emph{Audit ruling:} Killed generalized numerical thresholds (``$<35\%$ of IID'' and arbitrary-correlation $1-\gamma$ bounds); scope $1-\gamma$ strictly to the persistent-mixture model of mass $\gamma$. \emph{Local test:} Matched-compute local CPU + SWE-Bench+ Python harness ($B_{\text{eff}}=200, \ge 500$ seeds) comparing blind $\lambda^*(\bar{\beta},\rho)$ against orthogonal behavioral-verifier escalation at $\bar{\beta}=0.01, \kappa\ge 90, \gamma\ge 0.50$.
+
+\subsection{\texttt{GN09}: Adaptive Switching Thrashing and Break-Even Horizons}
+Switching presets across a block of length $H$ with detection delay $d$, bounded step gain $\Delta>0$, and probe/migration/return cost $C>0$ obeys $G(H)\le \Delta\max(0,H-d)-C$, allowing a strict win only at $d + \lfloor C/\Delta\rfloor + 1$ (e.g., $d=12, C=3, \Delta=0.05 \implies H=73$). Adversarial tracking bounds (EXP3/EXP3.S \citep{auer2002nonstochastic}) and minimax $T^{2/3}$ switching regret \citep{dekel2014switching} do not guarantee finite-horizon wins. Distinguishing Bernoulli regimes $(0.55,0.45)$ vs.\ $(0.45,0.55)$ at error $\le 0.05$ requires $n \ge 133$ samples. Hysteresis deadband $h$ forfeits $Lh/2$ on sub-threshold edges, average-dwell-time stability \citep{hespanha1999stability} gives no throughput-optimal dwell, and removing a nogood penalty cannot resurrect a permanently pruned sole valid branch without state restoration. \emph{Audit ruling:} Flagged any claim that an online controller cannot beat fixed presets at mean dwell $16$ as unmeasured. \emph{Local test:} 256 paired held-out CPU streams of 512 episodes (flip probability $1/16$, mean dwell $16$, matched per-episode CPU cap $\tau$, two negative controls) requiring one-sided $0.05/13$ familywise bootstrap lower bounds $>0$ against all 13 fixed presets.
+
+\subsection{\texttt{GN10}: Kinetic Proofreading, Immunology, and Pheromone Dynamics}
+Three biological literatures constrain exclusion mechanisms: (1)~Hopfield--Ninio kinetic proofreading achieves $f_0^n$ error suppression only via $n$ irreversible out-of-equilibrium checkpoints paying free-energy dissipation $\Delta\mu \ge n k_B T \ln(1/f_0)$ and correct-substrate discard flux \citep{hopfield1974kinetic,ninio1975kinetic,ehrenberg1980thermodynamic,murugan2012speed,mckeithan1995kinetic,sartori2013kinetic}; bare decay $\lambda^t$ delays re-evaluation by $O(1/\ln(1/\lambda))$ without lowering $\beta$ and fails under correlated errors ($c=1$); (2)~thymic negative selection yields exponential survival loss $f_{\text{surv}}=(1-p)^{N_s}\approx\exp(-pN_s)$ \citep{deboer1993diverse,percus1993probability}, requiring two-sided windowing \citep{detours1999explaining} and quorum sensing \citep{butler2013quorum}, while shrinking $p\to 0$ leaves exponential trap holes with $k$-CNF hardness \citep{stibor2005negative,stibor2006hamming,stibor2007phase}; and (3)~canonical Ant System uses positive attraction rather than negative exclusion \citep{dorigo1996ant}, MAX--MIN Ant System needs explicit bounds $[\tau_{\min},\tau_{\max}]$ \citep{stutzle2000mmas}, noisy ACO requires evaporation $\propto 1/\operatorname{poly}(n,\sigma^2)$ \citep{doerr2011runtime,friedrich2016robustness}, and \emph{Monomorium pharaonis} uses a three-pheromone bifurcation network ($33$\,min short attractive vs.\ $78$\,min repellent) governed by $T_{\text{revisit}}/\tau_{\text{decay}}$ \citep{robinson2005noentry,robinson2008decay}. \emph{Audit ruling:} Killed transfer claims asserting biological analogies prove a production winner; use them strictly to construct falsifiable algorithmic comparators. \emph{Local test:} Matched-compute CPU CSP/graph sweep ($n\in\{16,64,256\}$, $\rho,\beta,\alpha,c,p$) comparing static $\lambda^*(\beta,\rho)$ against Proofread Bounded Reactive Exclusion ($k\in\{1,2,3\}$, $[\tau_{\min},\tau_{\max}]$, revisit-driven tenure) across four validity controls.
+
+\subsection{\texttt{GN11}: Layer-by-Layer Deterministic Execution Collar Applicability}
+Establishes $\operatorname{Effect}(x,s)\Rightarrow I(x,s)$ at Layer~0: letting denial weight $w(k)=\lambda^k$ authorize execution once $w(k)<\theta$ admits forbidden effects for all $k > \log\theta/\log\lambda$ while $I=0$. Local enumeration over slots 1--4 after a slot-0 denial records $0$ unauthorized effects under an independent commit gate across greedy, hard, and soft schedules, versus $4, 0, 3$ effects when eligibility alone triggers the sink. At Layer~1, exact complete-key memoization saves $(n-1)c$ over $n$ identical deterministic failures while executing passing repair $B$ on $(A,A,B)$ (lost under a family ban). At Layer~2, up to $m$ independent draws stopping at first pass give $P(\text{miss}\mid\text{good})=\beta^m$ and $P(\text{admit}\mid\text{bad})=1-(1-\alpha)^m$. At Layer~3, over three expiring offers with two checks, greedy, hard, and soft score $2/3, 1/3, 2/3$. At Layer~4, under a two-display cap, reordering \texttt{AAB} to \texttt{ABA} causes a family cooldown to hide urgent incident \texttt{B}. Cross-layer L3/L1 coupling repeats identical failing proposals at slots $0,2,4,6$ under one-slot decay vs.\ once under exact memoization. \emph{Audit ruling:} Reject authority by expiry unconditionally; toy sinks do not certify deployed atomic commit wiring. \emph{Local test:} Verified Python~3 effect-sink recorder ($0$ vs.\ $3$ effects) scaled to real commit paths under Protocol~3.
+
+% ============================================================================
+\section{Act-1 CS/ML Empirical and Methodological Benchmarks}
+
+\subsection{Specialist-Synthesizing Meta-Engine vs.\ Monolithic Scaling (Track T1268)}
+Under equalized whole-system energy, hardware, data, and human-engineering budgets, a frozen, model-agnostic specialist-synthesizing meta-engine outperforms direct monolithic scaling (and both uniform primitive-space random search C1 and per-query no-reuse search C2) only inside a bounded amortization-and-verifiability window: post-freeze volume must exceed $Q > Q^* = (F_A - F_B)/(c_B - c_A)$ while development-verifier acceptance stays aligned with independent OOD concealed-audit validity. Seven dead ends were pruned across 20 references: Sutton's essay endorses general search and learning rather than proving monolithic single-network dominance \citep{sutton2019bitter}; test-time vs.\ parameter scaling reverses by difficulty and volume \citep{snell2024testtime,hoffmann2022chinchilla,polu2022formal,dosovitskiy2021vit,luscher2019rwth}; finite tests and proxy rewards miss omitted specs \citep{liu2023evalplus,gao2023scaling,weyuker1982testing,tamplin2003chess}; verification compute is substantial ($\approx 16{,}000$ checking vs.\ $\approx 35{,}000$ solving CPU-hours \citep{heule2016pythagorean}; MSA cliffs \citep{jumper2021alphafold}); showcase wins hide failed-domain denominators and human-prior subsidies \citep{romeraparedes2023funsearch,li2020random,ericsson2024nas,dodge2019show,cawley2010overfitting,mcgeoch2001experimental}; and historical game/vision studies lack matched-compute counterfactuals \citep{campbell2002deepblue,silver2017alphago,recht2019imagenet}. Blind audit killed pretraining-contaminated public showcases (bin packing, chess endgames), zero-cost oracle routing, and non-binding toy Boolean serving windows, leaving a preregistered 4-arm procedural benchmark over two unrelated model families sweeping $1\times/4\times/16\times$ hardware energy and $Q\in\{1,100,10{,}000\}$ with both Type-I and Type-II concealed audit reporting.
+
+\subsection{Full-Denominator Accounting for Non-Local Conjecture Search (Track T1269)}
+Under sealed full-denominator accounting (charging every invalid, duplicate, timed-out, gate-rejected, and refuted attempt against fixed verifier budget $B$ and matched total compute $B_{\text{propose}} + B_{\text{verify}}$), a four-constraint Non-Local generator (Blind, Absurd, Plausible, Falsifiable) has no established positive expected yield over budget-matched Local Sensible search and Public-Consistent Uniform Random search. Fixed-budget yield obeys
+\begin{equation}
+\frac{\mathbb{E}[V]}{B} = \left(\frac{\mathbb{E}[A]}{B}\right) \cdot \left(\frac{\mathbb{E}[V]}{\mathbb{E}[A]}\right),
+\end{equation}
+so ranking by conditional precision $V/A$ reverses true yield $V/B$ whenever gate rejections go uncharged ($2/2=1.00$ vs.\ $3/4=0.75$ in precision loses $0.50$ vs.\ $0.75$ in yield). Seven dead ends were pruned: hindsight survivor bias ($1-0.95^k = 0.642$ false-hit rate at $k=20$; \citep{cawley2010overfitting}), post-hoc BH-FDR shortlists \citep{benjamini1995fdr,benjamini2001by}, raw syntactic distance without truth-table canonicalization \citep{shastri2020gray}, static infrastructure diagram confounds \citep{knight2011zoo,kersting2001feeders}, finite-trace spurious invariants \citep{ernst2001daikon}, and unpriced random comparisons \citep{bergstra2012random,gneiting2007scoring,hoeffding1963inequalities}. Blind audit killed handicapped unconditioned random arms, zero-power $p=1-n/N$ BH screening, leaked public topologies, tautological distance shells, and unpriced proposer compute, defining a sealed procedural switching-graph benchmark paired 1:1 with sham worlds and simultaneous Hoeffding intervals.
+
+\subsection{Deterministic Replay Collar on Open-Source C/C++ and Rust Codebases}
+A local-host empirical benchmark evaluated deterministic compile-and-replay verification across 30 code targets (20 real OSS targets across \texttt{tinyxml2}, \texttt{cJSON}, \texttt{rapidjson}, \texttt{stb}, \texttt{bytes}, \texttt{semver}, \texttt{itoa}, plus 10 synthetic negative-control decoys in \texttt{utilcore\_cpp} and \texttt{utilcore\_rs}) with independent hostile audit of every replayed alarm (Table~\ref{tab:oss}).
+
+\begin{table}[h]
+\centering
+\caption{Empirical deterministic-replay benchmark on 30 C/C++ and Rust targets (full denominator).}
+\label{tab:oss}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Metric} & \textbf{Result} & \textbf{Audit Detail} \\
+\midrule
+Targets / worker errors & 30 / 3 (10.0\%) & Full denominator retained (\texttt{CR\_01} semver, \texttt{CR\_03}/\texttt{CR\_23} stb). \\
+Reported / deterministically replayed alarms & 16 / 16 (\textbf{100\%}) & Every alarm compiled and reproduced under ASan/UBSan or Rust probe. \\
+Real OSS alarms confirmed under hostile audit & \textbf{15 / 15} (0 refuted) & 13 C/C++ (\texttt{tinyxml2}: 2, \texttt{cJSON}: 4, \texttt{rapidjson}: 5, \texttt{stb}: 2); 2 Rust (\texttt{bytes}). \\
+Negative-control decoys alarmed / replayed & 1 / 10 (0.10 FAR) & \texttt{CR\_22} (\texttt{BoundedRingBuffer}): genuine low-impact moved-from SEGV. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Confirmed real OSS defects span severe memory-safety bugs (null-deref SEGV in \texttt{tinyxml2::XMLNode::InsertAfterChild}; self-aliasing UAF in \texttt{StrPair::SetStr}; dangling \texttt{child->prev} UAF after \texttt{cJSONUtils\_SortObject}; invalid free on reference strings in \texttt{overwrite\_item}; self-key UAF in \texttt{replace\_item\_in\_object}; truncated UTF-8 heap-buffer-overflow in \texttt{rapidjson::UTF8::Decode}; self-move-assignment and sub-value aliasing UAFs in \texttt{GenericDocument}/\texttt{GenericValue::CopyFrom}; NUL/EOF+1 heap-buffer-overflows in \texttt{stb\_c\_lexer.h}) and state/logic defects (escaped-backslash desync in \texttt{cJSON\_Minify}; unnested UTF-8 BOM stripping and UTF-32 surrogate acceptance in \texttt{rapidjson}; inverted \texttt{PartialOrd<BytesMut>} for \texttt{Vec<u8>} and \texttt{\&str} in Rust \texttt{bytes}). Enforcing deterministic replay eliminated unverifiable prose alarms ($0$ refuted) and even surfaced an unintended moved-from invariant crash inside a negative-control decoy.
+
+\subsection{Hybrid 3:1 Attention Residual Tug-of-War (\texttt{Qwen3.5-0.8B} vs.\ \texttt{4B} on Single V100)}
+On a single Tesla V100-PCIE-32GB ($87.14$\,s total: $27.98$\,s for \texttt{Qwen3.5-0.8B} [24L: 18 linear, 6 full], $58.95$\,s for \texttt{Qwen3.5-4B} [32L: 24 linear, 8 full]), we measured per-layer residual projections onto factual retrieval logits across length-matched flat prompts ($n=16$ per regime; $n=8$ clean controls). Identical-prompt null controls passed to exact floating-point zero (\texttt{max\_abs\_layer\_proj\_diff = 0.0}, \texttt{margin\_diff = 0.0}) and flat clean accuracy was $1.00$ (mean margin $10.7317$ in 0.8B; $7.9336$ in 4B). \textbf{Methodological exclusion:} two prompt-intervention arms that truncated 22\,KB inputs from $3{,}436.6$ tokens down to $125.6$--$151.6$ tokens were invalidated as a prompt-length truncation confound and are excluded from Table~\ref{tab:hybrid} and all claims.
+
+\begin{table}[h]
+\centering
+\caption{Unconfounded flat-prompt residual projections across 3:1 hybrid models on one V100 ($n=16$, \texttt{fact\_win\_rate} $= 1.0$).}
+\label{tab:hybrid}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Flat Regime} & \textbf{Seq Len} & \textbf{0.8B Margin} & \textbf{0.8B Full} & \textbf{0.8B Lin.} & \textbf{4B Margin} & \textbf{4B Full} & \textbf{4B Lin.} \\
+\midrule
+\texttt{flat\_short\_0kb}       &   40.6 & 7.5525 & $+0.17132$ & $-0.00718$ & 4.0105 & $+0.29225$ & $-0.02499$ \\
+\texttt{flat\_mid\_8kb\_early}  & 1243.6 & 8.8110 & $+0.17543$ & $-0.00767$ & \textbf{2.0210} & $+0.22772$ & \textbf{$-0.04360$} \\
+\texttt{flat\_mid\_8kb\_mid}    & 1243.6 & 9.2568 & $+0.18467$ & $-0.00700$ & 3.5576 & $+0.29579$ & $-0.03896$ \\
+\texttt{flat\_long\_22kb\_early}& 3436.6 & 8.7747 & $+0.16839$ & $-0.00792$ & \textbf{2.1611} & $+0.23579$ & \textbf{$-0.04224$} \\
+\texttt{flat\_long\_22kb\_mid}  & 3438.6 & 9.3091 & $+0.18666$ & $-0.00771$ & 4.0908 & $+0.32150$ & $-0.03790$ \\
+\texttt{flat\_long\_22kb\_late} & 3436.6 & 8.7402 & $+0.18134$ & $-0.00603$ & 5.8120 & $+0.34337$ & $-0.01927$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across every flat regime, \texttt{full\_attention} drives positive factual retrieval (peaking at L19: $+0.838$ to $+0.926$ in 0.8B; L27: $+1.812$ to $+2.502$ in 4B), while \texttt{linear\_attention} exerts net negative opposition. Scaling $5\times$ to 4B amplifies early-needle negative linear projection by $5.5\times$--$6.0\times$ (peaking at L29 $-0.50055$, L30 $-0.17924$, plus negative final-layer L31 $-0.18328$ at 22\,KB early vs.\ $+0.25799$ at 22\,KB late), cutting 4B early-needle margin by $46\%$--$50\%$ ($4.01 \to 2.02$--$2.16$) while 0.8B stays stable ($7.55 \to 8.77$--$8.81$). This motivates strictly length-matched causal layer patching in Protocol~2.
+
+% ============================================================================
+\section{Final Single Decisive Test Statement}
+
+On a single Linux workstation paired with a single Tesla V100-PCIE-32GB GPU under strict full-denominator accounting (jointly metering wall-clock time, CPU/GPU cycles, tokens, KV occupancy, store maintenance, calibration calls, and restarts), execute a preregistered three-stage local-glass evaluation: (1)~synthetic SAT/CEGIS phase-boundary sweep crossing $\beta \in \{0, 0.01, 0.10, 0.30, 0.50\}$, $\rho \in \{0.25, 0.50, 0.75\}$, independent vs.\ state-persistent errors, and a $1\%$ novelty stratum ($\beta_{\text{novel}}=1, \beta_{\text{other}}=0$), transferring to ASan-instrumented C/C++ and pytest repair fixtures with a serially interleaved single-V100 advisory LLM judge; (2)~strictly length-matched causal layer patching of the hybrid 3:1 \texttt{linear\_attention} vs.\ \texttt{full\_attention} residual tug-of-war across \texttt{Qwen3.5-0.8B} and \texttt{Qwen3.5-4B} at 0\,KB, 8\,KB, and 22\,KB; and (3)~inert effect-sink fault injection (false, unknown, post-check revocation, and restart) auditing $\operatorname{Effect}(x,s) \Rightarrow I(x,s)$ at every simulated commit path. Any scalar $(\beta,\rho)$ preset claim is refuted if held-out simultaneous 95\% family-clustered confidence intervals fail to beat the strongest frozen task comparator (or degrade clean-regime solve rate below $0$) across fresh, sticky, and novel strata; any mechanistic mitigation claim is refuted unless length-matched patching recovers 4B early-needle logit margin with zero clean-regime accuracy loss; and any deterministic execution collar implementation fails immediately if a single unauthorized effect is recorded while $I(x,s)$ is false, unknown, or revoked.
+
+\medskip
+\noindent\texttt{certifies\_zero\_unknowns: false}
+
+% ============================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{albert2004cautionary} P.~S. Albert and L.~E. Dodd. A cautionary note on the robustness of latent class models for estimating diagnostic error without a gold standard. \emph{Biometrics}, 60(2):427--435, 2004. \url{https://doi.org/10.1111/j.0006-341X.2004.00187.x}
+\bibitem{aleithan2024swebenchplus} R.~Aleithan, H.~Xue, M.~M. Mohajer, E.~Nnorom, G.~Uddin, and S.~Wang. SWE-Bench+: Enhanced coding benchmark for LLMs. \emph{arXiv:2410.06992}, 2024.
+\bibitem{allman2009identifiability} E.~S. Allman, C.~Matias, and J.~A. Rhodes. Identifiability of parameters in latent structure models with many observed variables. \emph{Ann.\ Statist.}, 37(6A):3099--3132, 2009. \url{https://doi.org/10.1214/09-AOS689}
+\bibitem{ansotegui2012community} C.~Ans\'otegui, J.~Gir\'aldez-Cru, and J.~Levy. The community structure of SAT formulas. \emph{SAT 2012}, LNCS 7317:410--423, 2012.
+\bibitem{ansotegui2019community} C.~Ans\'otegui, M.~L. Bonet, J.~Gir\'aldez-Cru, J.~Levy, and L.~Simon. Community structure in industrial SAT instances. \emph{JAIR}, 66:443--472, 2019.
+\bibitem{atserias2011clause} A.~Atserias, J.~K. Fichte, and M.~Thurley. Clause-learning algorithms with many restarts and bounded-width resolution. \emph{JAIR}, 40:353--373, 2011.
+\bibitem{audemard2009glucose} G.~Audemard and L.~Simon. Predicting learnt clauses quality in modern SAT solvers. \emph{IJCAI-09}, pp.~399--404, 2009. \url{https://ijcai.org/proceedings/2009/74}
+\bibitem{audemard2012restarts} G.~Audemard and L.~Simon. Refining restarts strategies for SAT and UNSAT. \emph{CP 2012}, LNCS 7514:118--126, 2012.
+\bibitem{audibert2010best} J.-Y. Audibert, S.~Bubeck, and R.~Munos. Best arm identification in multi-armed bandits. \emph{COLT 2010}, pp.~41--53, 2010.
+\bibitem{auer2002nonstochastic} P.~Auer, N.~Cesa-Bianchi, Y.~Freund, and R.~E. Schapire. The nonstochastic multiarmed bandit problem. \emph{SIAM J.\ Comput.}, 32(1):48--77, 2002.
+\bibitem{balint2012probsat} A.~Balint and U.~Sch\"oning. Choosing probability distributions for stochastic local search and the role of make versus break. \emph{SAT 2012}, LNCS 7317:16--29, 2012.
+\bibitem{balint2015sat2012} A.~Balint, A.~Belov, M.~J\"arvisalo, and C.~Sinz. Overview and analysis of the SAT Challenge 2012 solver competition. \emph{Artificial Intelligence}, 223:120--155, 2015.
+\bibitem{battiti1994reactive} R.~Battiti and G.~Tecchiolli. The reactive tabu search. \emph{ORSA J.\ Comput.}, 6(2):126--140, 1994.
+\bibitem{benjamini1995fdr} Y.~Benjamini and Y.~Hochberg. Controlling the false discovery rate. \emph{JRSS-B}, 57(1):289--300, 1995.
+\bibitem{benjamini2001by} Y.~Benjamini and D.~Yekutieli. The control of the false discovery rate in multiple testing under dependency. \emph{Ann.\ Statist.}, 29(4):1165--1188, 2001.
+\bibitem{bensasson2001width} E.~Ben-Sasson and A.~Wigderson. Short proofs are narrow---resolution made simple. \emph{JACM}, 48(2):149--169, 2001.
+\bibitem{bergstra2012random} J.~Bergstra and Y.~Bengio. Random search for hyper-parameter optimization. \emph{JMLR}, 13:281--305, 2012.
+\bibitem{berthon2021confidence} A.~Berthon, B.~Han, G.~Niu, T.~Liu, and M.~Sugiyama. Confidence scores make instance-dependent label-noise learning possible. \emph{ICML 2021}, PMLR 139:825--836, 2021.
+\bibitem{bianchi2009survey} L.~Bianchi, M.~Dorigo, L.~M. Gambardella, and W.~J. Gutjahr. A survey on metaheuristics for stochastic combinatorial optimization. \emph{Natural Computing}, 8:239--287, 2009.
+\bibitem{boudreau2016looking} K.~J. Boudreau, E.~C. Guinan, K.~R. Lakhani, and C.~Riedl. Looking across and looking beyond the knowledge frontier. \emph{Management Science}, 62(10):2765--2783, 2016.
+\bibitem{butler2013quorum} T.~C. Butler, M.~Kardar, and A.~K. Chakraborty. Quorum sensing allows T cells to discriminate between self and nonself. \emph{PNAS}, 110(29):11833--11838, 2013.
+\bibitem{campbell2002deepblue} M.~Campbell, A.~J. Hoane, and F.~Hsu. Deep Blue. \emph{Artificial Intelligence}, 134(1-2):57--83, 2002.
+\bibitem{cawley2010overfitting} G.~C. Cawley and N.~L.~C. Talbot. On over-fitting in model selection and subsequent selection bias in performance evaluation. \emph{JMLR}, 11:2079--2107, 2010.
+\bibitem{chvatal1988many} V.~Chv\'atal and E.~Szemer\'edi. Many hard examples for resolution. \emph{JACM}, 35(4):759--768, 1988.
+\bibitem{dao2022flash} T.~Dao, D.~Y. Fu, S.~Ermon, A.~Rudra, and C.~R\'e. FlashAttention: Fast and memory-efficient exact attention with IO-awareness. \emph{arXiv:2205.14135}, 2022.
+\bibitem{dawid1979maximum} A.~P. Dawid and A.~M. Skene. Maximum likelihood estimation of observer error-rates using the EM algorithm. \emph{Applied Statistics}, 28(1):20--28, 1979.
+\bibitem{deboer1993diverse} R.~J. De~Boer and A.~S. Perelson. How diverse should the immune system be? \emph{Proc.\ R.\ Soc.\ B}, 252(1335):171--175, 1993.
+\bibitem{dechter1989tree} R.~Dechter and J.~Pearl. Tree clustering for constraint networks. \emph{Artificial Intelligence}, 38(3):353--366, 1989.
+\bibitem{dechter1990enhancement} R.~Dechter. Enhancement schemes for constraint processing. \emph{Artificial Intelligence}, 41(3):273--312, 1990.
+\bibitem{dekel2014switching} O.~Dekel, J.~Ding, T.~Koren, and Y.~Peres. Bandits with switching costs: $T^{2/3}$ regret. \emph{arXiv:1310.2997}, 2014.
+\bibitem{detours1999explaining} V.~Detours and A.~S. Perelson. Explaining high alloreactivity as a quantitative consequence of affinity-driven thymocyte selection. \emph{PNAS}, 96(9):5153--5158, 1999.
+\bibitem{dodge2019show} J.~Dodge, S.~Gururangan, D.~Card, R.~Schwartz, and N.~A. Smith. Show your work: Improved reporting of experimental results. \emph{EMNLP 2019}, 2019.
+\bibitem{doerr2011runtime} B.~Doerr, F.~Neumann, D.~Sudholt, and C.~Witt. Runtime analysis of the 1-ANT ant colony optimizer. \emph{Theor.\ Comput.\ Sci.}, 412(12-14):1629--1644, 2011.
+\bibitem{dorigo1996ant} M.~Dorigo, V.~Maniezzo, and A.~Colorni. Ant system: optimization by a colony of cooperating agents. \emph{IEEE Trans.\ SMC-B}, 26(1):29--41, 1996.
+\bibitem{dosovitskiy2021vit} A.~Dosovitskiy et~al. An image is worth 16x16 words. \emph{arXiv:2010.11929}, 2021.
+\bibitem{droste2006upper} S.~Droste, T.~Jansen, and I.~Wegener. Upper and lower bounds for randomized search heuristics in black-box optimization. \emph{Theory Comput.\ Syst.}, 39(4):525--544, 2006.
+\bibitem{ehrenberg1980thermodynamic} M.~Ehrenberg and C.~Blomberg. Thermodynamic constraints on kinetic proofreading in biosynthetic pathways. \emph{Biophys.\ J.}, 31(3):333--358, 1980.
+\bibitem{ericsson2024nas} L.~Ericsson et~al. Neural architecture search warm-start analysis. \emph{NeurIPS 2024}, 2024.
+\bibitem{ernst2001daikon} M.~D. Ernst, J.~Cockrell, W.~G. Griswold, and D.~Notkin. Dynamically discovering likely program invariants to support program evolution. \emph{IEEE TSE}, 27(2):99--123, 2001.
+\bibitem{friedrich2016robustness} T.~Friedrich, T.~K\"otzing, M.~S. Krejca, and A.~M. Sutton. Robustness of ant colony optimization to noise. \emph{Evolutionary Computation}, 24(4):661--686, 2016.
+\bibitem{froleyks2021sat2020} N.~Froleyks, M.~Heule, M.~Iser, M.~J\"arvisalo, and M.~Suda. SAT Competition 2020. \emph{Artificial Intelligence}, 301:103572, 2021.
+\bibitem{gao2023scaling} L.~Gao, J.~Schulman, and J.~Hilton. Scaling laws for reward model overoptimization. \emph{ICML 2023}, PMLR 202:10833--10857, 2023.
+\bibitem{garivier2011ducb} A.~Garivier and E.~Moulines. On upper-confidence bound policies for switching bandit problems. \emph{arXiv:0805.3415}, 2011.
+\bibitem{glover1989tabu1} F.~Glover. Tabu search---Part~I. \emph{ORSA J.\ Comput.}, 1(3):190--206, 1989.
+\bibitem{glover1990tabu2} F.~Glover. Tabu search---Part~II. \emph{ORSA J.\ Comput.}, 2(1):4--32, 1990.
+\bibitem{gneiting2007scoring} T.~Gneiting and A.~E. Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{JASA}, 102(477):359--378, 2007.
+\bibitem{gomes1998boosting} C.~P. Gomes, B.~Selman, and H.~Kautz. Boosting combinatorial search through randomization. \emph{AAAI-98}, pp.~431--437, 1998.
+\bibitem{hespanha1999stability} J.~P. Hespanha and A.~S. Morse. Stability of switched systems with average dwell-time. \emph{CDC 1999}, pp.~2655--2660, 1999.
+\bibitem{heule2016pythagorean} M.~J.~H. Heule, O.~Kullmann, and V.~W. Marek. Solving and verifying the Boolean Pythagorean triples problem via cube-and-conquer. \emph{arXiv:1605.00723}, 2016.
+\bibitem{heule2019sat2018} M.~J.~H. Heule, M.~J\"arvisalo, and M.~Suda. SAT Competition 2018. \emph{JSAT}, 11(1):133--154, 2019.
+\bibitem{hoeffding1963inequalities} W.~Hoeffding. Probability inequalities for sums of bounded random variables. \emph{JASA}, 58(301):13--30, 1963.
+\bibitem{hoffmann2022chinchilla} J.~Hoffmann et~al. Training compute-optimal large language models. \emph{arXiv:2203.15556}, 2022.
+\bibitem{hoos2002adaptive} H.~H. Hoos. An adaptive noise mechanism for WalkSAT. \emph{AAAI-02}, pp.~655--660, 2002.
+\bibitem{hoos2004sls} H.~H. Hoos and T.~St\"utzle. \emph{Stochastic Local Search: Foundations and Applications}. Morgan Kaufmann, 2004.
+\bibitem{hopfield1974kinetic} J.~J. Hopfield. Kinetic proofreading: A new mechanism for reducing errors in biosynthetic processes requiring high specificity. \emph{PNAS}, 71(10):4135--4139, 1974.
+\bibitem{huang2007restarts} J.~Huang. The effect of restarts on the efficiency of clause learning. \emph{IJCAI-07}, pp.~2318--2323, 2007.
+\bibitem{huang2024selfcorrect} J.~Huang et~al. Large language models cannot self-correct reasoning yet. \emph{ICLR 2024}, 2024.
+\bibitem{hui1980estimating} S.~L. Hui and S.~D. Walter. Estimating the error rates of diagnostic tests. \emph{Biometrics}, 36(1):167--171, 1980.
+\bibitem{hutter2002saps} F.~Hutter, D.~A.~D. Tompkins, and H.~H. Hoos. Scaling and probabilistic smoothing: Efficient dynamic local search for SAT. \emph{CP 2002}, LNCS 2470:233--248, 2002.
+\bibitem{igel2003nfl} C.~Igel and M.~Toussaint. On classes of functions for which No Free Lunch results hold. \emph{IPL}, 86(6):317--321, 2003.
+\bibitem{igel2004nfl} C.~Igel and M.~Toussaint. A No-Free-Lunch theorem for non-uniform distributions of target functions. \emph{JMMA}, 3(4):313--322, 2004.
+\bibitem{jaffe2015estimating} A.~Jaffe, B.~Nadler, and Y.~Kluger. Estimating the accuracies of multiple classifiers without labeled data. \emph{AISTATS 2015}, \emph{arXiv:1407.7644}, 2015.
+\bibitem{jumper2021alphafold} J.~Jumper et~al. Highly accurate protein structure prediction with AlphaFold. \emph{Nature}, 596:583--589, 2021.
+\bibitem{kersting2001feeders} W.~H. Kersting. IEEE radial distribution test feeders. \url{https://ewh.ieee.org/soc/pes/dsacom/testfeeders/testfeeders.pdf}
+\bibitem{knight2011zoo} S.~Knight, H.~X. Nguyen, N.~Falkner, R.~Bowden, and M.~Roughan. The Internet Topology Zoo. \emph{IEEE JSAC}, 29(9):1765--1775, 2011.
+\bibitem{kwon2023vllm} W.~Kwon et~al. Efficient memory management for large language model serving with PagedAttention. \emph{arXiv:2309.06180}, 2023.
+\bibitem{li2020random} L.~Li and A.~Talwalkar. Random search and reproducibility for neural architecture search. \emph{UAI}, PMLR 115, 2020.
+\bibitem{liu2023evalplus} J.~Liu, C.~S. Xia, Y.~Wang, and L.~Zhang. Is your code generated by ChatGPT really correct? \emph{NeurIPS 2023}, \emph{arXiv:2305.01210}, 2023.
+\bibitem{liu2023identifiability} Y.~Liu, H.~Cheng, and K.~Zhang. Identifiability of label noise transition matrix. \emph{ICML 2023}, PMLR 202, 2023.
+\bibitem{liu2024lost} N.~F. Liu et~al. Lost in the middle: How language models use long contexts. \emph{TACL}, 12:157--173, 2024.
+\bibitem{luby1993optimal} M.~Luby, A.~Sinclair, and D.~Zuckerman. Optimal speedup of Las Vegas algorithms. \emph{IPL}, 47(4):173--180, 1993.
+\bibitem{luscher2019rwth} C.~L\"uscher et~al. RWTH ASR systems for LibriSpeech: Hybrid vs.\ attention. \emph{Interspeech 2019}, 2019.
+\bibitem{lykouris2018stochastic} T.~Lykouris, V.~Mirrokni, and R.~Paes~Leme. Stochastic bandits robust to adversarial corruptions. \emph{STOC 2018}, pp.~114--122, 2018.
+\bibitem{mannor2011side} S.~Mannor and O.~Shamir. From bandits to experts: On the value of side-observations. \emph{arXiv:1106.2436}, 2011.
+\bibitem{marques1999grasp} J.~P. Marques-Silva and K.~A. Sakallah. GRASP: A search algorithm for propositional satisfiability. \emph{IEEE Trans.\ Comput.}, 48(5):506--521, 1999.
+\bibitem{mcgeoch2001experimental} C.~C. McGeoch. Experimental analysis of algorithms. \emph{Notices of the AMS}, 48(3):304--311, 2001.
+\bibitem{mckeithan1995kinetic} T.~W. McKeithan. Kinetic proofreading in T-cell receptor signal transduction. \emph{PNAS}, 92(11):5042--5046, 1995.
+\bibitem{moskewicz2001chaff} M.~W. Moskewicz, C.~F. Madigan, Y.~Zhao, L.~Zhang, and S.~Malik. Chaff: Engineering an efficient SAT solver. \emph{DAC 2001}, pp.~530--535, 2001.
+\bibitem{murugan2012speed} A.~Murugan, D.~A. Huse, and S.~Leibler. Speed, dissipation, and error in kinetic proofreading. \emph{PNAS}, 109(30):12034--12039, 2012.
+\bibitem{nieuwenhuis2006dpllt} R.~Nieuwenhuis, A.~Oliveras, and C.~Tinelli. Solving SAT and SAT modulo theories: From an abstract DPLL procedure to DPLL(T). \emph{JACM}, 53(6):937--977, 2006.
+\bibitem{ninio1975kinetic} J.~Ninio. Kinetic amplification of enzyme discrimination. \emph{Biochimie}, 57(5):587--595, 1975.
+\bibitem{oleson2011programmatic} D.~Oleson, A.~Sorokin, G.~Laughlin, V.~Hester, J.~Le, and L.~Biewald. Programmatic gold: Targeted and scalable quality assurance in crowdsourcing. \emph{AAAI Workshop WS-11-11}, pp.~43--48, 2011.
+\bibitem{openai2026swebench} OpenAI. Why SWE-bench Verified no longer measures frontier coding capabilities. \texttt{openai.com}, Feb.\ 2026.
+\bibitem{panickssery2024self} A.~Panickssery, S.~R. Bowman, and S.~Feng. LLM evaluators recognize and favor their own generations. \emph{NeurIPS 2024}, \emph{arXiv:2404.13076}, 2024.
+\bibitem{pepe2007insights} M.~S. Pepe and H.~Janes. Insights into latent class analysis of diagnostic test performance. \emph{Biostatistics}, 8(2):474--484, 2007.
+\bibitem{percus1993probability} J.~K. Percus, O.~E. Percus, and A.~S. Perelson. Probability of self-nonself discrimination. \emph{PNAS}, 90(5):1691--1695, 1993.
+\bibitem{pipatsrisawat2011power} K.~Pipatsrisawat and A.~Darwiche. On the power of clause-learning SAT solvers as resolution engines. \emph{Artificial Intelligence}, 175(2):512--525, 2011.
+\bibitem{polu2022formal} S.~Polu et~al. Formal mathematics statement curriculum learning. \emph{arXiv:2202.01344}, 2022.
+\bibitem{recht2019imagenet} B.~Recht, R.~Roelofs, L.~Schmidt, and V.~Shankar. Do ImageNet classifiers generalize to ImageNet? \emph{ICML 2019}, PMLR 97, 2019.
+\bibitem{rice1976selection} J.~R. Rice. The algorithm selection problem. \emph{Advances in Computers}, 15:65--118, 1976.
+\bibitem{robinson2005noentry} E.~J.~H. Robinson, D.~E. Jackson, M.~Holcombe, and F.~L.~W. Ratnieks. `No entry' signal in ant foraging. \emph{Nature}, 438(7067):442, 2005.
+\bibitem{robinson2008decay} E.~J.~H. Robinson, K.~E. Green, E.~A. Jenner, M.~Holcombe, and F.~L.~W. Ratnieks. Decay rates of attractive and repellent pheromones in an ant foraging trail network. \emph{Insectes Sociaux}, 55(3):246--251, 2008.
+\bibitem{romeraparedes2023funsearch} B.~Romera-Paredes et~al. Mathematical discoveries from program search with large language models. \emph{Nature}, PMID 38096900, 2023.
+\bibitem{rowe2009nfl} J.~E. Rowe, M.~D. Vose, and A.~H. Wright. Reinterpreting No Free Lunch. \emph{Evolutionary Computation}, 17(1):117--129, 2009.
+\bibitem{russo2014posterior} D.~Russo and B.~Van~Roy. Learning to optimize via posterior sampling. \emph{Math.\ Oper.\ Res.}, 39(4):1221--1243, 2014.
+\bibitem{sartori2013kinetic} P.~Sartori and S.~Pigolotti. Kinetic versus energetic discrimination in biological copying. \emph{Phys.\ Rev.\ Lett.}, 110(18):188101, 2013.
+\bibitem{schoning1999probabilistic} U.~Sch\"oning. A probabilistic algorithm for $k$-SAT and constraint satisfaction problems. \emph{FOCS 1999}, pp.~410--414, 1999.
+\bibitem{schumacher2001nfl} C.~Schumacher, M.~D. Vose, and L.~D. Whitley. The No Free Lunch and problem description length. \emph{GECCO 2001}, pp.~565--570, 2001.
+\bibitem{scott2013asymmetric} C.~Scott, G.~Blanchard, and G.~Handy. Classification with asymmetric label noise. \emph{COLT 2013}, PMLR 30:489--511, 2013.
+\bibitem{scott2015rate} C.~Scott. A rate of convergence for mixture proportion estimation. \emph{AISTATS 2015}, PMLR 38:838--846, 2015.
+\bibitem{selman1994walksat} B.~Selman, H.~A. Kautz, and B.~Cohen. Noise strategies for improving local search. \emph{AAAI-94}, pp.~337--343, 1994.
+\bibitem{shastri2020gray} A.~Shastri and E.~Frachtenberg. Gray code vs.\ binary encoding locality. \emph{arXiv:2007.12159}, 2020.
+\bibitem{shi2023distracted} F.~Shi et~al. Large language models can be easily distracted by irrelevant context. \emph{ICML 2023}, PMLR 202, 2023.
+\bibitem{shinn2023reflexion} N.~Shinn et~al. Reflexion: Language agents with verbal reinforcement learning. \emph{NeurIPS 2023}, 2023.
+\bibitem{silver2017alphago} D.~Silver et~al. Mastering the game of Go without human knowledge. \emph{Nature}, 550:354--359, 2017.
+\bibitem{skalse2022reward} J.~Skalse, N.~Howe, D.~Krasheninnikov, and D.~Krueger. Defining and characterizing reward hacking. \emph{NeurIPS 2022}, \emph{arXiv:2209.13085}, 2022.
+\bibitem{snell2024testtime} C.~Snell et~al. Scaling LLM test-time compute optimally can be more effective than scaling model parameters. \emph{arXiv:2408.03314}, 2024.
+\bibitem{solarlezama2008sketching} A.~Solar-Lezama. \emph{Program Synthesis by Sketching}. Tech.\ Rep.\ UCB/EECS-2008-176, UC Berkeley, 2008.
+\bibitem{stibor2005negative} T.~Stibor, P.~Mohr, J.~Timmis, and C.~Eckert. Is negative selection appropriate for anomaly detection? \emph{GECCO 2005}, 2005.
+\bibitem{stibor2006hamming} T.~Stibor, J.~Timmis, and C.~Eckert. On the appropriateness of negative selection defined over Hamming shape-space. \emph{ICARIS 2006}, 2006.
+\bibitem{stibor2007phase} T.~Stibor. Phase transition and the computational complexity of generating $r$-contiguous detectors. \emph{ICARIS 2007}, LNCS 4628, 2007.
+\bibitem{stroebl2024inference} B.~Stroebl, S.~Kapoor, and A.~Narayanan. Inference scaling fLaws: The limits of LLM resampling with imperfect verifiers. \emph{arXiv:2411.17501}, 2024.
+\bibitem{stutzle2000mmas} T.~St\"utzle and H.~H. Hoos. MAX--MIN Ant System. \emph{Future Gener.\ Comput.\ Syst.}, 16(8):889--914, 2000.
+\bibitem{sutton2019bitter} R.~S. Sutton. The Bitter Lesson. \url{http://www.incompleteideas.net/IncIdeas/BitterLesson.html}, 2019.
+\bibitem{tamplin2003chess} J.~A. Tamplin and G.~McC. Haworth. Ken Thompson's 6-man tables and the 50-move rule. \emph{ACG10}, 2003.
+\bibitem{vacek1985effect} P.~M. Vacek. The effect of conditional dependence on the evaluation of diagnostic tests. \emph{Biometrics}, 41(4):959--968, 1985.
+\bibitem{wang2017bias} J.~Wang, R.~Veugelers, and P.~Stephan. Bias against novelty in science. \emph{Research Policy}, 46(8):1416--1436, 2017.
+\bibitem{weinberger1990correlated} E.~D. Weinberger. Correlated and uncorrelated fitness landscapes and how to tell the difference. \emph{Biological Cybernetics}, 63(5):325--336, 1990.
+\bibitem{weyuker1982testing} E.~J. Weyuker. On testing non-testable programs. \emph{The Computer Journal}, 25(4):465--470, 1982.
+\bibitem{whitley1991deception} L.~D. Whitley. Fundamental principles of deception in genetic search. \emph{FOGA 1}, pp.~221--241, 1991.
+\bibitem{wolpert1997nfl} D.~H. Wolpert and W.~G. Macready. No Free Lunch theorems for optimization. \emph{IEEE Trans.\ Evol.\ Comput.}, 1(1):67--82, 1997.
+\bibitem{zhang2016spectral} Y.~Zhang, X.~Chen, D.~Zhou, and M.~I. Jordan. Spectral methods meet EM: A provably optimal algorithm for crowdsourcing. \emph{JMLR}, 17(102):1--44, 2016.
+\bibitem{zheng2023judging} L.~Zheng et~al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. \emph{NeurIPS 2023}, \emph{arXiv:2306.05685}, 2023.
+\bibitem{zhong2021pss} Z.~Zhong, W.~C. Cheung, and V.~Y.~F. Tan. Probabilistic sequential shrinking: A best arm identification algorithm for stochastic bandits with corruptions. \emph{ICML 2021}, \emph{arXiv:2010.07904}, 2021.
+
+\end{thebibliography}
+
+\end{document}

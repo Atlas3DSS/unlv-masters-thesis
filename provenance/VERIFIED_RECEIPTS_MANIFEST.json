@@ -1,0 +1,105 @@
+{
+  "schema_version": "unlv_masters_thesis_provenance/v1",
+  "updated_utc": "2026-12-19T09:48:00Z",
+  "certifies_zero_unknowns": false,
+  "blinding_policy": "Zero blinded evaluation metrics, zero blind vault files, and zero private internal strategies are included anywhere in this public repository.",
+  "pinned_public_corpora": {
+    "uncheatable_eval_dec2026_v1": {
+      "n_docs": 57,
+      "sha256": "3dbd7d9d360e9bc47f0c2af1a4f83e12b5ba47ea81352a535a4ece8a0f0da288"
+    },
+    "atlas_trunk_gate_telemetry_schema_v1": {
+      "standard": "JSON Schema Draft 2020-12",
+      "sha256": "4189597c8b523fc4c537f9360824d8f702660729d89a2a7a7dfd24624f9bec44"
+    },
+    "qwen3_5_4b_config": {
+      "upstream_repo": "Qwen/Qwen3.5-4B",
+      "upstream_sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+    }
+  },
+  "public_verified_studies": [
+    {
+      "study_id": "G0_QWEN_DYAD_3TIER_PARITY",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "Qwen3.5-4B PyTorch RTX 3090 (bpb=1.206869, 22.34 tok/s, 3/3 VRAM==RAM==NVMe bit-exact SHA d5aa881980c79f3e) vs native atlas-ingine V100 sm_70 (bpb=1.206895, 70.72 tok/s, 8.06 GiB); Qwen3.8-Flash-Next 512E Cleaved MoE (bpb=1.096505, 3/3 LRU parity across 25.2G==17.0G==8.85G); Qwen3.8-27B-NVFP4 (bpb=1.018387, 17.97 tok/s).",
+      "artifact_sha256": "8cce58826b19b6ec"
+    },
+    {
+      "study_id": "G1_QWEN35_4B_MLP_I_NEURAL_FPGA_SOCKETS",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "Exact SwiGLU MLP-I gauge permutation (max_logit_diff=1.645e-5, bit-exact parity); physical I_active=8704 slice equivalence; causal_shuffle_collar_drop=+0.083196 bpb (+1.878 vs hot head); tile=128 k=1 improved Dec 2026 bpb (-0.000913 -> 1.206025); Draft 2020-12 0 errors.",
+      "artifact_sha256": "79d5906730c580daf2f4fb5bf9a74b8ba705544c16d0a44d9701b39796c59e8b"
+    },
+    {
+      "study_id": "TICK_TOCK_NVME_KV_BEAM_V2_NOTHINK_Q4",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "100.0% (32/32) verbatim recall on Qwen3.5-4B & Qwen3.5-0.8B at 4-bit (82.5 KB/TOCK) with 0 fact prefill FLOPs & 0 DeltaNet fact pass; K7 drop-L3 NLL=0.272 vs full-text 0.246; H2D 163-597 us << 4555 us 3-DeltaNet TICK.",
+      "artifact_sha256": "att-985bcf54"
+    },
+    {
+      "study_id": "TICK_TOCK_LEAVE1OUT_SUB4BIT_NOPE_RADIUS",
+      "date_utc": "2026-12-19",
+      "status": "PASS_WITH_CLIFFS",
+      "summary": "Exact Q4 floor (Q4=100% -> Q3=58.3% -> Q2=0.0%); 100.0% NoPE position-invariance through offset=32768 (95.8% at 131K, 8.3% at 524K); minimal 5-of-8 100% TOCK core [L7,L11,L15,L19,L27] = 402.4 KB total.",
+      "artifact_sha256": "att-31b9974b+att-4f7abd7b"
+    },
+    {
+      "study_id": "TICK_TOCK_2HOP_3HOP_AND_1000_FACT_O1_ROUTER",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "100.0% (24/24) order-invariant 2-Hop ([A,B]==[B,A]) and 3-Hop ([A,B,C]==[C,A,B]) across completely separate offline Q4 NVMe slabs; 100.0% (32/32) over 1,000-entity SQLite O(1) NVMe router (82.8 us lookup).",
+      "artifact_sha256": "att-c025799a+att-76430e80"
+    },
+    {
+      "study_id": "TICK_TOCK_LONG_SLAB_SPEEDUP_AND_BRIDGE_RESCUE",
+      "date_utc": "2026-12-19",
+      "status": "PASS",
+      "summary": "100.0% (12/12) exact verbatim recall across L=512 (4.80x), L=1024 (8.22x; all8_q4 alone 100% at 10.37x), and L=2048 (17.08x speedup, 142.5 ms vs 2433.5 ms text) via K7-Q4 + 12-token entity bridge.",
+      "artifact_sha256": "att-47de7cbb+att-37e847e9"
+    },
+    {
+      "study_id": "MULTI_SLAB_IDENTICAL_SCHEMA_SINK_STRIP_FALSIFICATION",
+      "date_utc": "2026-12-19",
+      "status": "FALSIFIED_HYPOTHESIS",
+      "summary": "Identical-schema K-slab drop (K1=100%, K2=50%, K4=33.3%, K8=4.2%) was NOT rescued by stripping duplicate pos-0 attention sinks (25.0% / 0.0%), isolating identical-schema key competition.",
+      "artifact_sha256": "att-1b9547a9"
+    },
+    {
+      "study_id": "ZERO_ORACLE_ANTIHEBBIAN_LOOP2_KILL",
+      "date_utc": "2026-12-19",
+      "status": "FALSIFIED_NOGOOD",
+      "summary": "On 40/40 hard override failures, zero-oracle in-layer Anti-Hebbian -C recovered 0.0% (trailing logit-ban 12.5% and verbal rejection 87.5%) and cut same-token innocent recall 95.0%->67.5% at c_max=0.12.",
+      "artifact_sha256": "att-f0c246d0"
+    },
+    {
+      "study_id": "ISOTEMPLATE_144B_MASK_XOR_CONFOUND_KILL",
+      "date_utc": "2026-12-19",
+      "status": "FALSIFIED_CONFOUND",
+      "summary": "Read-only 144B active-tile bitmask probe collapsed from AUROC 0.986/1.000 (prompt-confounded) to 0.502-0.514 (chance) on 240 identical-template identical-operator 3d x 3d multiplications while logit entropy held 0.657-0.783.",
+      "artifact_sha256": "att-559a1337"
+    },
+    {
+      "study_id": "GLOBAL_FOLKLORE_NARRATIVE_ATOMICS",
+      "date_utc": "2026-12-18",
+      "status": "PASS",
+      "summary": "Atlas-8 reaches 100% coverage at 275.2 b MDL across 32 global texts (8 traditions) where Propp-31/Campbell-17 score 0% on Kishotenketsu/Qasida (Markov z=-33.98 p=0.0002; ATU-333 within-cluster 0.888 vs 0.636 p=0.0002).",
+      "artifact_sha256": "att-f0900c06"
+    },
+    {
+      "study_id": "EXP8_STAGE2_OHC_PROSODY_DISENTANGLEMENT",
+      "date_utc": "2026-12-18",
+      "status": "PASS",
+      "summary": "+6.359 semitone unseen-speaker acoustic pitch steering across 12/12 strictly unseen speakers (p=0.000244, 0 DSP at eval, Whisper 1-WER=0.9240).",
+      "artifact_sha256": "att-39c1db32"
+    }
+  ],
+  "sealed_blind_studies_zero_bits_exposed": [
+    "EXP7_BRINE_MAPS_PREREG02_TO_08 (7/8 sealed read-only 0444/0555; PREREG-01 paused)",
+    "PICTOGRAPHIC_2P5D_4FAMILY_BLIND_SUITE (Egyptian TLA, Classical Chinese 2D IDS, ORACC Akkadian Cuneiform, Sutton SignWriting 2.5D / Zero-Shot Auslan Regimes A & B + blinded clinical video audit)",
+    "EXP4_EXP5_EXP6_BOUNDED_AIRLOCK_STACK (Exp 6 FP32-4096 active on Blackwell PRO 6000; 0 blind bits exposed)"
+  ]
+}

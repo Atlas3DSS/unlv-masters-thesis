@@ -1,0 +1,82 @@
+# Empirical Machine Learning & Systems Ledger (Verified through 2026-12-19)
+
+Every measurement below comes from real weights, frozen post-cutoff or zero-contamination synthetic evaluation benchmarks, deterministic replay checks, and sealed read-only (`0444/0555`) SHA-256 vaults. Negative results and confound kills are listed alongside positive results at equal prominence.
+
+---
+
+## 1. Cross-Engine 3-Tier Determinism (`Qwen3.5` / `Qwen3.8` Dyad — Gate 0)
+
+Evaluated on `57/57` frozen post-cutoff December 2026 `UncheatableEval` documents (`corpus sha256 = 3dbd7d9d360e9bc4`, tokenizer-invariant `bits/byte = (total_nll_nats / ln 2) / total_utf8_bytes`).
+
+| Runtime & Model | Hardware | VRAM (GiB) | Speed (tok/s) | Dec 2026 `bpb` | Cross-Tier Parity |
+|---|---|---:|---:|---:|---|
+| PyTorch/HF `Qwen3.5-4B` BF16 (hot VRAM) | RTX 3090 (`sm_86`) | `9.24` | `22.34` | `1.206869` | Bit-exact across VRAM == Pinned RAM (`0.446 tok/s`) == NVMe mmap (`0.032 tok/s`), SHA `d5aa8819...` |
+| Native `atlas-ingine` `Qwen3.5-4B` BF16 | Tesla V100 (`sm_70`) | `8.06` | `70.72` | `1.206895` | `|Δbpb| = 2.6×10⁻⁵` vs PyTorch; `96/96` bit-exact on `--kv-fp8`; `3.17×` faster than PyTorch 3090 |
+| Native `atlas-ingine` `Qwen3.8-Flash-Next` (`512E` Cleaved MoE) | Tesla V100 (`sm_70`) | `8.85` – `17.0` | `6.18` – `8.33` | `1.096505` | 3/3 bit-exact LRU parity across `25.2G == 17.0G == 8.85G` (`sha=c1a968d0...`), `-0.1104 bpb` vs 4B |
+| Native `atlas-ingine` `Qwen3.8-27B-NVFP4` (Dense) | Tesla V100 (`sm_70`) | `19.7` | `17.97` | `1.018387` | `-0.1885 bpb` vs 4B |
+
+---
+
+## 2. Gauge-Permuted Tile-Aligned MLP-`I` Neural-FPGA Sockets (Gate 1)
+
+Profiled SwiGLU channel importance $s_{l,i} = \mathbb{E}[|\text{SiLU}(W_{\text{gate},l}[i]x)\cdot(W_{\text{up},l}[i]x)|]\cdot\|W_{\text{down},l}[:,i]\|_2$ on `16` disjoint calibration passages (`0` overlap with `57` Dec 2026 test docs), jointly permuted `(gate, up, down)` per layer, and physically truncated tail blocks aligned to `tile = 128` and `tile = 256` (`0` FLOP / `0` HBM on idle sockets).
+
+### `Qwen3.5-4B` (`32` layers, `I = 9216 = 36×256`, FP32 on V100)
+
+| Condition | `I_active` | Cleave % | Dec 2026 `bpb` | `Δbpb` vs Base | Finding |
+|---|---:|---:|---:|---:|---|
+| Unpermuted baseline | `9216` | `0.00%` | `1.206938` | `0.000000` | Reference |
+| Exact SwiGLU gauge permutation | `9216` | `0.00%` | `1.206937` | `-0.000001` | `max_logit_diff = 1.65×10⁻⁵`, bit-exact greedy parity |
+| Cold tail `tile=128`, `k=1` | `9088` | `1.39%` | `1.206025` | **`-0.000913`** | **Pruning 128 dead channels/layer improved held-out `bpb`** |
+| Cold tail `tile=256`, `k=1` | `8960` | `2.78%` | `1.210311` | `+0.003373` | Physical slice matches zero-mask bit-for-bit |
+| Cold tail `tile=256`, `k=2` (safe knee) | `8704` | `5.56%` | `1.220514` | `+0.013576` | Largest `tile=256` cleave within `<= 0.015 Δbpb` |
+| Cold tail `tile=256`, `k=4` | `8192` | `11.11%` | `1.245047` | `+0.038109` | Beats 3-seed random null by **`-0.0832 bpb`** (`1.3282`) |
+| Hot head drop `tile=256`, `k=4` | `8192` | `11.11%` | `3.123078` | `+1.916140` | Sanity upper bound (`+1.878 bpb` worse than cold tail) |
+
+- **Quantization micro-audit (`gs = 16` 4-bit active MLP):** Deterministic `rtn` (`bpb = 1.228899`) beat single-shot inference `sr` (`1.242695`).
+- **Scale-law boundary (`Qwen3.5-0.8B`, `I = 3584 = 14×256`):** Ordering held (`causal_shuffle_collar_drop = +0.188 bpb`), but even `k = 1` (`7.14%`) exceeded `0.015 Δbpb` (`status = fail`). Neural-FPGA tail cleaving requires `>= 4B` MLP width.
+
+---
+
+## 3. Tick-Tock Pre-RoPE NVMe KV-Cache Beaming on Hybrid 3:1 Models (`Qwen3.5-4B` & `0.8B`)
+
+`Qwen3.5-4B` has `32` layers = `24` Gated DeltaNet (`linear_attention`, no KV-cache) + only `8` `full_attention` (`TOCK`) layers (`n_kv_heads = 4`, `head_dim = 256`). Offline pre-encoded facts stored **pre-RoPE** in 4-bit (`~82.5 KB / TOCK layer` for a ~`75`-token slab) are staged `NVMe → pinned RAM` ahead of time and DMA'd `pinned RAM → GPU` in `163–597 µs` — completely hidden inside the measured `4,555 µs` `3`-DeltaNet `TICK` compute window.
+
+### 3.1 Unmemorized Synthetic Ledger Recall, Precision Cliff, and Minimal Layer Core (`N = 32`)
+
+| Arm (`0` fact prefill FLOPs, `0` DeltaNet fact pass) | Exact Match | Mean Target NLL | Bytes / Slab | Notes |
+|---|---:|---:|---:|---|
+| `A0` No-context null | `0.0%` (`0/32`) | `34.409` | `0 B` | Proves zero pretraining leakage |
+| `A9` Mismatched-fact KV null | `0.0%` (`0/32`) | `28.753` | `2.60 MB` | Wrong fact KV = `0%` |
+| `A1` Exact text full prefill (ceiling) | `100.0%` (`32/32`) | `0.246` | `288 B` text | Pays full `32`-layer prefill (`119.6 ms`) |
+| `A2` All-8 `TOCK` FP16 | `100.0%` (`32/32`) | `0.444` | `2.60 MB` | Prefill `80.9 ms` (`1.48×` faster) |
+| `A3` All-8 `TOCK` Q8 | `100.0%` (`32/32`) | `0.456` | `1.31 MB` | Zero quantization loss |
+| **`A3b` All-8 `TOCK` Q4** | **`100.0%` (`32/32`)** | **`0.345`** | **`659 KB`** | **Exact lossless precision floor (`79.2 ms`)** |
+| **`K7` Top-7 `TOCK` (drop `L3`) Q4** | **`100.0%` (`32/32`)** | **`0.272`** | **`563 KB`** | **Lowest beamed NLL (`+0.026` vs full text)** |
+| **`K5` Minimal core (`[L7,L11,L15,L19,L27]`) Q4** | **`100.0%` (`32/32`)** | **`0.480`** | **`402 KB`** | **`84.4%` of 32-layer model untouched** |
+| `Q3` (3-bit) / `Q2` (2-bit) on all-8 | `58.3%` / `0.0%` | `1.711` / `83.28` | `498 KB` / `335 KB` | Sharp quantization cliff below 4-bit |
+
+- **Cross-scale replication:** Identical **`100.0%` (`32/32`)** on `Qwen3.5-0.8B` (`A2`, `A3`, `A3b`, `K7`).
+- **NoPE position-invariance radius (`Qwen3.5-4B` `75%` NoPE key dims):** `100.0%` exact match across offsets `0`, `512`, `4,096`, and **`32,768`**; `95.8%` at `131,072`; collapses to `8.3%` at `524,288`.
+
+### 3.2 Multi-Hop Compositional Beaming, `1,000`-Fact Router, and Long-Slab Speedup Curve
+
+- **2-Hop Order-Invariant Composition (`N = 24`, 2 separate Q8 NVMe slabs):** Forward `[A,B] = 100.0%` (`NLL = 0.328`), reversed `[B,A] = 100.0%` (`NLL = 0.337`), null `0.0%`.
+- **3-Hop Order-Invariant Composition (`N = 24`, 3 separate Q4 NVMe slabs):** Forward `[A,B,C] = 100.0%` (`NLL = 0.265`), scrambled `[C,A,B] = 100.0%` (`NLL = 0.293`), null `0.0%`.
+- **`1,000`-Entity SQLite `O(1)` NVMe Router (`N = 32` queries):** **`100.0%`** exact match; `82.8 µs` SQLite lookup, `1.91 ms` NVMe→Pinned, `3.28 ms` H2D, `77.99 ms` query prefill.
+- **Long-Slab Speedup Crossover (`N = 12` per length, `K7-Q4 + 12-tok index bridge` vs Full Text Prefill):**
+  - `L = 512` tokens: **`100.0%`** (`95.6 ms` vs `458.5 ms` = **`4.80×`** speedup; `all8_q4` alone `100%` at `77.9 ms` = `5.88×`)
+  - `L = 1,024` tokens: **`100.0%`** (`99.1 ms` vs `814.3 ms` = **`8.22×`** speedup; `all8_q4` alone `100%` at `78.6 ms` = **`10.37×`**)
+  - `L = 2,048` tokens: **`100.0%`** (`142.5 ms` vs `2,433.5 ms` = **`17.08×`** speedup; `all8_q4` alone `91.7%` at `117.5 ms` = **`20.72×`**)
+- **Honest Failure Shape (Identical-Schema Multi-Slab Interference):** Concatenating `K` independent slabs sharing identical boilerplate dropped `K1 = 100% → K2 = 50% → K4 = 33.3% → K8 = 4.2%`. Stripping duplicate position-0 `<|im_start|>system` attention sinks did NOT rescue `K = 4/8` (`25.0% / 0.0%`), isolating identical-schema key competition rather than sink duplication.
+
+---
+
+## 4. Batched Parallel Masks, Fast-Weight Repulsion, and Confound Kills
+
+| Mechanism Tested | Verified Positive Behavior | Honest Falsification / Boundary |
+|---|---|---|
+| **`B = 4` Shared-HBM Parallel Tile Masks (`144–288 B`)** | **`3.767×`** speedup vs `4×` sequential on `4B` (`3.805×` on `0.8B`), `0.0` instant `M = 1` reset diff. | Unpermuted `{0,1}` & raw signed `{-1,0,+1,+2}` hurt unseen symbolic NLL (`5.97 → 9.18 / 13.80`); gentle `±6%` gains on G1-permuted tiles acted as generic regularizers (`5.71` vs mismatched-prose `5.39`). |
+| **Schmidhuber 1991/1993 FWP `+A` vs Anti-Hebbian `-C` (`2×2` Array)** | `7/7` pass on easy capitals (`2.50×` `B=4` speedup, `|ρ_ab| = 0.260`, `C_wide` margin `7.92` vs base `4.66`, `+0.013` non-same-token neighbor delta). | **Killed under hostile zero-oracle Loop-2 testing (`40/40` hard override failures):** `-C` recovered **`0.0%`** (vs `12.5%` output logit-ban and `87.5%` verbal rejection) while cutting same-token innocent accuracy from `95.0% → 67.5%` at `c_max = 0.12`. |
+| **Strictly Read-Only `144 B` Bitmask-`XOR` Bluff Probe** | Separated prompt-shifted confident lies from grounded prompts (`AUROC = 0.986 / 1.000` vs logit entropy `0.6025`). | **Killed under strict zero-confound identical-operator testing (`240` `3d × 3d` multiplications):** `144 B` XOR/ridge dropped to **`0.502–0.514` (chance)** while logit entropy retained `0.657` overall / `0.783` low-entropy. |
+| **Hardware Fiducial Pins / Loop Dropout / ParaTTT / Theta AE** | 3-silicon (`SM70/SM86/SM89`) outlier/SwiGLU-margin pins `ρ >= 0.9935`; Loop Dropout `+49.4 pp` at `t=2`; ParaTTT `130×` CUDA speedup + Slotine brake; Theta gauge cosine `1.0000`. | Bulk isotropic KL fiducials failed (`p = 0.154`); Loop Dropout failed on continuous Euler ODEs (`0.0878` vs `0.1095`); Gated DeltaNet beat 2-layer ParaTTT by `+18.43 pp` on short-context recall; `2×` weight AE collapsed 4-bit parity to `2.08%`. |

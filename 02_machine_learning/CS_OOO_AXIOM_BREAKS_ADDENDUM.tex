@@ -1,0 +1,75 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\title{Three Hardware Axioms That Break When Porting Out-of-Order Speculation to LLM Agents}
+\author{Masters Portfolio \#4 Addendum (Systems \& Computer Architecture)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+2026 LLM-agent runtimes import out-of-order (OoO) CPU primitives---Tomasulo scheduling, reorder-buffer (ROB) rollback, threshold gating, and copy-on-write state---without the silicon invariants that keep hardware speculation net-positive and isolated. Pairing six kernel-verified Lean 4.18.0 proofs (zero \texttt{sorryAx}, zero custom axioms) with an explicitly labeled analytic mechanistic model and live AMD Zen~3 silicon measurements, we isolate three broken axioms: open-loop gating under low negative predictive value (PVN) and static residency ($-43.7\%$ IPC, energy $1.316\to 1.372$), zero-noise sequential commit versus noisy monotonic verification ($3.292$ vs.\ $1.735$ cyc/pair), and partial-rollback non-interference ($\mathcal{C}\subsetneq\mathcal{O}$; Zen~3 $1.94\to 37.01\,\text{ns}$ leak through \texttt{0} return, $4096/4104\,\text{B}$ STLI aliasing, $13.3\times$ STLF cliff). Live LLM-agent execution remains open (\texttt{BOTH\_NOT\_YET\_ACHIEVED\_ON\_LIVE\_LLM\_AGENT}), bounded by three workstation falsification tests.
+\end{abstract}
+
+\section{Motivation and Dual-Grounding Scope}
+Recent agent systems port superscalar speculation onto tool-using LLMs: dependency-tracked dispatch (\emph{TomasuLLM}~\cite{tomasullm2026}, \emph{Speculative Actions}~\cite{specactions2026}), confidence gating (\emph{Cost-Aware Speculative Execution}~\cite{costaware2026}), and copy-on-write KV rollback (\emph{TransKV}~\cite{transkv2026}), borrowing from Tomasulo~\cite{tomasulo1967}, ROB precise interrupts~\cite{smith1988}, associative issue-queue wakeup complexity~\cite{palacharla1997}, Store Sets~\cite{chrysos1998}, and pipeline gating~\cite{manne1998,grunwald1998}. Silicon OoO assumes deterministic opcodes, exact address equality, and bounded microstate. Under our dual-grounding standard, every break cites published baselines plus both (a)~Lean~4.18.0 proofs (\texttt{scripts/OooAxiomBreaks.lean}, SHA-256 \nolinkurl{6c5ff3c89b8003b6a933d0af18bd1f797bb9f5d229adad1bbd4706fbabb4c422}; \texttt{lean4\_kernel\_receipt.txt}: 6 theorems, core axioms only) and (b)~live AMD Ryzen~9 5900XT (Zen~3, core~0) measurements (\texttt{ooo\_silicon\_discriminators\_zen3.json}, \texttt{ooo\_silicon\_gauntlet\_final\_zen3.json}) alongside an analytic mechanistic model (\texttt{ooo\_manne\_storesets\_honest\_v2.json}, explicitly not gem5).
+
+\section{Break 1: Open-Loop Gating vs.\ Miscalibrated PVN and Static Residency}
+Manne et al.~\cite{manne1998} pipeline gating stalls fetch when low-confidence in-flight branches satisfy $N_{\text{low-conf}}\ge M$, using Grunwald et al.~\cite{grunwald1998} PVN and specificity. It is an open-loop static fetch stall, not closed-loop delay-bounded control. Lean~4 \texttt{open\_loop\_gating\_degrades\_both\_delay\_and\_energy} (witness \texttt{open\_loop\_gating\_low\_pvn\_witness}) proves that whenever false-stall static energy exceeds saved wrong-path work ($n_f\Delta T P_s > n_t E_w$, $n_f\Delta T>0$), gating strictly worsens both delay and total energy. In our analytic sweep (\texttt{ooo\_manne\_storesets\_honest\_v2.json}) with static leakage, $M=1$ saves energy at $\text{PVN}=0.727$ ($1.624\to 1.369$, $p_{\text{mispred}}=0.12$), but at $\text{PVN}=0.11$ ($0.109$, $p_{\text{mispred}}=0.04$) triggers $2{,}732$ stalls, loses $-43.7\%$ IPC ($2.390\to 1.346$), raises total static+dynamic energy ($1.316\to 1.372$), and worsens EDP $1.85\times$. Held GPU KV caches magnify $P_s$ during agent stalls.
+
+\section{Break 2: Zero-Noise Sequential Commit vs.\ Noisy Monotonic Verification}
+CPU ROBs~\cite{smith1988} commit any non-faulting sequential op without optimizing a monotonic objective $J$ (\texttt{rob\_sequential\_commit\_not\_monotonic}). Store Sets (\texttt{SSIT}+\texttt{LFST})~\cite{chrysos1998} serialize memory timing under exact address equality ($\alpha=\beta=0$), separate from associative wakeup scaling~\cite{palacharla1997}; they do not prune semantic contradictions under noisy oracles. Lean~4 \texttt{permanent\_nogood\_locks\_out\_forever} proves one false rejection permanently excludes a valid target under hard bans, whereas \texttt{decaying\_nogood\_recovers\_in\_finite\_steps} guarantees recovery within $K$ ticks. In our finite \texttt{SSIT-64} sweep with hash collisions and non-aligned shift ($t=2317$), permanent hard exclusions collapse to $3.292$ cyc/pair ($2{,}318$ false serializations) vs.\ $1.746$ optimistic; blind global resets ($128..8000$) span $1.741..3.292$; per-entry 2-bit saturating decay (Yoaz et al.~\cite{yoaz1999}) wins at $1.735$ (and $2.297$ vs.\ $2.409..3.314$ under $0.5\%$ noise). Agents need monotonic commit-or-keep gates and per-entry decaying predictors.
+
+\section{Break 3: Partial-Rollback Non-Interference}
+Rollback isolates execution only when committed state equals observable state ($\mathcal{C}=\mathcal{O}$). Whenever $\mathcal{C}\subsetneq\mathcal{O}$, $\text{commit}=0\not\implies I(S;\mathcal{O})=0$ (Kocher~\cite{kocher1996,kocher2019}): physical mechanisms differ, while the partial-rollback theorem transfers (\texttt{partial\_rollback\_fails\_noninterference}: resetting $\mathcal{C}\to c_0$ equates committed state yet leaves distinct microstate in $\mathcal{O}$). Live AMD Zen~3 probes anchor hidden microstate invariants: an early-exit 64\,B compare returns identical \texttt{0} while leaking prefix length ($1.94\to 37.01\,\text{ns}$, $k=0..48\,\text{B}$); store-load stalls $+37\%$ at $+4096\,\text{B}$ ($0.646$ vs.\ $0.472\,\text{ns}$ load-load) yet vanishes at $+4104\,\text{B}$ ($0.448\,\text{ns}$, same L1D set), proving \texttt{[11:0]} partial-tag STLI aliasing; and $2\times 32\to 64$ split writes cause a $13.3\times$ STLF cliff ($0.444\to 5.894\,\text{ns}$). In agents, copy-on-write KV rollback leaves shared radix-cache residency, scheduler latency, and external tool effects inside $\mathcal{O}\setminus\mathcal{C}$.
+
+\section{Dual-Grounding Status and Real-World PVF-T Tests}
+All three breaks hold Lean~4 proofs plus analytic/Zen~3 anchors, but lack live speculative LLM-agent execution (\texttt{BOTH\_NOT\_YET\_ACHIEVED\_ON\_LIVE\_LLM\_AGENT}). Table~\ref{tab:dual} specifies each $\le 512$-char \texttt{PVF-T} test on physical hardware.
+
+\begin{table*}[t]
+\centering
+\caption{Dual-Grounding Status (\texttt{BOTH\_NOT\_YET\_ACHIEVED\_ON\_LIVE\_LLM\_AGENT} for B1--B3) and Real-World $\le 512$-Char \texttt{PVF-T} Tests.}
+\label{tab:dual}
+\scriptsize
+\begin{tabular}{@{}p{0.4cm}p{3.6cm}p{3.4cm}p{9.2cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Lean 4 Theorem(s)} & \textbf{Anchor} & \textbf{Real-World \texttt{PVF-T} ($\le 512$ chars)} \\
+\midrule
+B1 & \texttt{open\_loop\_gating\_degrades\_both\_delay\_and\_energy}, \texttt{...\_low\_pvn\_witness} & Analytic $\text{PVN}=0.11$: $-43.7\%$ IPC, $1.316\to 1.372$ E & \texttt{PVF-T1: Run fixed M=1 gating on live vLLM/SGLang speculative tool serving at PVN<=0.15 holding KV blocks; measure NVML joules \& latency vs ungated; kill B1 if both drop.} \\
+B2 & \texttt{rob\_sequential\_commit\_not\_monotonic}, \texttt{permanent\_nogood\_locks\_out\_forever}, \texttt{decaying\_nogood\_recovers\_in\_finite\_steps} & \texttt{SSIT-64} $t=2317$: $1.735$ (2-bit) vs.\ $3.292$ (hard), $1.741..3.292$ (TTL) & \texttt{PVF-T2: Run multi-agent speculative tool search with >=0.5\% verifier noise and prime-step shift; compare hard bans, global TTL, and 2-bit decay; kill B2 if hard ban or one TTL wins.} \\
+B3 & \texttt{partial\_rollback\_fails\_noninterference} & Zen~3: $1.94\to 37.01\,\text{ns}$ (\texttt{0} ret), $4096/4104\,\text{B}$ STLI, $13.3\times$ STLF & \texttt{PVF-T3: Run secret-conditioned speculative prefills with CoW KV rollback on shared-radix vLLM/SGLang; probe cross-request TTFT; kill B3 if rollback alone yields I(S;O)=0.} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Decisive 5-Line Falsification Test (Single Workstation)}
+\begin{enumerate}
+\item Compile \texttt{scripts/OooAxiomBreaks.lean} (Lean~4.18.0, zero \texttt{sorryAx}) and replay Zen~3 timing/STLI/STLF probes locally.
+\item Run \texttt{PVF-T1} at $\text{PVN}\le 0.15$; kill Break~1 if fixed $M=1$ lowers both NVML joules and latency.
+\item Run \texttt{PVF-T2} under $\ge 0.5\%$ noise + prime shift; kill Break~2 if hard bans or one global TTL beat 2-bit decay.
+\item Run \texttt{PVF-T3} on shared-radix KV rollback; kill Break~3 if probe TTFT yields $I(S;\mathcal{O})=0$ without partitioning.
+\item Surviving all four steps proves CPU-to-agent OoO ports require closed-loop PVN control, monotonic decaying verifiers, and partitioned constant-time rollback.
+\end{enumerate}
+
+\begin{thebibliography}{13}
+\bibitem{tomasullm2026} TomasuLLM (2026), \texttt{PUBLIC\_SUMMARY\_OR\_METADATA\_ONLY}.
+\bibitem{specactions2026} Speculative Actions (2026), \texttt{PUBLIC\_SUMMARY\_OR\_METADATA\_ONLY}.
+\bibitem{costaware2026} Cost-Aware Speculative Execution (2026), \texttt{PUBLIC\_SUMMARY\_OR\_METADATA\_ONLY}.
+\bibitem{transkv2026} TransKV (2026), \texttt{PUBLIC\_SUMMARY\_OR\_METADATA\_ONLY}.
+\bibitem{tomasulo1967} R.~M. Tomasulo, \emph{IBM J. Res. Dev.} 1967, doi:10.1147/rd.111.0025.
+\bibitem{smith1988} J.~E. Smith, A.~R. Pleszkun, \emph{IEEE Trans. Comput.} 1988, doi:10.1109/12.4607.
+\bibitem{palacharla1997} S.~Palacharla et al., \emph{ISCA} 1997, doi:10.1145/264107.264201.
+\bibitem{chrysos1998} G.~Z. Chrysos, J.~S. Emer, \emph{ISCA} 1998, doi:10.1109/isca.1998.694770.
+\bibitem{manne1998} S.~Manne, A.~Klauser, D.~Grunwald, \emph{ISCA} 1998, doi:10.1109/isca.1998.694769.
+\bibitem{grunwald1998} D.~Grunwald, A.~Klauser, S.~Manne, A.~Pleszkun, \emph{ISCA} 1998.
+\bibitem{yoaz1999} A.~Yoaz et al., \emph{ISCA} 1999.
+\bibitem{kocher1996} P.~C. Kocher, \emph{CRYPTO} 1996.
+\bibitem{kocher2019} P.~Kocher et al., \emph{IEEE S\&P} 2019, doi:10.1109/sp.2019.00002.
+\end{thebibliography}
+
+\end{document}
