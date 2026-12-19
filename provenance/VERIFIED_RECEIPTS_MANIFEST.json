@@ -165,6 +165,13 @@
       "status": "4_SURVIVED_4_FALSIFIED",
       "summary": "Pre-registered 8-primitive gauntlet on 669 thesis-clean nogoods + noisy-oracle & burst controls: SURVIVED = Sperner/Birkhoff minimal antichain (575->111 = 5.18x, 100.0% retention), k-core Corona max-w=2 (2.76x fewer probes than static hub, 3.55x vs random on unsup w>=3), Cook-Gordon cross-layer 1-bit airlock (-69.9% false kills, 145.8% true kills at 10% FP), Deborah/Little's-Law adaptive throttle (0 false reconciles vs 50-137 fixed caps under latency spikes). FALSIFIED = Terzaghi pore-pressure (-0.130 AUC), H1 hollow cycles on Pre-EXP9->EXP9 (lift=0.964x, p=0.801), RSF minimax (-0.352 pp despite +2.93 pp mean), inter-layer-only flat-map shear (0.61 shear both intra & inter, z=-1.15). Standalone repo: Atlas3DSS/atlas-geomech-topo-primitives.",
       "artifact_sha256": "att-e96b30a1"
+    },
+    {
+      "study_id": "PVFT_TRAFFIC_FLOW_PRIMITIVES_01",
+      "date_utc": "2026-12-19",
+      "status": "1_SURVIVED_3_FALSIFIED",
+      "summary": "4-primitive traffic-flow falsification gauntlet: SURVIVED = T4 Braess LOLO (15/15 Wardrop 0 FPR + 5/5 real Atlas GPU lanes); FALSIFIED = T1 LWR (-75.7% p99 & 75%->10.4% jam cut but 91.3%<95% throughput from undamped crest oscillation), T2 Stern 1-in-12 (-15.1% var cut; fails without no-passing conservation), T3 Daganzo O(N) (+61.5%/+82.4% vs iid but 86.4%<90% all-pairs on T3A & Static Hub 25 > 22 on T3B). Standalone repo: Atlas3DSS/atlas-traffic-flow-primitives.",
+      "artifact_sha256": "att-1e21e646"
     }
   ],
   "sealed_blind_studies_zero_bits_exposed": [

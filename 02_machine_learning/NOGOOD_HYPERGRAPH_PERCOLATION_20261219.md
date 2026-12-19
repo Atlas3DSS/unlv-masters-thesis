@@ -71,3 +71,13 @@ Eight geomechanics, materials-science, algebraic-topology, percolation, and orde
 | **P1** | **Dieterich–Ruina RSF Online Stickiness** | Beat fixed `λ=1.0` on *mean* (`65.15%` vs `62.22%`, `+2.93 pp`), failed pre-registered **minimax** gate (`61.43%` vs `61.78%`, `-0.352 pp` exploration tax on sticky). | **FALSIFIED** |
 | **P6B** | **Flat-Map Inter-Layer Shear Faults** | 2D flat map loses `88.7%` variance (`z = +21.39` vs null) with severe `~0.61` shear *both* intra-layer (`0.619`) and inter-layer (`0.609`; contrast `z = -1.15, p = 0.822`). | **FALSIFIED** |
 
+
+## 6. Traffic-Flow Physics 4-Primitive Gauntlet (`PVFT-TRAFFIC-FLOW-PRIMITIVES-01`, `att-1e21e646`)
+
+**Standalone Public Repo:** `https://github.com/Atlas3DSS/atlas-traffic-flow-primitives`
+
+Four traffic-flow physics primitives were tested against hard baselines (**1 SURVIVED · 3 FALSIFIED**):
+- **T4 Braess Leave-One-Lane-Out (`LOLO`) Gate — SURVIVED:** `15/15` Wardrop Braess traps caught (`0/15` FPR) + `5/5` real attested Atlas GPU ablations (`Late_12_GDN`, `Mid_16L_DMA`, `Cold_Tile128_k1` closed; `EARLY_12_GDN` & `DFlash-2` retained).
+- **T1 LWR Shockwave Mirror ($\hat{c} = \Delta q / \Delta ho \le 0$) — FALSIFIED (`91.3% < 95%` throughput):** Cut p99 latency **`-75.7%`** (`21.63` vs `89.00` static util / `122.20` `fixed_8`) and jam fraction `75.0% -> 10.4%`, but memoryless 1-step probing oscillated continuously around $ho_c$ (`101` flips, `-8.7%` throughput tax). Requires a crest deadband/cooldown before deployment as a Monkey Beaming / Parliamentarian sonar trigger.
+- **T2 Stern 1-in-12 String Damper — FALSIFIED (`-15.1%` var cut vs `>=50%`):** Without physical no-passing conservation, 11 unconstrained software hops at $lpha	au = 1.36 \gg 0.5$ regenerate full-amplitude (`5.0`) waves before returning to stage 6 (MAE `2.314` vs global clamp `0.870`).
+- **T3 Daganzo $O(N)$ Headway Anti-Bunching — FALSIFIED (`86.4% < 90%` of all-pairs on T3A):** Beat `i.i.d.` dramatically (`T3A` `+61.5%` modes, `pass@16: 40.3% -> 77.3%` at `4.2×` fewer ops; `T3B` `+82.4%` free kills `22 vs 12.06` at `3.0×` fewer ops), yet window `k=3` trailed $O(N^2)$ all-pairs (`86.4%`), and on hub-dominated CDCL probing (`T3B`) `Static Hub Top-12` (`25` kills) beat *both* diversity schedulers.
