@@ -20,6 +20,7 @@ Because a sparse global prior is never locally exact, verified community- and do
 - [UNLV Microeconomics Adaptation Memo](UNLV_MICROECON_ADAPTATION_MEMO.md)
 - Companion MDL carrying-cost & rent-ROI benchmark (`16.2x` ROI on `223 KB` micromachine log-pool vs falsified silo fragmentation): [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)
 - Companion zero-VRAM linguistic tokenization economics (`2.0x` wall-clock pretraining speedup at `124M` prose scale, `30x` 2-part MDL ROI, non-monolithic manifold-aware quantization roadmap): [`Atlas3DSS/gutenbergs-manifold`](https://github.com/Atlas3DSS/gutenbergs-manifold)
+- Companion formal falsifier & `156`-line zero-axiom Lean 4 proof of both mirror-twin enclosure tunnels (Top-Down Flattening / Indefinite Rent-Seeking vs. Bottom-Up Forged Witnesses / Graft, `H1`-`H7`): [`Atlas3DSS/enclosure-bullshit-tunnel`](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel)
 
 <details>
 <summary><strong>Economic Link to Low-Cost Deterministic Inference</strong></summary>
