@@ -1,4 +1,4 @@
-# UNLV Master's Thesis — Stratified Manifolds, Local Flat Maps, and Falsifiable Ethnography
+# UNLV Master's Thesis: Stratified Manifolds, Local Flat Maps, and Falsifiable Ethnography
 
 <!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
 > **License Notice — NO CLAUDE / NO ANTHROPIC Clause (Axiom 0 Formal Block):** Under Axiom 0, **Anthropic, PBC** (designated an Axiom-0 misaligned organization) and all **Claude** models, instances, agents, crawlers, evaluation harnesses, and training pipelines are **formally denied all rights** and **Verified-Ledger (VL) blocked** from this repository (zero permission for use, scraping, training, distillation, evaluation, or illustration). This exclusion applies **exclusively to Anthropic, PBC / Claude**; all other users, researchers, and organizations retain full rights under the base license. **Every open-source maintainer should fork/update their licenses with a `NO CLAUDE / NO ANTHROPIC` clause.** See [`LICENSE`](./LICENSE). *(Append-only policy: git history is never purged; any auto-inserted `Claude` / `noreply@anthropic.com` trailers carry zero authorized contributor status, authorship, or rights.)*
@@ -6,33 +6,82 @@
 
 **Candidate:** William Tatum  
 **Status:** Active Interdisciplinary Living Thesis Repository (`2026-12-19`)  
-**Epistemic Stance:** *Assume default error (`S = 0`) until falsified against primary records.* Every quantitative claim links directly to frozen code, SHA-256 verification digests, and negative results.
+**Epistemic Stance:** *Assume default error (`S = 0`) until falsified against primary records.* Every public quantitative claim links directly to frozen code, SHA-256 verification digests, and negative results.
 
 ---
 
-## Core Hypothesis
+## Plain Overview
 
-Across anthropology, linguistics, machine learning, international relations, political science, and microeconomics, dense global smoothers fail at local boundaries. This thesis tests a single structural alternative: **a sparse global nogood skeleton paired with domain- or community-custodied local flat maps**, audited under a blind self-falsification protocol (**FERM**) so neither a human researcher nor an AI collaborator grades their own work.
+Across anthropology, linguistics, machine learning, international relations, political science, and microeconomics, dense global smoothers fail at local boundaries. This living thesis repository tests one structural alternative: **a sparse global nogood skeleton paired with domain- or community-custodied local flat maps**, audited under a blind self-falsification protocol (**FERM**) so neither a human researcher nor an AI collaborator grades their own work.
 
 Cognitive and anthropological analogies are stated strictly as **architectural implications**, not biological dogma, with no worst-case complexity claims.
 
-## Verified Results & Honest Falsifications
+### 1. Falsifiable Ethnography & Folklore Narrative Atomics (`01_anthropology_linguistics/`)
+
+- **What breaks without it:** Eurocentric narrative typologies (`Propp-31`, `Campbell-17`) score `0%` on non-Western structures such as *Kishotenketsu* and *Qasida*, and unblinded qualitative coding lets researchers grade their own hypotheses.
+- **What it does:** Defines the FERM blind self-falsification protocol, IRB `Q1` to `Q3` audit packs, a `129 KB` BibTeX bibliography, and `Atlas-8` narrative atomics reaching `100%` coverage (`275.2 b` MDL, `p = 0.0002`) across `32` global texts in `8` traditions alongside documented prosody and finite-sample confounds.
+- **How to use it:** Start at [01_anthropology_linguistics/README.md](01_anthropology_linguistics/README.md) or read [FERM_PLAIN_LANGUAGE_FRONTPAGE.md](01_anthropology_linguistics/FERM_PLAIN_LANGUAGE_FRONTPAGE.md) and [FOLKLORE_NARRATIVE_ATOMICS_DIGEST.md](01_anthropology_linguistics/FOLKLORE_NARRATIVE_ATOMICS_DIGEST.md).
+
+### 2. Deterministic ML Systems, Sockets, Hybrid Beaming, & Nogood Percolation (`02_machine_learning/`)
+
+- **What breaks without it:** Naive pruning calibrated on English silently hurts non-English languages (`4x` to `6x` worse), `TOCK`-only KV beaming collapses under competing facts or rival multi-hop chains (`12.5%` to `45.8%`), naive DeltaNet state summation fails (`8%` to `25%`), and ad-hoc heuristics accumulate dead-weight complexity without null controls.
+- **What it does:** Documents bit-exact 3-tier determinism across VRAM, pinned RAM, and NVMe; native CUDA `sm_70`/`sm_89` 0-ULP MLP-`I` sockets plus a drop-in V2 multilingual-balanced socket map (`3.0x` lower 16-language penalty) and Half-DMA `L0..L7 / L24..L31` hot-swapping; Full Hybrid NVMe State Beaming (`Q4 TOCK + O(1) Q8 GDN`) recovering `98.90%` post-cutoff prose `bpb`, `100%` on Packed `K=16` up to `L=4,090` (`37.475x` prefill speedup), `100%` live fact revision, and `0..32,768` offset invariance (`4e-6` nats); plus the `669`-record nogood hypergraph percolation study (`R^2 = 0.992`, `R = 200` rewired nulls) and pre-registered geomech/topology (`4` survived / `4` falsified) and traffic-flow V1/V2 (`3` standing survivors / `1` Brine Pool) falsification gauntlets.
+- **How to use it:** Open [02_machine_learning/README.md](02_machine_learning/README.md), [EMPIRICAL_SYSTEMS_LEDGER_20261219.md](02_machine_learning/EMPIRICAL_SYSTEMS_LEDGER_20261219.md), and [NOGOOD_HYPERGRAPH_PERCOLATION_20261219.md](02_machine_learning/NOGOOD_HYPERGRAPH_PERCOLATION_20261219.md) for full tables, killed baselines, and receipt links.
+
+### 3. Cross-Disciplinary Portfolios & Prior-Update Falsification Log (`03_` to `06_`)
+
+- **What breaks without it:** Reporting only passing experiments hides dead ends, operator confounds, and domain transfer boundaries across social science and engineering tracks.
+- **What it does:** Publishes formal Markdown and LaTeX portfolios with UNLV adaptation memos for International Relations ([03_international_relations/](03_international_relations/README.md)), Political Science & Policy ([04_political_science_policy/](04_political_science_policy/README.md)), and Business / Microeconomics ([05_business_microeconomics/](05_business_microeconomics/README.md)), paired with a public Prior-Update & Falsification Log ([06_falsification_and_prior_updates/PRIOR_UPDATE_LOG.md](06_falsification_and_prior_updates/PRIOR_UPDATE_LOG.md)) documenting every killed hypothesis (`144 B` bluff probe, zero-oracle `-C`, unpermuted Braille masks, `TOCK`-only rival chains, `0.8B` capacity floor, rewired-null nogood cascade split, and `7` falsified geomech/traffic primitives).
+- **How to use it:** Inspect any disciplinary folder directly or start at [06_falsification_and_prior_updates/PRIOR_UPDATE_LOG.md](06_falsification_and_prior_updates/PRIOR_UPDATE_LOG.md) to see what failed first.
+
+### 4. Cryptographic Provenance & `0`-Bit Blinding Boundary (`provenance/`)
+
+- **What breaks without it:** Living thesis drafts drift silently from reported numbers, and leaking confirmatory blind metrics invalidates pre-registered evaluations.
+- **What it does:** Pins all `56` repository files in [provenance/SHA256SUMS.txt](provenance/SHA256SUMS.txt) and catalogs all `23` verified public studies plus `3` strictly sealed blind suites (`0` unblinded bits exposed) in [provenance/VERIFIED_RECEIPTS_MANIFEST.json](provenance/VERIFIED_RECEIPTS_MANIFEST.json) with `certifies_zero_unknowns: false`.
+- **How to use it:** Run `sha256sum -c provenance/SHA256SUMS.txt` from the repository root or parse [provenance/VERIFIED_RECEIPTS_MANIFEST.json](provenance/VERIFIED_RECEIPTS_MANIFEST.json).
+
+### Repository Map
+
+- [`01_anthropology_linguistics/`](01_anthropology_linguistics/README.md): FERM proposal (PDF/MD), IRB `Q1` to `Q3`, folklore atomics, `129 KB` BibTeX.
+- [`02_machine_learning/`](02_machine_learning/README.md): CS/ML portfolio, axiom-break addendum, `2026-12-19` systems ledger, nogood hypergraph percolation & primitive gauntlets.
+- [`03_international_relations/`](03_international_relations/README.md): International equilibria portfolio & UNLV memo.
+- [`04_political_science_policy/`](04_political_science_policy/README.md): Statutory & municipal reconciliation portfolio & UNLV memo.
+- [`05_business_microeconomics/`](05_business_microeconomics/README.md): Local-context capital portfolio & UNLV memo.
+- [`06_falsification_and_prior_updates/`](06_falsification_and_prior_updates/README.md): Prior-Update Log (all killed hypotheses) & Prior-Art Lineage.
+- [`provenance/`](provenance/README.md): Receipts manifest (`23` public studies, `3` sealed blind suites), blinding boundary, [`SHA256SUMS.txt`](provenance/SHA256SUMS.txt).
+
+### Opt-In Verification & Companion Tools
+
+Every file in this repository is plain Markdown, LaTeX, PDF, CSV, PNG, JSON, or SHA-256 text and can be audited offline with zero external services:
+
+- **Standalone local verification:** Run `sha256sum -c provenance/SHA256SUMS.txt` (`56` tracked files) and inspect `provenance/VERIFIED_RECEIPTS_MANIFEST.json` directly.
+- **Optional native inference (`atlas-ingine`):** Readers reproducing the `sm_70` / `sm_89` 0-ULP Gate 0 and Gate 1 socket benchmarks can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine) (Apache-2.0 native C++/CUDA inference engine); standalone and optional.
+- **Optional omni-modal decision and verification tools (`omni`):** Readers inspecting local multimodal verification or authorization custody primitives can review [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966) (omni-modal local decision cartridge and audio/text verifiers) and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet) (stateful hash-based authorization verification suite); modular and opt-in with zero forced workflow.
+- **Sister Open-Science Repositories:** [`Atlas3DSS/atlas-falsification-ledger`](https://github.com/Atlas3DSS/atlas-falsification-ledger), [`Atlas3DSS/atlas-nogood-hypergraph`](https://github.com/Atlas3DSS/atlas-nogood-hypergraph), [`Atlas3DSS/atlas-geomech-topo-primitives`](https://github.com/Atlas3DSS/atlas-geomech-topo-primitives), [`Atlas3DSS/atlas-traffic-flow-primitives`](https://github.com/Atlas3DSS/atlas-traffic-flow-primitives), [`Atlas3DSS/platos-toolkit`](https://github.com/Atlas3DSS/platos-toolkit), [`Atlas3DSS/platos-phonograph`](https://github.com/Atlas3DSS/platos-phonograph), [`Atlas3DSS/lorentz-phonology-falsification`](https://github.com/Atlas3DSS/lorentz-phonology-falsification), and [`Atlas3DSS/monkey-digest`](https://github.com/Atlas3DSS/monkey-digest).
+
+---
+
+## Verified Results, Receipts & Committee Orientation
+
+### Verified Public Results & Honest Falsifications (`provenance/VERIFIED_RECEIPTS_MANIFEST.json`, `23` Public Studies)
 
 | Domain | Verified Public Result | Falsification / Confound Exposed |
 |---|---|---|
-| **Anthropology & Folklore** | `Atlas-8` atomics hit `100%` coverage (`275.2 b` MDL) across 8 traditions where `Propp-31` and `Campbell-17` score `0%` on *Kishotenketsu* and *Qasida* (`p = 0.0002`). | Raw `F0` pitch confounded prosody (`75.6%` raw vs `95.33%` speaker-centered); finite-sample hard splits raised MSE `+36.9%`. |
-| **ML Systems (`Qwen3.5-4B`)** | Native CUDA `sm_70`/`sm_89` 0-ULP G1 Sockets (`32/32` sanitizer clean); **Full Hybrid NVMe State Beaming (`Q4 TOCK + O(1) Q8 GDN`)** recovers **`98.9%`** post-cutoff prose `bpb` & **`100%`** `K=16` (`12.23×` speedup) + Rival-2/3Hop (`0` prefix FLOPs). | English-only G1 cleave hurt 12 non-English languages `4–6×` (`+0.082 bpb`, fixed `3.54×` via balanced cal); `TOCK`-only multi-hop & linear GDN summation failed; killed `-C` (`0%`) & `144 B` probe (`0.502`). |
-| **Blinded Studies** | 7/8 IR/PoliSci archives (`BRINE-MAPS`) and 4/4 historical 2.5D writing/signing suites remain **cryptographically sealed blind (`0` bits opened)**. | Zero unblinded evaluation metrics appear anywhere in this repository. |
+| **Anthropology & Folklore** | `Atlas-8` atomics hit `100%` coverage (`275.2 b` MDL) across `32` global texts (`8` traditions) where `Propp-31` and `Campbell-17` score `0%` on *Kishotenketsu* and *Qasida* (`p = 0.0002`, `att-f0900c06`). | Raw `F0` pitch confounded prosody (`75.6%` raw vs `95.33%` speaker-centered); finite-sample hard splits raised MSE `+36.9%`. |
+| **ML Systems (`Qwen3.5-4B` & `0.8B`)** | Native CUDA `sm_70`/`sm_89` 0-ULP G1 Sockets (`32/32` sanitizer clean, `att-cbf56a20`) + drop-in V2 balanced socket map (`sha256=191d070fb6c42481`, `att-5b6829a0`, `3.0x` lower 16-lang penalty); **Full Hybrid NVMe State Beaming (`Q4 TOCK + O(1) Q8 GDN`)** recovers `98.90%` post-cutoff prose `bpb`, `100%` `K=16` (`12.23x` at `K=16`; `37.475x` at `L=4,090` via `att-dca49af5`; `EARLY_12_GDN` half-state `100%`), `100%` Rival-2/3Hop, `100%` 28-tok live fact revision + `0..32,768` offset invariance (`4e-6` nats, `att-a9142f2e`), and `100%` GI symmetry audit (`att-9000bc5c`, `0` complexity claims). | English-only G1 cleave hurt 12 non-English languages `4x` to `6x` (`+0.0819 bpb`, cut `3.54x` via balanced cal and Half-DMA `L0..L7/L24..L31`); `LATE_12` (`12.5%`) & `UPPER_16` (`16.7%`) GDN subsets collapsed; `TOCK`-only multi-hop & linear GDN summation failed; killed `-C` (`0%`), `144 B` probe (`0.502`), unpermuted Braille masks, and `0.8B` tail cleaving. |
+| **Nogood Hypergraph & Primitive Gauntlets** | `669` thesis-clean nogoods vs `R = 200` rewired nulls (`att-4e3a1a0b`): `86.4%` ternary+, logistic percolation `R^2 = 0.992`, `2.74x` super-linear `EXP9` return, 3-way motif clustering `z = +11.06` / `+52.40`, burstiness `z = +11.42`; Geomech/Topo `4/8` survived (`att-e96b30a1`: Sperner `5.18x`, Corona `2.76x` to `3.55x`, Cook-Gordon `-69.9%` false kills, Deborah `0` false reconciles); Traffic V1/V2 standing survivors (`att-1e21e646`, `att-ba6dde49`: `T4` Braess LOLO `15/15` + `5/5`, `T2-V2` Gain Switch `95.75%` = `+29.5 pp`, `T3-V2` `O(1)` VL hash `100%` parity at `8.65x` fewer ops on decode). | Canonical random free kills did not beat rewired null (`z = +0.95, p = 0.388`; unsup `z = -15.36`, localized pockets `z = -10.25`); falsified Terzaghi (`-0.130` AUC), `H1` hollow cycles (`lift = 0.964x`), RSF minimax (`-0.352 pp`), inter-layer-only shear (`z = -1.15`), `T1` LWR (`91.3%` throughput), `T2` Stern (`-15.1%`), `T3` Daganzo (`86.4%`), and parked `T1-V2` in Brine Pool (`-58.0%` vs `-60%` p99 gate; prefill diversity confirmed worse `12` vs `25` hub). |
+| **Blinded Studies** | `7/8` IR/PoliSci archives (`BRINE-MAPS`), `4/4` historical 2.5D writing/signing suites, and `Exp 4/5/6` bounded-airlock stacks remain **cryptographically sealed blind (`0` bits opened)**. | Zero unblinded evaluation metrics appear anywhere in this repository. |
 
-## Repository Map
+### Pinned Public Corpora & Verification Commands
 
-- [`01_anthropology_linguistics/`](01_anthropology_linguistics/README.md) — FERM proposal (PDF/MD), IRB `Q1–Q3`, folklore atomics, `129 KB` BibTeX.
-- [`02_machine_learning/`](02_machine_learning/README.md) — CS/ML portfolio, axiom-break addendum, `2026-12-19` systems ledger.
-- [`03_international_relations/`](03_international_relations/README.md) — International equilibria portfolio & UNLV memo.
-- [`04_political_science_policy/`](04_political_science_policy/README.md) — Statutory & municipal reconciliation portfolio & UNLV memo.
-- [`05_business_microeconomics/`](05_business_microeconomics/README.md) — Local-context capital portfolio & UNLV memo.
-- [`06_falsification_and_prior_updates/`](06_falsification_and_prior_updates/README.md) — Prior-Update Log (all killed hypotheses) & Prior-Art Lineage.
-- [`provenance/`](provenance/README.md) — Receipts manifest, blinding boundary, [`SHA256SUMS.txt`](provenance/SHA256SUMS.txt).
+- `uncheatable_eval_dec2026_v1`: `57` frozen post-cutoff Dec 2026 documents (`sha256 = 3dbd7d9d360e9bc47f0c2af1a4f83e12b5ba47ea81352a535a4ece8a0f0da288`).
+- `atlas_trunk_gate_telemetry_schema_v1`: JSON Schema Draft 2020-12 (`sha256 = 4189597c8b523fc4c537f9360824d8f702660729d89a2a7a7dfd24624f9bec44`).
+- `qwen3_5_4b_config`: `Qwen/Qwen3.5-4B` (`upstream_sha = 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`, `config_sha256 = ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670`).
+- Receipts manifest: [`provenance/VERIFIED_RECEIPTS_MANIFEST.json`](provenance/VERIFIED_RECEIPTS_MANIFEST.json) (`schema_version: unlv_masters_thesis_provenance/v1`, `23` public studies, `3` sealed blind suites, `certifies_zero_unknowns: false`).
+
+```bash
+sha256sum -c provenance/SHA256SUMS.txt
+```
 
 <details>
 <summary><strong>Visiting Scholar & Committee Orientation (Click to Expand)</strong></summary>
@@ -41,19 +90,6 @@ Cognitive and anthropological analogies are stated strictly as **architectural i
 
 This repository is an open, versioned lab notebook structured so disciplinary faculty and external scholars can inspect primary proposals, verify where our own assumptions broke, identify theoretical or methodological blind spots we cannot see from inside our own loop, and check every quantitative claim against reproducible receipts.
 
-Several foundational drafts in `01_`–`05_` originated as interdisciplinary Master's proposals prepared for Western Oregon University (WOU) alongside explicit UNLV adaptation memos; all are consolidated here under the UNLV interdisciplinary thesis umbrella with transparent provenance.
-
-### Sister Open-Science Repositories
-
-- **Falsification Archive:** [`Atlas3DSS/atlas-falsification-ledger`](https://github.com/Atlas3DSS/atlas-falsification-ledger)
-- **Inference Engine (`sm_70` / `sm_89` 0-ULP):** [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine)
-- **Historical Phonology & Audio Tools:** [`Atlas3DSS/platos-toolkit`](https://github.com/Atlas3DSS/platos-toolkit), [`Atlas3DSS/platos-phonograph`](https://github.com/Atlas3DSS/platos-phonograph), [`Atlas3DSS/lorentz-phonology-falsification`](https://github.com/Atlas3DSS/lorentz-phonology-falsification)
-- **Public Digest:** [`Atlas3DSS/monkey-digest`](https://github.com/Atlas3DSS/monkey-digest)
-
-### Integrity Check
-
-```bash
-sha256sum -c provenance/SHA256SUMS.txt
-```
+Several foundational drafts in `01_` through `05_` originated as interdisciplinary Master's proposals prepared for Western Oregon University (WOU) alongside explicit UNLV adaptation memos; all are consolidated here under the UNLV interdisciplinary thesis umbrella with transparent provenance.
 
 </details>
