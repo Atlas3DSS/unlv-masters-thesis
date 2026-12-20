@@ -2,6 +2,19 @@
 
 Formal CS/ML thesis-track portfolio, axiom-break addendum, and live reproducible GPU experiments (`2026-12-17` through `2026-12-19`) on `Qwen3.5-0.8B`, `Qwen3.5-4B`, `Qwen3.8-27B`, and `Qwen3.8-Flash-Next` (`512E` MoE).
 
+## Independent verification and self-critique
+
+LLM self-critique and multi-agent debate can count the same mistake several times. Agents sharing dense priors can alternate between the two failures in the [Dual-Tunnel model](../05_business_microeconomics/README.md#local-knowledge-and-credit-risk). They may average away a rare correct answer (Tunnel A, H4) or reinforce an invented one (Tunnel B, H7). [Whisper's `80/80` non-speech hallucinations](../01_anthropology_linguistics/README.md#speech-consent-and-local-meaning) illustrate how a plausible output can lack an external witness.
+
+In Case 7 of the Ortho-Switch sequential probability ratio test (SPRT), treating correlated probes (`rho = +0.7`, `R = 1000`) as independent inflated false positives **`85.63x`** against correlation-discounted SPRT (`att-21877419`, result SHA-256 `591f57d0df761143a121272085e2e4f359c984a7efe1d447cb69edaf4921953e`). This simulated verifier test passed `1/3` gates. Its multiplier describes that comparison only. The [failure log](../06_falsification_and_prior_updates/PRIOR_UPDATE_LOG.md#2026-12-20-verified-kills-negative-controls-and-prior-updates) records both missed thresholds.
+
+The Atlas design separates proposals from decisions in four layers.
+
+1. **Frozen base.** A dense model supplies a sparse prior. SHA-256 checks pin read-only 4-bit [Microfiche adapters](https://github.com/Atlas3DSS/atlas-microfiche-fleas/tree/d8033313c944a5e888fcdbeaada9a786c9025159) spanning `13.5 KB` to `22.2 MB`. Routed language tests recorded `0.0` out-of-distribution drift and `1.0000` AUROC for weight or adapter tampering. MiniMax-H3 audio and video distillation reduced adapter size `101x`.
+2. **Lossy surface filters.** Fixed-window n-grams, entropy-based skipping and personal glossary or tone lookups route routine inputs in `O(1)` per lookup. They have no authority to certify an answer.
+3. **Mirror Twins.** Mutually blind reviewers use different evidence to target nonpositive error correlation (`rho <= 0`). Opposing errors can cancel in aggregation. Check that condition against external outcomes before relying on it.
+4. **Verified Ledger.** Only an external deterministic check decides. Exact rational arithmetic, the Lean 4 kernel or a SHA-256 comparison with a frozen expected output returns `PASS` or `FAIL`. Missing or inconclusive evidence returns `NOT_KNOWABLE`.
+
 ## Headline Public Results
 
 1. **3-Tier Bit-Exact Determinism (`Qwen3.5-4B`, `57/57` post-cutoff Dec 2026 `UncheatableEval`):** PyTorch/HF BF16 on RTX 3090 (`bpb = 1.206869`, `22.34 tok/s`, `9.24 GiB`) matches native C++/CUDA `atlas-ingine` on 2017 V100 `sm_70` (`bpb = 1.206895`, `|Δ| = 2.6x10^-5`, `70.72 tok/s = 3.17x` faster in `8.06 GiB`) with bit-identical greedy token hashes across VRAM, pinned RAM, and NVMe mmap.
@@ -16,7 +29,7 @@ Formal CS/ML thesis-track portfolio, axiom-break addendum, and live reproducible
 
 - [Nogood Hypergraph Percolation & Primitive Gauntlets (`2026-12-19`)](NOGOOD_HYPERGRAPH_PERCOLATION_20261219.md) · Standalone repos: [`Atlas3DSS/atlas-nogood-hypergraph`](https://github.com/Atlas3DSS/atlas-nogood-hypergraph), [`Atlas3DSS/atlas-geomech-topo-primitives`](https://github.com/Atlas3DSS/atlas-geomech-topo-primitives), [`Atlas3DSS/atlas-traffic-flow-primitives`](https://github.com/Atlas3DSS/atlas-traffic-flow-primitives), [`Atlas3DSS/atlas-sacred-wuu-kv-falsifier`](https://github.com/Atlas3DSS/atlas-sacred-wuu-kv-falsifier)
 - **Full-Stack Kaggle Benchmarks Harness (`6` tracks, `7` bundled verified vaults):** [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench) · Dedicated Anthropology/Linguistics Benchmark: [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench) · Manifold-aware `H(Z|X)=0` tokenization (`124M` `2.0x` wall-clock speedup, `-0.0797 bpb`, Stage 2 `either_bpe`/subspace-thesaurus pre-reg): [`Atlas3DSS/gutenbergs-manifold`](https://github.com/Atlas3DSS/gutenbergs-manifold) · Plank-scale lossless compression, `Q16.32 EF` Gravity Boots, & pre-registered Optical-Flea DiT/ViT/VAE/TE molt: [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)
-- [CS/ML Empirical Systems Ledger (`2026-12-19`)](EMPIRICAL_SYSTEMS_LEDGER_20261219.md)
+- [CS/ML Empirical Systems Ledger](EMPIRICAL_SYSTEMS_LEDGER_20261219.md) and [2026-12-20 tokenizer, compression and KV-cache results](EMPIRICAL_SYSTEMS_LEDGER_20261219.md#6-systems-results-for-2026-12-20)
 - [CS/ML Track Portfolio (MD)](CS_ML_TRACK_PORTFOLIO.md) · [LaTeX](CS_ML_TRACK_PORTFOLIO.tex)
 - [Formal Axiom-Break Addendum (MD)](CS_OOO_AXIOM_BREAKS_ADDENDUM.md) · [LaTeX](CS_OOO_AXIOM_BREAKS_ADDENDUM.tex)
 

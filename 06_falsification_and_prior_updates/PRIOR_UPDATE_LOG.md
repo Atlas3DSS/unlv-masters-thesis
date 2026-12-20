@@ -69,3 +69,30 @@ Every entry below records a concrete hypothesis tested under default skepticism 
 - **Stage 2 Gutenberg Wall-Clock, `16K` Pixel-DCT Control, Grassmannian Knob, `arXiv:2612.15100` & `vec4` Spec-Decode Silicon Verdict (`PVFT-GUTENBERG-EITHER-FIX-WALLCLOCK-AND-SUBSPACE-KNOB-01`, `att-7d96b3a2`, `2026-12-19`):**
   - **Survivors (`2/7` strict pre-reg PASS, `5/7` FLOP):** (1) `K6` (`arXiv:2612.15100`) **clean PASS**: static `<=16`-bit lookup `0.1315 us`; unseeded deterministic collapsed `232x` under crafted collisions (`p99=1014`); logged-seed Blake2b salted dynamic `O(1)` held `p99=7.0` (`0.872 us`, `1.000x` adv/rand parity, bit-exact replay). (2) `gutenberg_16k_pixel_dct` (`98.0M` params, `-20.7%`) beat `Flat 50K` (`123.6M`) on **both** `FineWeb 1MB` (`1.25960` vs `1.30558`, `-0.0460 bpb`) and `Dec 2026 OOD` (`2.64197` vs `2.69647`, `-0.0545 bpb`), and beat `gutenberg_16k_random_prior` on OOD (`-0.03714 bpb`). (3) Vanilla lossless `Leviathan 2023` `vec4` tree spec-decode (`TV <= 4.14e-7`) lifted acceptance on FineWeb (`2.78% -> 4.68%`, `+68.5%` rel) and Dec 2026 (`47.14% -> 55.76%`, `+18.3%` rel, `1.558 tok/pass`).
   - **Honest Silicon Kills & Splits:** (a) **`8x8` pixel-DCT glyph prior killed (`K3 FLOP`)**: `13.25%` within-font collisions, `89.16%` cross-font mismatch, `19.28%` cross-script tofu collisions; (b) **Frozen step-0 prior drift confirmed (`CKA`)**: raw `tok_emb` rotated away to `CKA = 0.0595-0.1120` (`<0.20`) while `effective_emb` stayed `0.911-0.971` pinned to the frozen step-0 tangent; (c) **`either_bpe` compression (`K1 FLOP`)**: `nor` cut `4.9x` (`18.10% -> 3.72%`), `0/0` collisions, but `5.302 B/tok = 0.888x` missed `>=0.98x`, and unfused multi-head `B=1` decode lost `1.42x` per byte (`2.130` vs `1.502 ms/UTF-8 B`, `K2 FLOP`); (d) **Heuristic `5->4` nogood draft pruning killed (`K7 FLOP`)**: hurt Dec 2026 acceptance `-32.92 pp` (`55.76% -> 22.85%`); (e) **`K5` Grassmannian split**: `1.000` morph toggle fidelity (`24,000/24,000`), `0` null leaks, `-0.4843 b` entropy knob, **but `0/6` semantic target hits in top-25 for both Grassmannian and 1D at `124M / 240 MB` scale**; (f) **`K4 CRUISE FLOP`**: `91.19%` top-1 calibration but only `3.72%` (`<15%`) skip fraction at `124M / 1`-epoch.
+
+---
+
+## 2026-12-20 Verified kills, negative controls and prior updates
+
+| Test | Failed gate or negative control | Prior update |
+|---|---|---|
+| [Gutenberg v3](../02_machine_learning/EMPIRICAL_SYSTEMS_LEDGER_20261219.md#6-systems-results-for-2026-12-20) `V3_K1`, `att-94ab93f1` | FLOP. `nor=3.528% > 1%` and bytes per token reached only `96.1%` of Flat50K. | Keep the bpb result separate from token efficiency. |
+| `V3_K2`, `att-94ab93f1` | FLOP. GUT50K batch-1 ms/B was `1.08x` Flat50K, above `1.0x`. | Faster construction did not deliver decode parity. |
+| [PanPhon-24](../01_anthropology_linguistics/README.md#speech-consent-and-local-meaning) `W6_1`, `att-7662168a` | FLOP. Smoothing alone gave skeleton and speaker WER of `0.2763` and `0.2882`. Even the best speaker WER (`0.2410`) missed `<=0.235`. | Only the shared articulatory features improved both measures. |
+| Atlas Ears `AE2`, `att-5deaef52` | FLOP. `470.89 MB` versus `735.81 MB` missed `<0.5x` VRAM. | The latency gain did not halve memory use. |
+| Atlas Ears `AE3`, `att-5deaef52` | Recorded FLOP. The evaluator checked only `r=4`, which required `27.09 KB > 20 KB`. | The preregistration allowed `r<=4`. Rank 1 met its size and gain criteria (`13.52 KB`, `+0.2150 >= +0.10`). Preserve the recorded verdict and flag the discrepancy. |
+| Order-2 compression `P4_2`, `att-633bfd63` | FLOP. Pure Tier-0 skips were `2.9%` to `10.2%` within budget, below `35%`. | Bit-exact coding does not guarantee enough skipped work. |
+| Gemma-4 INT3-g32, `att-09c466ba` | Damping still left `7.997` NLL and `+6.064` OOD tax. | Keep INT4-g64. |
+| Qwen3.5 `LD2`, `att-2920ec1a` | The 512-token cutoff changed tail loss by `-0.05149` nats. Its absolute change exceeded `0.005`. | A gain can fail a parity gate. |
+| Cache schedules `GL2` and `XL3`, `att-09c466ba` and `att-01546ca5` | Decay lost to static on Gemma-4. Qwen2.5 won only `5/6` short comparisons against FP16. | Condition the schedule on architecture and test short contexts separately. |
+| [REINFORCE-K](https://github.com/Atlas3DSS/monkey-fleas/blob/f93dcd433bb191108e668b5cbaa826c42e6ae971/evidence/pvft_reinforce_k_flea_01_results.json) | `0/3` FLOP. The `28 KB` adapter looped and scored `0/8` unseen exact matches versus `5/8` with supervised tuning. | Reject this update rule at the tested budget. |
+| [SPRT](../02_machine_learning/README.md#independent-verification-and-self-critique) G1 and G3, `att-21877419` | Mean loss reduction `8.2% < 15%`. Ortho-Switch cut loss versus correlation discounting by `33.75%` and `26.1%` at `R=100` and `1000`, both below `40%`. | Retain the correlated-error warning. Reject the claimed size of the remedy. |
+| [H5 negative control](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel/blob/6ef96958fee0270d51a896ffe55f8d2e3ea2f673/evidence/bullshit_tunnel_falsifier_results.json), `att-2b4c77b2` | **PASS.** A five-year lease with three escrowed copies preserved `99.91%`. Signals already in the public span had normalized MSE `4.30e-19`. | Bounded escrow and redundant evidence refute the claim that every restriction erases knowledge. |
+
+**Communication and reception.** These are qualitative working-prior revisions, with no benchmark weight.
+
+| Failed expectation | Revised practice |
+|---|---|
+| Credentials will settle a dispute in a status group that keeps moving the goalposts. | Ask for a fixed criterion that could change the judgment. |
+| A planted error will prompt self-examination. | Readers may dismiss the author as a crank. State the strongest objection directly. |
+| Proximity to an insider conveys evidence to outsiders. | If the claim is identical under every possible state, `I(S; Y) = 0` for the outsider. Supply an independently checkable record or leave the claim unresolved. |

@@ -28,12 +28,17 @@ Across anthropology, linguistics, machine learning, international relations, pol
 
 ### Repository Map
 
-- [`01_anthropology_linguistics/`](01_anthropology_linguistics/README.md): FERM proposal (PDF/MD), IRB `Q1` to `Q3`, folklore atomics, Cultural FEC dossier, family-redacted autoethnography, `129 KB` BibTeX.
-- [`02_machine_learning/`](02_machine_learning/README.md): CS/ML portfolio (MD/TeX), OoO hardware axiom-break addendum (MD/TeX), `2026-12-19` systems ledger, nogood hypergraph percolation & primitive gauntlets.
-- [`03_international_relations/`](03_international_relations/README.md): International equilibria portfolio (MD/TeX) & UNLV memo.
-- [`04_political_science_policy/`](04_political_science_policy/README.md): Statutory & municipal reconciliation portfolio (MD/TeX) & UNLV memo.
-- [`05_business_microeconomics/`](05_business_microeconomics/README.md): Local-context capital portfolio (MD/TeX) & UNLV memo.
-- [`06_falsification_and_prior_updates/`](06_falsification_and_prior_updates/README.md): Prior-Update Log (all killed hypotheses) & Prior-Art Lineage.
+| Track | Core documents | 2026-12-20 evidence and proposals |
+|---|---|---|
+| [01 Anthropology and linguistics](01_anthropology_linguistics/README.md) | FERM proposal, IRB Q1 to Q3, folklore, Cultural FEC, redacted autoethnography and `129 KB` bibliography | [Speech tests, erasure, consent and personal glossaries](01_anthropology_linguistics/README.md#speech-consent-and-local-meaning) |
+| [02 Machine learning](02_machine_learning/README.md) | CS/ML portfolio, hardware addendum, hypergraph and primitive tests | [Independent verification](02_machine_learning/README.md#independent-verification-and-self-critique) and [tokenizer, compression and KV-cache results](02_machine_learning/EMPIRICAL_SYSTEMS_LEDGER_20261219.md#6-systems-results-for-2026-12-20) |
+| [03 International relations](03_international_relations/README.md) | International equilibria portfolio and UNLV memo | [Dual-Tunnel simulations and limits of treaty summaries](03_international_relations/README.md#what-a-treaty-summary-can-hide) |
+| [04 Political science and policy](04_political_science_policy/README.md) | Statutory and municipal reconciliation portfolio and UNLV memo | [Verified local reports and proposed six-tier civic FERM network](04_political_science_policy/README.md#local-verification-across-six-handoffs) |
+| [05 Business and microeconomics](05_business_microeconomics/README.md) | Local-context capital portfolio and UNLV memo | [Tacit knowledge, credit risk and frozen microfinance predictions](05_business_microeconomics/README.md#local-knowledge-and-credit-risk) |
+| [06 Falsification and prior updates](06_falsification_and_prior_updates/README.md) | Prior-update log and scholarly lineage | [Failed gates, negative controls and reception lessons](06_falsification_and_prior_updates/PRIOR_UPDATE_LOG.md#2026-12-20-verified-kills-negative-controls-and-prior-updates) |
+
+The December 20 additions cite companion evidence directly. The existing manifest covers its original 27 public studies.
+
 - [`provenance/`](provenance/README.md): Receipts manifest (`27` public studies, `3` sealed blind suites), blinding boundary, [`SHA256SUMS.txt`](provenance/SHA256SUMS.txt).
 - [`Makefile`](Makefile): Offline integrity verification targets (`make verify`) and optional LaTeX PDF compilation (`make pdfs`).
 

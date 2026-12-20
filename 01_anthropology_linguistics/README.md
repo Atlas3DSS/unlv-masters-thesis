@@ -13,6 +13,27 @@ No dense universal cultural prior is locally exact. Physical, biological, and co
 - **Clinical Sign Ethnography (Auslan):** Review with an Australian speech-language pathologist and native Auslan signer confirmed formal notations (SignWriting, HamNoSys, Stokoe) are inaccessible to `99.99%` of signers; internal 2.5D spatial representations must render outward as animated human signing.
 - **Sealed Blind Suite (`0` evaluation bits opened):** Egyptian Hieroglyphs (TLA), Classical Chinese 2D IDS, Mesopotamian Cuneiform (ORACC Akkadian), and SignBank+ 2.5D / zero-shot Auslan (`asf`).
 
+## Speech, consent and local meaning
+
+**Recognition.** On 80 non-speech clips, [Atlas Ears v1](https://github.com/Atlas3DSS/atlas-microfiche-fleas/blob/d8033313c944a5e888fcdbeaada9a786c9025159/evidence/pvft_atlas_ears_v1_vs_whisper_01_results.json) hallucinated on `0/80 (0%)`, compared with `80/80 (100%)` for stock `openai/whisper-small.en`. Median English latency was `40.33 ms` versus `226.91 ms` per clip (`5.63x` faster). VRAM was `470.89` versus `735.81 MB`. Only `1/3` gates passed (`att-5deaef52`).
+
+On 120 unseen Greek clips with zero overlap, the unanchored model had phoneme error rate `PER = 0.6047` and articulatory score `g = 0.6377`. A `13.52 KB` rank-1 `o_proj` adapter brought PER to `0.3003` and `g` to `0.8527` (geodesic gain `+0.2150`, English abstention drift `0.0`). **AE2 and AE3 missed** the `<0.5x` VRAM target and the rank-4 size cap (`27.09 KB > 20 KB`), respectively.
+
+**Synthesis.** The [clean-room PanPhon-24 speech and singing test](https://github.com/Atlas3DSS/atlas-microfiche-fleas/blob/d8033313c944a5e888fcdbeaada9a786c9025159/evidence/pvft_cleanroom_panphon_tts_singing_06_results.json) used an Apache-2.0 `223.6 KB` skeleton and a `1.8 KB` speaker adapter, with zero GPL code or data (`att-7662168a`, `2/3` passed).
+
+| Word error rate | Control | Vocoder smoothing alone (W6_1 failed) | Shared 24-D PanPhon features |
+|---|---:|---:|---:|
+| Skeleton (`skel_WER`) | 0.2537 | 0.2763 | 0.2234 |
+| Speaker adapter (`flea_WER`) | 0.2943 | 0.2882 | 0.2410 |
+
+Timbre matching improved for `6/6` unseen speakers (`MFCC13 = +0.8889`). Singing WER differed sharply between the two samples, `0.00%` for the baritone and `30%` for the female voice.
+
+**Erasure and consent.** Consent, refusal and the right to be forgotten are absolute. Under [H6](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel/blob/6ef96958fee0270d51a896ffe55f8d2e3ea2f673/evidence/bullshit_tunnel_falsifier_results.json), `consent=False -> 0` extracted bits. CARE, OCAP, AIATSIS/ICIP and Te Mana Raraunga guide community custody.
+
+[Section 5 of the sovereignty policy](https://github.com/Atlas3DSS/ancient-script-and-voice-manifold-open-log/blob/35c50113da775a37f6223d3a8ebd7f23dcc1dced/ETHICS_AND_DATA_SOVEREIGNTY.md#L29) explains the symmetry in deep time. Suppose living transmission ends, the projection erases the local subspace (`S ⊆ ker(Pi)`) and no informative proxy survives in the record `Y`. For any reconstruction `Z` from that record, the data processing inequality gives `I(S; Z) <= I(S; Y) = 0`. With squared error, Shannon's zero-rate distortion is `D(0) = Var(S)`. Fano's inequality bounds identification error for discrete alternatives. Only the prior remains. This irreversible loss gives no license to collect.
+
+**Bidirectional personal glossary codecs.** The proposed codebook stays with its user. Encode maps local idioms to shared neutral wording. Decode renders institutional or academic text in the recipient's vocabulary, keeping tone separate from technical content. Where the two meanings diverge, retain the original expression locally for clarification.
+
 ## Contents
 
 - [FERM Plain-Language Front Page (MD)](FERM_PLAIN_LANGUAGE_FRONTPAGE.md) · [PDF](FERM_PLAIN_LANGUAGE_FRONTPAGE.pdf)

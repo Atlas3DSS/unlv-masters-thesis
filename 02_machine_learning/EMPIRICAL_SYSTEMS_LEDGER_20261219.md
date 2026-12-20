@@ -1,4 +1,4 @@
-# Empirical Machine Learning & Systems Ledger (Verified through 2026-12-19)
+# Empirical Machine Learning & Systems Ledger (Verified through 2026-12-20)
 
 Every measurement below comes from real weights, frozen post-cutoff or zero-contamination synthetic evaluation benchmarks, deterministic replay checks, and sealed read-only (`0444/0555`) SHA-256 vaults. Negative results and confound kills are listed alongside positive results at equal prominence.
 
@@ -124,6 +124,37 @@ On `12` canonical pairs (`6` isomorphic relabelings + `6` `1-WL`-indistinguishab
 | **`PVFT-MANIFOLD-TOKENIZER-4SWITCH-02`** (`att-83cbaa8e`, `Atlas3DSS/gutenbergs-manifold`, real `uint8` 2xINT4 bit-packing + `504,752` verified OSS words on Blackwell) | `enwik8` lossless `H(Z|X)=0` bijection (`0` collisions): **`1.84514` vs `1.95488` (`-0.10974 bpb`, `281.0x` MDL ROI)**; tiled `BLOCK_T=64` **`Dense Uniform INT4` FlashDecoding hit `0.0371 ms` (`37.1 us`)** at `d_head=64, ctx=2048` (`0.0` parity err). | **`0/4` switches PASS (honest `FLOP`):** Two-Bucket zero-branch KV ran `0.64x` to `0.69x` slower (`0.05784 ms`) than `Dense Uniform INT4`; branchy partial masks ran `0.73x`; blind `t==0` parallel partial prediction leaked **`+0.2180 bpb`**. `Dense Uniform INT4` FlashDecoding locked as default. |
 | **`PVFT-GUTENBERG-NANOGPT-124M-01`** (`att-251b0c30`, `Atlas3DSS/gutenbergs-manifold`, `124M` FineWeb-Edu `Muon+AdamW` twin on Blackwell, `1,995.9s`) | **`G2 PASS`:** held-out FineWeb-Edu BF16 **`1.21338` vs `1.29305` (`-0.07967 bpb`)**, 2-part MDL **`1.59171` vs `1.66881` (`-0.07710 bpb`, `30x` ROI)**, **`2.0x` wall-clock speedup** (`1.2755 @ 338.6s` beat Flat final `1.2778 @ 671.8s`); **`G5 PASS`:** real `uint8` `Dense INT4` KV **`1.21660` vs `1.29560` (`+0.00322` drop)**; **`t > 0` conditional micro-loop leak `0.00017 bpb`** (`660x` cleaner than `t==0`, `+4.6%` `B=1` `ms/tok`). | **`G1`, `G3`, `G4 FLOP`:** Chunk-isolated `either_bpe` left `nor=18.1%` (`4.74` vs `5.97 B/tok` in-domain -> `1.318x ms/B`, though OOD Dec 2026 `B/tok` beat Flat `+12.5%`: `2.69` vs `2.39`); Dec 2026 OOD beat Flat at `step 1500` (`2.7396` vs `2.7494`) then mild late-epoch overfit at `step 2000` (`2.7731` vs `2.7352`). |
 | **`PVFT-GUTENBERG-EITHER-FIX-WALLCLOCK-AND-SUBSPACE-KNOB-01`** (`att-7d96b3a2`, `Atlas3DSS/gutenbergs-manifold`, `4` arms on `1`-epoch `240 MB` FineWeb-Edu stream, `2,399.1s` on Blackwell) | **`2/7` strict PASS:** `K6` (`arXiv:2612.15100`) **clean PASS** (static `<=16`-bit `0.1315 us`; unseeded deterministic collapsed `232x` to `p99=1014`; logged-seed Blake2b salted dynamic `O(1)` held `p99=7.0`, `0.872 us`, `1.000x` parity); `gutenberg_16k_pixel_dct` (`98.0M`, `-20.7%` params) beat `Flat 50K` (`123.6M`) on FineWeb (`1.25960` vs `1.30558`, `-0.0460 bpb`) and Dec 2026 OOD (`2.64197` vs `2.69647`, `-0.0545 bpb`) and beat random prior (`-0.03714 bpb` OOD); vanilla lossless `Leviathan 2023` `vec4` tree spec-decode lifted acceptance (`2.78% -> 4.68%` FineWeb, `47.14% -> 55.76%` Dec 2026, `TV <= 4.14e-7`). | **`5/7` FLOP + honest `K5` split:** `K1` `nor` dropped `4.9x` (`18.10% -> 3.72%`) but `5.302 B/tok = 0.888x` missed `>=0.98x`; `K2` unfused multi-head `B=1` decode lost `1.42x` (`2.130` vs `1.502 ms/UTF-8 B`); `K3` `8x8` pixel-DCT failed two-font audit (`13.25%` within-font, `89.16%` cross-font, `19.28%` cross-script) and raw `tok_emb` `CKA=0.0595..0.1120 < 0.20`; `K4` `CRUISE` `H<=1b` skip `3.72% < 15%`; `K5` script `PASS` reported as **SPLIT** (`1.000` morph toggle `24,000/24,000`, `-0.4843 b` knob, `0` null leaks, but `0/6` semantic target hits top-25 for both Grassmannian and 1D); `K7` heuristic `5->4` nogood draft pruning hurt Dec 2026 `-32.92 pp` (`55.76% -> 22.85%`). |
-| **`PVFT-OPTICAL-FLEA-DIT-SUBPIXEL-POLARIZER-KILLGATE-01`** (`PRE_REGISTERED_UNRUN`, `Atlas3DSS/monkey-fleas`) | Pre-registers DiT/ViT/VAE/TE arb molt/bolt (`AREX-C`/`PHASE` bulk + `4x` factorized inverted-foveation subpixel micro-LED projections + 3-regime `M20`-ROC `Sonar -> Free-Bounce -> Sparse Jumpers` Interferometric Fleas with `Q16.32 EF` Gravity Boots & decomposed `REINFORCE-K` KL-tethered ephemeral learning + `4x4` Mueller polarizer/gamut sink + `O(sqrt(N))` harmonic seam inpaint) across `K1` to `K6`. | `S=0 UNRUN`; bounded explicitly by `N-1=3` Bode null limit, `|delta_phi| < pi/3` amplification threshold (`|1+e^(i*phi)|>1`), `P^2=P` Malus idempotence, `M20 #1256` ROC kill, `4:2:0` sRGB GT ceiling, and `arXiv:2612.15100` dynamic randomness bound. |
+| **`PVFT-OPTICAL-FLEA-DIT-SUBPIXEL-POLARIZER-KILLGATE-01`** (`PRE_REGISTERED_UNRUN`, `Atlas3DSS/monkey-fleas`) | Pre-registers DiT/ViT/VAE/TE arb molt/bolt (`AREX-C`/`PHASE` bulk + `4x` factorized inverted-foveation subpixel micro-LED projections + 3-regime `M20`-ROC `Sonar -> Free-Bounce -> Sparse Jumpers` Interferometric Fleas with `Q16.32 EF` Gravity Boots & decomposed `REINFORCE-K` KL-tethered ephemeral learning + `4x4` Mueller polarizer/gamut sink + `O(sqrt(N))` harmonic seam inpaint) across `K1` to `K6`. | `S=0 UNRUN`; bounded explicitly by `N-1=3` Bode null limit, `|delta_phi| < pi/3` amplification threshold (`|1+e^(i*phi)|>1`), `P^2=P` Malus idempotence, `M20` ROC kill, `4:2:0` sRGB GT ceiling, and `arXiv:2612.15100` dynamic randomness bound. |
 
 - **Survivor-Gated Phase 0 / Phase 0.5 Sequence:** Only primitives passing the silicon kill-gates above advance into Phase 0 (`atlas-ingine` integration + non-monolithic manifold-aware quants + arb molt/bolt adapters across all served LLMs, TEs, DiTs, ViTs, VAEs, and Audio + end-to-end benchmarks including Kaggle rules-compliant runs) and Phase 0.5 (first-class Omni UX + progressive-disclosure READMEs, tutorials, and walkthroughs).
+
+---
+
+## 6. Systems results for 2026-12-20
+
+### Gutenberg v3 fused tokenizer
+
+On the RTX PRO 6000, both fused models improved held-out BF16 bits per byte (bpb, lower is better). **Only 2/4 gates passed** (`V3_K3` and `V3_K4`, `att-94ab93f1`). Build time measures tokenizer construction, separate from decoding.
+
+| Model | Parameters | Build time | FineWeb-Edu bpb | Dec 2026 OOD bpb | Batch 1 ms/UTF-8 byte |
+|---|---:|---:|---:|---:|---:|
+| Flat50K | 123.6M | 261.75 s | 1.33561 | 2.93194 | 1.67361 |
+| GUT16K | 97.8M | 10.78 s (24.3x faster) | 1.30187 | 2.75979 | 1.82425 |
+| GUT50K (`n_or=8192`) | 123.8M | 8.70 s (30.1x faster) | 1.31366 | 2.90384 | 1.81146 |
+
+GUT16K used `20.8%` fewer parameters than Flat50K. Its loss deltas were `-0.03374 bpb` in domain and `-0.17215 bpb` out of domain. GUT50K's INT4 KV penalty was `+0.00240 bpb`. **V3_K1 failed** with `nor=3.528%` against `<1%` and `5.7383 B/tok` (`96.1%` of Flat50K). **V3_K2 failed** because fusion reduced the batch-1 time ratio from `1.42x` to `1.08x`, still above `1.0x`.
+
+Result SHA-256 for `PVFT-GUTENBERG-V3-BTOK-FUSED-SPEEDRUN-01` is `291da7fec58343d27be34e25528153c5cb597f980c3fa9efece1567dbf7e744f`.
+
+### Single-CPU lossless compression
+
+[1-bit-palooza](https://github.com/Atlas3DSS/1-bit-palooza/blob/96b4e167b342b48092024c4525ce50d21bad5fa3/evidence/pvft_1bit_palooza_1cpu_knee_01_results.json) passed `2/3` gates (`att-633bfd63`). The 32-bit rANS round trips matched SHA-256 exactly (zero differing bits). The Q16.32 error-feedback integer online mixer saved `0.12328 bpb` versus static coding with `9/9` bit-exact repeats. The UTF-8 DFA recorded `0` violations. **P4_2 failed** because pure order-2 Tier-0 screening skipped only `2.9%` to `10.2%` of expensive calls within the `0.05 bpb` budget.
+
+### KV-cache configuration by architecture
+
+The coefficient `alpha(t)` scales the adapter at token position `t`. Each win compares full-document loss against the corresponding floating-point reference. The [four-family results](https://github.com/Atlas3DSS/atlas-microfiche-fleas/tree/d8033313c944a5e888fcdbeaada9a786c9025159) support different settings by attention pattern.
+
+| Model and context | Selected `alpha(t)` | Wins | Limit |
+|---|---|---:|---|
+| Qwen3.5 GDN hybrid, Llama-3 and Qwen2.5 GQA with full context | `exp(-t/300)` | `18/18` vs FP16 | Qwen3.5 missed hard cutoff gate LD2 (`att-2920ec1a`). [Dense GQA](https://github.com/Atlas3DSS/atlas-microfiche-fleas/blob/d8033313c944a5e888fcdbeaada9a786c9025159/evidence/pvft_xfamily_longctx_decay_law_07_results.json) missed short-context gate XL3 (`att-01546ca5`). |
+| [Gemma-4](https://github.com/Atlas3DSS/atlas-microfiche-fleas/blob/d8033313c944a5e888fcdbeaada9a786c9025159/evidence/pvft_gemma4_int4_longctx_decay_06_results.json), 5:1 sliding window | Static `1.0` | `6/6` vs BF16 | Decay failed GL2. Even damped INT3-g32 reached `7.997` NLL and `+6.064` OOD tax. Retain INT4-g64 (`att-09c466ba`). |

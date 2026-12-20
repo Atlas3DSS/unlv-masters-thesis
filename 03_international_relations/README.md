@@ -6,6 +6,17 @@ This directory contains the International Relations track portfolio and its UNLV
 
 International equilibria obey sparse global constraints (terrain, deterrence, alliance capacity, and coalition collapse cliffs) while diverging locally across every statutory, treaty, and historical bifurcation seam. Treating heterogeneous interstate and sub-state regimes as a single globally smooth equilibrium blurs the local seams where crises actually break.
 
+## What a treaty summary can hide
+
+Suppose a treaty caps pollution in every district. Two countries can report the same national average while only one has a district above the cap. An unsupported allegation cannot establish which district exceeded it.
+
+The [scale-invariant Dual-Tunnel falsifier](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel/blob/6ef96958fee0270d51a896ffe55f8d2e3ea2f673/evidence/bullshit_tunnel_falsifier_results.json) passed `7/7` checks (H1 through H7, `att-2b4c77b2`). The [156-line Lean 4 proof](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel/blob/6ef96958fee0270d51a896ffe55f8d2e3ea2f673/lean/EnclosureTunnel.lean) establishes Theorems 1 through 8 with zero axioms. The numbers below come from simulations. Historical cases motivate the mechanisms.
+
+- **Tunnel A, top-down flattening.** State planning (Hayek 1945 and the 1989 Soviet planning crisis), divisional silos (HP and Lew Platt) and indefinite intellectual property or platform restrictions can each hide local knowledge. In H1 these mechanisms projected distinct states onto the same public record. The lost component lay in the projection's nullspace. Closed regimes had `MSE/Var(S)` near `1.007` (spread `0.00249`), compared with `0.0921` for an open record with a local anchor.
+- **Tunnel B, forged local reports.** H7 models incentives to game a reporting target (Goodhart 1975, Campbell 1979). A forged report can trigger a blanket cutoff that discards every honest claim. [Track 04](../04_political_science_policy/README.md#local-verification-across-six-handoffs) compares the cutoff with verified local evidence.
+
+For treaty review, retain the original clause, jurisdiction and independently checked observation with each exception. Under Theorems 7 and 8, one grounded counterexample can defeat a universal compliance claim. A report alone cannot.
+
 ## Empirical Program & Blinding Status
 
 - **Public Archives Audited (`BRINE-MAPS` Pre-Registered Series, `PREREG-01` through `PREREG-08`):** Open public datasets across Voteview roll calls, Library of Congress statutory records, PITF, UCDP conflict series, V-Dem institutional indices, and NORC GSS cumulative polling (`1972–2024`).
