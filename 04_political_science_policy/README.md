@@ -16,6 +16,7 @@ Aggregate national indicators cannot tell an oversight body which municipality p
 
 - [Political Science & Public Administration Portfolio (Markdown)](POLISCI_TRACK_PORTFOLIO.md) · [LaTeX](POLISCI_TRACK_PORTFOLIO.tex)
 - [UNLV Political Science Adaptation Memo](UNLV_POLISCI_ADAPTATION_MEMO.md)
+- Companion diagnostic boundary monitors (identifying high-entropy jurisdictional seams vs low-entropy local equilibria): [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)
 
 <details>
 <summary><strong>Methodological Posture</strong></summary>

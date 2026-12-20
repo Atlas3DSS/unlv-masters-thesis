@@ -15,6 +15,7 @@ International equilibria obey sparse global constraints (terrain, deterrence, al
 
 - [International Relations Track Portfolio (Markdown)](IR_TRACK_PORTFOLIO.md) · [LaTeX](IR_TRACK_PORTFOLIO.tex)
 - [UNLV International Relations Adaptation Memo](UNLV_IR_ADAPTATION_MEMO.md)
+- Companion boundary-sensing micromachines ("knowing where global rules collide and local seams fracture"): [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)
 
 <details>
 <summary><strong>Relation to the Six-Pole Stratified Manifold Architecture</strong></summary>

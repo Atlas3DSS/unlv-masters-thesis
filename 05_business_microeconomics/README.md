@@ -18,6 +18,7 @@ Because a sparse global prior is never locally exact, verified community- and do
 
 - [Microeconomics & Effective Capital Portfolio (Markdown)](MICROECON_TRACK_PORTFOLIO.md) · [LaTeX](MICROECON_TRACK_PORTFOLIO.tex)
 - [UNLV Microeconomics Adaptation Memo](UNLV_MICROECON_ADAPTATION_MEMO.md)
+- Companion MDL carrying-cost & rent-ROI benchmark (`16.2x` ROI on `223 KB` micromachine log-pool vs falsified silo fragmentation): [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)
 
 <details>
 <summary><strong>Economic Link to Low-Cost Deterministic Inference</strong></summary>
