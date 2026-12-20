@@ -83,6 +83,12 @@ Every file in this repository is plain Markdown, LaTeX, PDF, CSV, PNG, JSON, or 
 sha256sum -c provenance/SHA256SUMS.txt
 ```
 
+### Planned Formal Reading List (Candidate Study Queue)
+
+1. **Tristan Needham**, *Visual Complex Analysis* (1997) and *Visual Differential Geometry and Forms* (2021): geometric intuition for complex phase, curvature, geodesics, holonomy, and Cartan moving frames.
+2. **David J. C. MacKay**, *Information Theory, Inference, and Learning Algorithms* (2003, free PDF): unified treatment of Shannon entropy, MDL, KL divergence, coding, and inference.
+3. **Robert Ghrist**, *Elementary Applied Topology* (2014, free PDF): visual introduction to simplices, sheaf cohomology obstructions (`H^1 != 0`), and topological boundary seams.
+
 <details>
 <summary><strong>Visiting Scholar & Committee Orientation (Click to Expand)</strong></summary>
 
