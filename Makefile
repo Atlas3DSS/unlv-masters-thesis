@@ -1,0 +1,62 @@
+# Build and offline provenance verification rules for unlv-masters-thesis.
+#
+# Prerequisites:
+#   - Offline verification (make verify):
+#       * GNU coreutils (sha256sum)
+#       * Python >= 3.10 (standard library only; zero external packages)
+#   - Optional LaTeX PDF compilation (make pdfs):
+#       * TeX Live >= 2023 (xelatex or pdflatex)
+#       * Packages: texlive-latex-recommended, texlive-latex-extra,
+#         texlive-science, texlive-publishers (for IEEEtran)
+
+PYTHON ?= python3
+TEX ?= xelatex
+BUILD_DIR ?= build
+
+TEX_SOURCES := \
+	02_machine_learning/CS_ML_TRACK_PORTFOLIO.tex \
+	02_machine_learning/CS_OOO_AXIOM_BREAKS_ADDENDUM.tex \
+	03_international_relations/IR_TRACK_PORTFOLIO.tex \
+	04_political_science_policy/POLISCI_TRACK_PORTFOLIO.tex \
+	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex
+
+.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex pdfs clean
+
+help:
+	@printf "Targets:\n"
+	@printf "  make verify            Run all offline integrity and schema checks\n"
+	@printf "  make verify-checksums  Verify provenance/SHA256SUMS.txt (sha256sum -c)\n"
+	@printf "  make verify-manifest   Validate provenance/VERIFIED_RECEIPTS_MANIFEST.json\n"
+	@printf "  make verify-csv        Validate 01_anthropology_linguistics/folklore_atlas_table.csv\n"
+	@printf "  make verify-tex        Check UTF-8 encoding and document markers for all 5 .tex files\n"
+	@printf "  make pdfs              Compile the 5 LaTeX portfolios into $(BUILD_DIR)/\n"
+	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
+
+verify: verify-checksums verify-manifest verify-csv verify-tex
+	@printf "ALL OFFLINE VERIFICATION CHECKS PASSED\n"
+
+verify-checksums:
+	sha256sum -c --quiet provenance/SHA256SUMS.txt
+	@printf "OK: provenance/SHA256SUMS.txt (%s files verified)\n" "$$(wc -l < provenance/SHA256SUMS.txt)"
+
+verify-manifest:
+	@$(PYTHON) -B -c 'import json; d = json.load(open("provenance/VERIFIED_RECEIPTS_MANIFEST.json", encoding="utf-8")); assert d.get("schema_version") == "unlv_masters_thesis_provenance/v1"; assert d.get("certifies_zero_unknowns") is False; studies = d.get("public_verified_studies", []); assert len(studies) == 27; assert all({"study_id", "status", "artifact_sha256"} <= set(s) for s in studies); assert len(d.get("sealed_blind_studies_zero_bits_exposed", [])) == 3; assert len(d.get("pinned_public_corpora", {})) == 3; print(f"OK: VERIFIED_RECEIPTS_MANIFEST.json ({len(studies)} public studies, 3 sealed blind suites, 3 pinned corpora)")'
+
+verify-csv:
+	@$(PYTHON) -B -c 'import csv; rows = list(csv.DictReader(open("01_anthropology_linguistics/folklore_atlas_table.csv", newline="", encoding="utf-8"))); assert len(rows) == 12; req = {"id", "title", "domain", "discreteness_kappa", "geometry_regime"}; assert all(req <= set(r) and r["id"] for r in rows); print(f"OK: folklore_atlas_table.csv ({len(rows)} rows)")'
+
+verify-tex:
+	@$(PYTHON) -B -c 'import sys; srcs = sys.argv[1:]; [None if (open(p, encoding="utf-8").read().count("\\begin{document}") == 1 and open(p, encoding="utf-8").read().count("\\end{document}") == 1) else (_ for _ in ()).throw(AssertionError(p)) for p in srcs]; print(f"OK: {len(srcs)} LaTeX source files checked")' $(TEX_SOURCES)
+
+pdfs:
+	@command -v $(TEX) >/dev/null 2>&1 || { printf "ERROR: %s not found. Install TeX Live >= 2023 (texlive-xetex, texlive-latex-recommended, texlive-latex-extra, texlive-science, texlive-publishers) or pass TEX=pdflatex.\n" "$(TEX)" >&2; exit 1; }
+	@mkdir -p $(BUILD_DIR)
+	@for src in $(TEX_SOURCES); do \
+		printf "Compiling %s -> %s/\n" "$$src" "$(BUILD_DIR)"; \
+		$(TEX) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) "$$src" >/dev/null; \
+		$(TEX) -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD_DIR) "$$src" >/dev/null; \
+	done
+	@printf "OK: compiled %d PDFs in %s/\n" "$$(echo $(TEX_SOURCES) | wc -w)" "$(BUILD_DIR)"
+
+clean:
+	rm -rf $(BUILD_DIR)
