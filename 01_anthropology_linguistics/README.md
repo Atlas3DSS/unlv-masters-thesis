@@ -25,6 +25,7 @@ No dense universal cultural prior is locally exact. Physical, biological, and co
   - [Monkey Centaur & FERM Artifacts Corpus (`centaur-toolkit`, `FERM`, `PVF-T-0`, `eacc-monkey-digest`)](autoethnography/MONKEY_CENTAUR_AND_FERM_CORPUS.md)
   - [Non-Clinical Member-Checking Guide (`12` neutral triangulation questions)](autoethnography/AUTOETHNOGRAPHY_MEMBER_CHECK_GUIDE_20261211.md)
   - [Author Narrative & Post-Hoc Reflexive Analysis (Locked Unwritten Placeholder Until Bubble Exit)](autoethnography/AUTHOR_NARRATIVE_AND_POSTHOC_ANALYSIS_PLACEHOLDER.md)
+- **Standalone Deterministic Anthropology Kaggle Benchmark:** [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench) (`MITNC-1.0`, `kaggle-benchmarks` SDK native; 5 zero-LLM-judge families: Burling 1964 componential permutation null, WOLD 41-language borrowability, Propp/ATU folklore grammar & Buneman four-point splits, Kariera/Kachin kinship alliance graphs, and FERM anti-sycophancy custody with explicit IRB non-automation boundary) · Full-stack 6-track companion: [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench)
 - [Curated Bibliography (`references.bib`)](references.bib)
 
 <details>

@@ -1,6 +1,6 @@
 {
   "schema_version": "unlv_masters_thesis_provenance/v1",
-  "updated_utc": "2026-12-20T00:32:00Z",
+  "updated_utc": "2026-12-20T01:55:00Z",
   "certifies_zero_unknowns": false,
   "blinding_policy": "Zero blinded evaluation metrics, zero blind vault files, and zero private internal strategies are included anywhere in this public repository.",
   "pinned_public_corpora": {
@@ -200,6 +200,13 @@
       "status": "VERIFIED_0_OF_3_INVERSE_GATES_DECONFOUNDED",
       "summary": "Live frozen Qwen3.5-4B (fp32, V100, 29 arms, att-bb08e441): G1 FALSIFIED_POSITION_BIAS \u2014 position-normalizing M_j=D_j/(L-j) flipped position corr (-0.5935->+0.3895) and reversed 5% eviction damage 13.8x (0.173x->2.393x). Bonus fix: sink4_posnorm_high_25 achieved lowest 25%-KV prose NLL (1.80763) beating H2O (1.83863), SnapKV-obs16 (1.82967), and StreamingLLM (1.81952). Repo: Atlas3DSS/atlas-sacred-wuu-kv-falsifier.",
       "artifact_sha256": "f3d10599be3b4ce078014083c3b32ffdd5513615be982fa581cbb5ddd6bc310d"
+    },
+    {
+      "study_id": "PVFT-ASYM-HANDSHAKE-SPRT-01",
+      "date_utc": "2026-12-20T01:28:00Z",
+      "status": "VERIFIED_1_SURVIVED_2_FALSIFIED_THRESHOLD",
+      "summary": "40k CRN Monte Carlo trials x 4 rho x 4 R x 6 policies (att-21877419): G2 SURVIVED (naive i.i.d. Wald SPRT inflated FP 10.60x at R=100 and 85.63x at R=1000 under rho=0.7 correlated verifiers; loss 6.938 vs 0.835 1-shot); Ortho-Switch SPRT beat all 5 baselines across rho=0.7, R in {10,100,1000} even at 2x ortho probe cost (G1/G3 failed strict >=15%/40% magnitude sub-gates). Bundled in Atlas3DSS/atlas-stack-bench; anthropology companion Atlas3DSS/atlas-anthro-bench.",
+      "artifact_sha256": "591f57d0df761143a121272085e2e4f359c984a7efe1d447cb69edaf4921953e"
     }
   ],
   "sealed_blind_studies_zero_bits_exposed": [
