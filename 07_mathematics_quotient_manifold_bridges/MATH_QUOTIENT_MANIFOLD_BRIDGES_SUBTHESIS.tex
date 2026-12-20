@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\setstretch{1.03}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Finite-Precision Quotient Mechanics on Representation Manifolds:\\[2pt]
+Five Coupled Classical Inequalities, Live-Silicon Falsifications, and Open Attack Vectors}\\[4pt]
+{\normalsize Minor Mathematics Sub-Thesis (UNLV Thesis Track 07 / \texttt{Atlas3DSS/quotient-manifold-bridges})}\\[2pt]
+{\footnotesize Candidate: William Tatum \quad$\cdot$\quad Date: 2026-12-20 \quad$\cdot$\quad \texttt{certifies\_zero\_unknowns: false}}
+\end{center}
+
+\vspace{-3pt}
+\noindent\rule{\textwidth}{0.6pt}
+
+\paragraph{Plain-English Context (What, Why, How, Where It Falls Out, What-Not).}
+\textbf{What:} Strip domain prose out of our empirical ML, linguistics, and verification studies and one structural hypothesis remains: finite-precision cross-model transport, multi-adapter composition, discrete search collapse, and lossless speculative acceleration are governed by five coupled classical inequalities on local tangent charts, observation measures, norm shells, affine quotients, and rejection envelopes.
+\textbf{Why:} Finite GPU experiments can trace empirical knees and kill bad heuristics, but finite runs cannot prove whether the unifying mathematical axiom is a theorem, a special case of classical geometry, or false off-support. This sub-thesis exposes the bare inequalities so mathematicians can try to break them.
+\textbf{How:} Every inequality below is paired with a zero-dependency Python~3 verifier, 19 SHA-256-sealed JSON vaults across three model labs (Alibaba, Meta, Google), and nine explicit counterexample targets (\texttt{A1}--\texttt{A9}).
+\textbf{Where it already fell out:} Global cross-family linear collars failed \texttt{0/4} gates; a constant $d \le 4$ partition cap failed at $N = 99{,}493$; unnormalized stacking of near-orthogonal adapters exploded at $K = 2\text{--}3$; raw local SVD axes tore ($28\%$--$63\%$ swaps) without $O(k)$ gauge fixing; naive $D_j/(L-j)$ KV scoring caused a $2.79\times$ reverse-recency skew; and unilateral drafter specialization lowered rejection acceptance ($0.625 \to 0.473$).
+\textbf{What-Not:} This paper states a falsifiable conjecture, not a proved theorem and not a worst-case complexity claim (\texttt{certifies\_zero\_unknowns: false}).
+
+\section{Objects and Unifying Conjecture}
+
+Let $f_m$ be a frozen neural network inducing an empirical representation manifold $\mathcal{M}_m \subset \mathbb{R}^{D_m}$ normalized onto a radial shell $S_m$ (LayerNorm / RMSNorm), observed under finite sample count $N$ or causal attention window $W$, coupled to an external discrete invariant store (Verified Ledger / $n$-gram index) eliminating $d_{\mathrm{inv}}$ affine degrees of freedom.
+
+\begin{conjecture}[Finite-Precision Quotient Conservation]
+Low-bit ($1$--$4$ bit) transport, superposition, pruning, and exact acceleration across heterogeneous models $f_A, f_B$ remain stable if and only if five invariants are conserved simultaneously:
+\begin{enumerate}
+  \item \textbf{Local orthogonal gauge} $Q^* \in O(k)$ on a tangent chart $T_p\mathcal{M}$ calibrated above the sample-tearing knee $N_k^*$;
+  \item \textbf{Measure-normalized capacity}: partition depth $d^*(N) = \lfloor \log_2(N/n_0) \rfloor$ with variance gap $\propto 2^d/N$, and sliding-window attention exposure $\min(W, L-j)$;
+  \item \textbf{Radial shell simplex conservation}: adapter routing weights $w \in \Delta^{K-1}$ ($\sum_{k=1}^K w_k \le 1,\ w_k \ge 0$);
+  \item \textbf{Quotient affine rank deficit}: exact collapse iff $d_{\mathrm{res}} = \max(0, d_{\mathrm{amb}} - d_{\mathrm{inv}} - R) = 0$, with Belnap abstain \texttt{[00]} when $d_{\mathrm{res}} > 0$;
+  \item \textbf{Lossless rejection transport and critical-set precision}: acceptance $\alpha = \sum_x \min(p_x, q_x) = 1 - \mathrm{TV}(p,q)$, speedup $\frac{1-\alpha^{\gamma+1}}{(1-\alpha)(\eta + \gamma c)}$, and FP32 precision concentrated on the Wald critical set.
+\end{enumerate}
+\end{conjecture}
+
+\section{Five Classical Bridges and Live-Silicon Measurements}
+
+\subsection{Bridge 1: Riemann Local Charts, Schonemann Procrustes, and Sample Tearing}
+
+\begin{proposition}[Local Gauge vs.\ Global Non-Isometry]
+Given centered local chart frames $U_A \in \mathbb{R}^{N_k \times k}$ and $U_B \in \mathbb{R}^{N_k \times k}$ ($k \ll D_A, D_B$), the orthogonal transition map $Q^* = \arg\min_{Q \in O(k)} \|U_A Q - U_B\|_F = V_L V_R^\top$ (where $U_A^\top U_B = V_L \Sigma V_R^\top$, Schonemann 1966) requires $O(k^2)$ quantized parameters ($2.125\ \mathrm{KB}$ at $k=64$, INT4) and removes eigenvector index tearing whenever $N_k \ge N_k^*$.
+\end{proposition}
+
+\textbf{Live-silicon audit.} Global Wikipedia Ridge collars failed \texttt{0/4} pre-registered gates (\texttt{att-cd293667}): global cosine plateaued at $0.22\text{--}0.38$, rank-128 ($357\ \mathrm{KB}$) fell to $66.7\%$, rank-512 ($1.41\ \mathrm{MB}$) reached $83.3\%$, and blind $15\%$-norm residual injection before \texttt{Llama-3-3B} \texttt{lm\_head} beat frozen base on $0/12$ authors. Restricting to local tangent charts calibrated on 15 disjoint authors and tested zero-shot on 12 unseen authors across all 12 directed pairs among \texttt{Qwen3.5-0.8B}, \texttt{Llama-3-3B}, \texttt{Qwen3.5-4B}, and \texttt{Qwen2.5-7B} (\texttt{att-6ff712f3}) yielded $93.06\%$ at $k=32$ ($0.562\ \mathrm{KB}$) and \textbf{$97.92\%$ ($141/144$, $12/12$ both ways \texttt{q4}$\leftrightarrow$\texttt{l3}, $0$ INT4 drop)} at $k=64$ ($2.125\ \mathrm{KB}$): $665\times$ smaller and $+14.6\ \mathrm{pp}$ higher than the $1.41\ \mathrm{MB}$ global collar. Bootstrap stability (\texttt{att-9c11ce1f}) isolated the sample-tearing knee at $N_k^* = 128$ (principal cosine $0.2351 \to 0.7007 \to 0.8763$ at $512$), while raw unrotated eigenvector swaps remained $0.6250$ at $128$ and $0.2812$ at $512$.
+
+\subsection{Bridge 2: Stone Minimax Partition Floor and Radon-Nikodym Window Exposure}
+
+\begin{proposition}[Sample-Dependent Partition Horizon and Exact Causal Exposure]
+For recursive balanced binary partitions of depth $d$ over $N$ samples, leaf variance scales as $O(2^d / N)$ (Stone 1982), yielding signal-to-noise horizon $d^*(N) = \lfloor \log_2(N/n_0) \rfloor$. Under causal sliding-window attention of width $W$ on prefix length $L$, key $j \in \{0,\dots,L-1\}$ receives $\min(W, L-j)$ queries; normalizing cumulative attention $D_j$ by $L-j$ suppresses early keys ($j < L-W$) by the exact distortion ratio $(L-j)/W$.
+\end{proposition}
+
+\textbf{Live-silicon audit.} On an exact SHA-256-pinned dataset of $51{,}962$ Wikipedia contexts spanning 13 orthogonal languages (10 families, 8 scripts; \texttt{att-d13c0520}), all $6/6$ models across 3 labs (\texttt{Qwen3.5-0.8B}, \texttt{Llama-3-3B}, \texttt{Qwen3.5-4B}, \texttt{Qwen2.5-7B}, \texttt{Gemma-4-E4B}, \texttt{Qwen3-8B}) passed single-cell scaling and 13-language invariance, peaked in global marginal gain at exact $d=4$, and exhibited $2^d/N$ overfit-gap doubling for $d \ge 6$, with a crisp 1-bit scale shift in the leaf floor: $n_0 = 12.5$ ($0.75\mathrm{B}\text{--}4.21\mathrm{B}$) vs.\ $n_0 = 25.0$ ($7.62\mathrm{B}\text{--}8.19\mathrm{B}$). On \texttt{Gemma-4-E4B-it} ($35$ $W=512$ sliding + $7$ full layers, $L=1536+128$, $25\%$ KV retention; \texttt{att-5937c7d4}, \texttt{3/3 PASS}), replacing $D_j/(L-j)$ with $D_j/\min(W, L-j)$ reduced reverse-recency skew from $2.7926\times$ to $1.4953\times$ ($-72.37\%$ skew error), cut held-out NLL from $5.84501$ to $5.70031$ ($-0.14471$ nats, $10/12$ docs), and produced $0.000000$ max diff on all $7$ full-attention layers.
+
+\subsection{Bridge 3: Grassmann/Welch Packing vs.\ Radial Shell Simplex Conservation}
+
+\begin{proposition}[Orthogonality Does Not Prevent Radial-Shell Escape]
+Let $\{\Delta_k\}_{k=1}^K$ be $K$ low-rank tangent updates with pairwise coherence near the Welch floor $\mu \ge \sqrt{\frac{K-d}{d(K-1)}}$ (Welch 1974). Unnormalized summation $\|\sum_{k=1}^K \Delta_k\|_2 \approx \sqrt{K}\,\|\Delta\|_2$ grows without bound and exits the LayerNorm/RMSNorm stability shell; convex simplex routing $\sum_{k=1}^K w_k \Delta_k$ ($w \in \Delta^{K-1}$) enforces $\|\sum_k w_k \Delta_k\|_2 \le \max_k \|\Delta_k\|_2$ independent of $K$.
+\end{proposition}
+
+\textbf{Live-silicon audit.} Across 3 model families (\texttt{Qwen3.5-4B}, \texttt{Llama-3-3B}, \texttt{Qwen2.5-7B}; \texttt{att-4dafad4d}, \texttt{att-7faaebf2}), regularized rank-2 INT4 slides achieved $30/30$ single-word horizons $\le 4$ ($\mathrm{med}=3.0$) and $36/36$ diagonal wins over both frozen base and the averaged flat slide. In Wall~5 (\texttt{att-9c11ce1f}), $K=12$ slides were near-orthogonal ($\mathrm{erank}=11.81/12$, $\mu=0.1042$ on \texttt{Qwen3.5-4B}; $\mathrm{erank}=11.93/12$, $\mu=0.0735$ on \texttt{Llama-3-3B}), yet unnormalized addition exploded at $K_{\mathrm{cliff}} = 2$ ($+0.0749 \to +12.6260$ nats on \texttt{Qwen3.5-4B}) and $K_{\mathrm{cliff}} = 3$ ($+0.0727 \to +3.6295$ nats on \texttt{Llama-3-3B}). Simplex weighting $w_k = 1/K$ beat frozen base $12/12$ through $K=12$ and improved over $K=1$ at $K=2$ on both architectures ($-0.11620$ vs.\ $-0.09153$ on \texttt{Qwen3.5-4B}; $-0.05985$ vs.\ $-0.05867$ on \texttt{Llama-3-3B}).
+
+\subsection{Bridge 4: Gomory / Affine Cutting-Plane Rank Deficit}
+
+\begin{proposition}[Additive Invariant Elimination]
+If exact discrete invariants eliminate $d_{\mathrm{inv}}$ independent affine dimensions before $R$ linearly independent nogood half-space cuts are applied, residual dimension satisfies $d_{\mathrm{res}} = \max(0, d_{\mathrm{amb}} - d_{\mathrm{inv}} - R)$. Exact collapse holds iff $d_{\mathrm{res}} = 0$; any $d_{\mathrm{res}} > 0$ requires fail-closed Belnap \texttt{[00]} abstention to guarantee $0\%$ false commits.
+\end{proposition}
+
+\textbf{Live-silicon audit.} In Wall~3 (\texttt{att-9c11ce1f}, 500 trials/cell), $R=5$ cuts achieved $100\%$ exact collapse and $0\%$ false commits for all $d_{\mathrm{res}} \le 5$ while halting safely ($100\%$ \texttt{[00]}, vs.\ $45.8\%$--$87.6\%$ naive-guesser errors) for $d_{\mathrm{res}} \ge 6$, shifting solvable $d_{\mathrm{amb}}$ linearly ($5 \to 8 \to 12$ for $d_{\mathrm{inv}} \in \{0,4,8\}$; literal gate miss solely from the discrete grid skipping $9$).
+
+\subsection{Bridge 5: Von Neumann Rejection, Meredith Exhaust Diffusion, and Wald Critical Precision}
+
+\begin{proposition}[Zero-Cost Proposal Dominance and Critical-Set Allocation]
+Under lossless rejection verification (von Neumann 1951; Leviathan et al.\ 2023), acceptance obeys $\alpha = \sum_x \min(p_x, q_x) = 1 - \mathrm{TV}(p,q)$ and expected wall-clock speedup over naked KV decoding is
+\[
+  S(\alpha, \gamma, c, \eta) = \frac{1 - \alpha^{\gamma+1}}{(1 - \alpha)\,(\eta + \gamma c)}, \qquad c = \frac{\tau_{\mathrm{draft}}}{\tau_{\mathrm{tgt}}}.
+\]
+Consequently, a zero-GPU $O(1)$ empirical Markov chain over the engine's own emitted stream ($c \approx 0$) yields $S > 1$ whenever $\alpha$ exceeds verification overhead, whereas a neural drafter with non-negligible $c$ or unilateral distribution shift ($q \ne p$) degrades both $\alpha$ and wall-clock speed.
+\end{proposition}
+
+\textbf{Live-silicon audit.}
+(i)~\textbf{Meredith KV Spec} (\texttt{att-d28ac80c}, \texttt{1/3 PASS}, \texttt{Qwen3.5-4B} V100): zero-GPU disk Markov ($\gamma=4$) beat naked KV-cached \texttt{4B} ($22.29$ vs.\ $20.18\ \mathrm{tok/s} = 1.105\times$, $\alpha=0.6528$, $1.473\ \mathrm{tok/tgt}$, $6/6$ bit-exact). Python \texttt{0.8B} drafting hit $2.21\text{--}3.03\ \mathrm{tok/tgt}$ but slowed wall-clock ($0.419\times\text{--}0.548\times$), and unilateral \texttt{0.8B} Flea adaptation lowered $\alpha$ ($0.6248 \to 0.4728$) by pulling $q$ away from frozen $p$.
+(ii)~\textbf{Wald Critical-Set Precision} (\texttt{Atlas Ears V3}, \texttt{att-1f3dfbfe}, \texttt{1/3 PASS}): keeping $0.277\%$ of parameters ($0.125\mathrm{M}$ frontend/boundary heads) in FP32 over a $44.89\mathrm{M}$ BF16 trunk gave $0.3236\times$ Whisper VRAM ($181.03$ vs.\ $559.38\ \mathrm{MB}$), $9.47\times$ speedup, $0/80$ CTC hallucinations (vs.\ Whisper $80/80$), and honest $74/80$ abstain ($6$ remaining misses isolated inside the BF16 trunk).
+(iii)~\textbf{Blackwell Fused Bijection Knee} (\texttt{Gutenberg V4}, \texttt{att-5d27a318}, \texttt{2/4 PASS}): \texttt{GUT-V4 16K} ($97.8\mathrm{M}$) beat \texttt{Flat 50K} ($123.6\mathrm{M}$) on FineWeb ($1.31918$ vs.\ $1.34251\ \mathrm{bpb}$), OOD ($2.76847$ vs.\ $2.89883\ \mathrm{bpb}$, $-0.1304\ \mathrm{bpb}$), INT4 drop ($0.00249\ \mathrm{bpb}$), and CUDA-Graph $B=1$ token latency ($1.58665$ vs.\ $1.66325\ \mathrm{ms/tok}$, \texttt{match=True}), while missing the $1.5\%$ NOR and $\mathrm{ms/B}$ gates ($2.804\%$ NOR on 50K; $0.29248$ vs.\ $0.27857\ \mathrm{ms/B}$).
+
+\section{Open Attack Surface: Nine Ways to Kill Conjecture 0}
+
+\begin{table}[h!]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}p{0.05\textwidth}p{0.14\textwidth}X@{}}
+\toprule
+\textbf{ID} & \textbf{Target} & \textbf{Concrete Mathematical Refutation / Counterexample Task} \\
+\midrule
+\texttt{A1} & Bridge 1 & Construct two matched-CKA networks whose local sectional curvature breaks $k=64$ $O(k)$ Procrustes on unseen neighborhood probes even at $N_k \ge 128$. \\
+\texttt{A2} & Bridge 1 & Measure 3-model cycle holonomy $\|Q_{C\to A} Q_{B\to C} Q_{A\to B} - I_k\|_F$; prove whether pairwise charts fail to glue into a flat bundle. \\
+\texttt{A3} & Bridge 2 & Derive $n_0(d_{\mathrm{int}}, D, \alpha)$ analytically and exhibit a spectral decay regime where $n_0$ diverges with width $D$. \\
+\texttt{A4} & Bridge 2 & Show an exponential attention-decay kernel (half-life $\ll W$) where $\min(W, L-j)$ over-weights early keys relative to exact kernel-integrated exposure. \\
+\texttt{A5} & Bridge 3 & Exhibit $K$ near-orthogonal rank-$r$ updates whose convex average ($w \in \Delta^{K-1}$) crosses a SwiGLU/GeLU fold and degrades held-out NLL below base. \\
+\texttt{A6} & Bridge 4 & Construct rank-overlapping or non-convex discrete constraints where $d_{\mathrm{amb}} - d_{\mathrm{inv}} \le R$ fails to collapse without exponential cuts. \\
+\texttt{A7} & Bridge 5 & Characterize exact entropy threshold $H^*(X_t \mid X_{<t})$ below which zero-GPU Markov drafting guarantees $S > 1$ and above which an online gate must shut off $\gamma$. \\
+\texttt{A8} & Bridge 5 & Identify the exact intra-layer (tile/channel) and per-layer Wald critical-set boundary when FPGA-style mixed-precision quantization is paired with MoE routing and low-rank adapters as a fine capacity-per-bit dial before the dense knee (e.g., closing \texttt{Atlas Ears V3} from $74/80$ to $80/80$). \\
+\texttt{A9} & Composite & Prove whether composing heterogeneous frozen families (MoE/dense, Gated DeltaNet/linear/sparse attention, looped depth) via local $O(k)$ transitions hits an irreducible sparse-to-dense interface distortion before true from-scratch training is required. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Epistemic Boundary]
+\texttt{certifies\_zero\_unknowns: false}. All 19 live-silicon JSON vaults, zero-dependency Python~3 verifiers, and \texttt{SHA256SUMS.txt} receipts are archived in \texttt{Atlas3DSS/quotient-manifold-bridges} and mirrored into Track~07 of \texttt{Atlas3DSS/unlv-masters-thesis}.
+\end{remark}
+
+\end{document}

@@ -18,7 +18,8 @@ TEX_SOURCES := \
 	02_machine_learning/CS_OOO_AXIOM_BREAKS_ADDENDUM.tex \
 	03_international_relations/IR_TRACK_PORTFOLIO.tex \
 	04_political_science_policy/POLISCI_TRACK_PORTFOLIO.tex \
-	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex
+	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex \
+	07_mathematics_quotient_manifold_bridges/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex
 
 .PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex pdfs clean
 
@@ -28,8 +29,8 @@ help:
 	@printf "  make verify-checksums  Verify provenance/SHA256SUMS.txt (sha256sum -c)\n"
 	@printf "  make verify-manifest   Validate provenance/VERIFIED_RECEIPTS_MANIFEST.json\n"
 	@printf "  make verify-csv        Validate 01_anthropology_linguistics/folklore_atlas_table.csv\n"
-	@printf "  make verify-tex        Check UTF-8 encoding and document markers for all 5 .tex files\n"
-	@printf "  make pdfs              Compile the 5 LaTeX portfolios into $(BUILD_DIR)/\n"
+	@printf "  make verify-tex        Check UTF-8 encoding and document markers for all 6 .tex files\n"
+	@printf "  make pdfs              Compile the 6 LaTeX portfolios into $(BUILD_DIR)/\n"
 	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
 
 verify: verify-checksums verify-manifest verify-csv verify-tex
