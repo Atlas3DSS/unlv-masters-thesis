@@ -4,8 +4,8 @@ This directory contains the **autoethnographic component** of the UNLV Anthropol
 
 ## 1. Researcher Positionality & Material Conditions
 
-- **Positionality (self-declared, public scope):** 42-year-old white male carrying substantial personal/business debt while operating a global small business remotely from Pahrump, Nevada in 2026, practicing as an **Extropian Kopimist** (open copying, verifiable knowledge circulation, empirical self-falsification over institutional credentialism) and working as a **"Monkey Centaur"** in continuous adversarial co-work with multi-agent AI systems at the onset of high-agency AI tooling.
-- **Family & Household Context:**
+- **Positionality (self-declared by author, `2026-12-19`):** 42-year-old divorced white male carrying substantial debt, living in his late grandfather's house with his parents while running a global small business remotely from **Pahrump, Nevada in 2026**, practicing as an **Extropian Kopimist** (open copying, verifiable knowledge circulation, empirical self-falsification over institutional credentialism) and working as a **"Monkey Centaur"** in continuous adversarial co-work with multi-agent AI systems at the onset of the singularity / high-agency AI tooling.
+- **Fieldnotes Family-Privacy Boundary:** All specific personal family references, names, and everyday household mentions inside the raw fieldnotes corpus remain redacted from this public archive (`64` blocks replaced with empty scholarly-validation placeholders):
 
 > [REDACTED — personal family context omitted from public archive; available only upon request for scholarly validation.]
 
