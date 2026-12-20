@@ -37,6 +37,8 @@ Timbre matching improved for `6/6` unseen speakers (`MFCC13 = +0.8889`). Singing
 ## Contents
 
 - [FERM Plain-Language Front Page (MD)](FERM_PLAIN_LANGUAGE_FRONTPAGE.md) · [PDF](FERM_PLAIN_LANGUAGE_FRONTPAGE.pdf)
+- [FERM Deterministic Zero-LLM Voice Exit Interview Protocol (4 Preset Questions, Smart Glasses Mouth+Ears + Classical NLP)](FERM_ZERO_LLM_VOICE_EXIT_INTERVIEW_PROTOCOL.md)
+- **Four-Era Pre-1925 Parallel-Text Dip-Stick & Kaleidoscope Sparse Human Prior (`att-3aecfa91`, `7/11 PASS` across `4` models / `970` passages):** Plain-English Hub [`Atlas3DSS/human-text-strata`](https://github.com/Atlas3DSS/human-text-strata) tying [`era-01-cuneiform-bronze`](https://github.com/Atlas3DSS/era-01-cuneiform-bronze), [`era-02-axial-classical`](https://github.com/Atlas3DSS/era-02-axial-classical) (6-witness *Odyssey* LOTO Kaleidoscope beats single witness `4/4` models, `+6.4` to `+11.9 pp`), [`era-03-manuscript-codex`](https://github.com/Atlas3DSS/era-03-manuscript-codex) (*Bible* strictly `<= KJV 1611`: *Douay 1582* closer to *Vulgate* than *KJV* on `4/4` models, `4B` `95.5%`; *Quran* Sale/Rodwell `78.6%-92.9%`), and [`era-04-gutenberg-print-horizon`](https://github.com/Atlas3DSS/era-04-gutenberg-print-horizon) (two-sided Gutenberg noise cone + matched-`N=36` multi-era Kaleidoscope `26.94%` vs `16.67%` single-era = `1.62x`).
 - [FERM Full Proposal v5 (MD)](FERM_THESIS_PROPOSAL_v5_FULL.md) · [PDF](FERM_THESIS_PROPOSAL_v5.pdf) · [Pre-Approval Summary (PDF)](FERM_PREAPPROVAL_SUMMARY_v5.pdf)
 - [Paper 1: Pre-Unseal Draft (PDF)](PAPER1_FERM_PREUNSEAL_DRAFT_HUMAN_READABLE.pdf)
 - [UNLV IRB Questions (`Q1–Q3` + Pass-1 Kills `K1–K5`)](irb_questions/TOP_PAGE_SUMMARY.md)
