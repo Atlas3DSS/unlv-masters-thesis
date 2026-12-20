@@ -14,6 +14,7 @@ TEX ?= xelatex
 BUILD_DIR ?= build
 
 TEX_SOURCES := \
+	01_anthropology_linguistics/CALL_TO_ACTION_KALEIDOSCOPE_HUMAN_PRIOR.tex \
 	02_machine_learning/CS_ML_TRACK_PORTFOLIO.tex \
 	02_machine_learning/CS_OOO_AXIOM_BREAKS_ADDENDUM.tex \
 	03_international_relations/IR_TRACK_PORTFOLIO.tex \
@@ -29,8 +30,8 @@ help:
 	@printf "  make verify-checksums  Verify provenance/SHA256SUMS.txt (sha256sum -c)\n"
 	@printf "  make verify-manifest   Validate provenance/VERIFIED_RECEIPTS_MANIFEST.json\n"
 	@printf "  make verify-csv        Validate 01_anthropology_linguistics/folklore_atlas_table.csv\n"
-	@printf "  make verify-tex        Check UTF-8 encoding and document markers for all 6 .tex files\n"
-	@printf "  make pdfs              Compile the 6 LaTeX portfolios into $(BUILD_DIR)/\n"
+	@printf "  make verify-tex        Check UTF-8 encoding and document markers for all 7 .tex files\n"
+	@printf "  make pdfs              Compile the 7 LaTeX portfolios into $(BUILD_DIR)/\n"
 	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
 
 verify: verify-checksums verify-manifest verify-csv verify-tex

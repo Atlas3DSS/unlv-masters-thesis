@@ -30,7 +30,7 @@ Across anthropology, linguistics, machine learning, international relations, pol
 
 | Track | Core documents | 2026-12-20 evidence and proposals |
 |---|---|---|
-| [01 Anthropology and linguistics](01_anthropology_linguistics/README.md) | FERM proposal, IRB Q1 to Q3, folklore, Cultural FEC, redacted autoethnography and `129 KB` bibliography | [Speech tests, erasure, consent and personal glossaries](01_anthropology_linguistics/README.md#speech-consent-and-local-meaning) |
+| [01 Anthropology and linguistics](01_anthropology_linguistics/README.md) | FERM proposal, IRB Q1 to Q3, folklore, Cultural FEC, redacted autoethnography, `129 KB` bibliography, and [Call-to-Action Paper: Kaleidoscope Sparse Human Prior](01_anthropology_linguistics/CALL_TO_ACTION_KALEIDOSCOPE_HUMAN_PRIOR.md) | [Speech tests, erasure, consent, zero-LLM voice exit interview, and 4-era strata](01_anthropology_linguistics/README.md#speech-consent-and-local-meaning) |
 | [02 Machine learning](02_machine_learning/README.md) | CS/ML portfolio, hardware addendum, hypergraph and primitive tests | [Independent verification](02_machine_learning/README.md#independent-verification-and-self-critique) and [tokenizer, compression and KV-cache results](02_machine_learning/EMPIRICAL_SYSTEMS_LEDGER_20261219.md#6-systems-results-for-2026-12-20) |
 | [03 International relations](03_international_relations/README.md) | International equilibria portfolio and UNLV memo | [Dual-Tunnel simulations and limits of treaty summaries](03_international_relations/README.md#what-a-treaty-summary-can-hide) |
 | [04 Political science and policy](04_political_science_policy/README.md) | Statutory and municipal reconciliation portfolio and UNLV memo | [Verified local reports and proposed six-tier civic FERM network](04_political_science_policy/README.md#local-verification-across-six-handoffs) |
@@ -76,10 +76,10 @@ Clone the repository and run the offline integrity checks (zero network calls, z
 git clone https://github.com/Atlas3DSS/unlv-masters-thesis.git
 cd unlv-masters-thesis
 
-# 1. Verify cryptographic checksums across all 67 verified repository files
+# 1. Verify cryptographic checksums across all verified repository files
 sha256sum -c provenance/SHA256SUMS.txt
 
-# 2. Run the full offline audit suite (checksums + JSON manifest + CSV + 6 TeX files)
+# 2. Run the full offline audit suite (checksums + JSON manifest + CSV + 7 TeX files)
 make verify
 
 # 3. Inspect the machine-readable receipts manifest directly

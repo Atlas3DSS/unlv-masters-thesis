@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+\title{Why Anthropology Is Required at the Architecture Layer:\\A Call to Build the Kaleidoscope Sparse Human Prior}
+\author{William Tatum (\texttt{Atlas3DSS})\\UNLV Interdisciplinary Master's Thesis Archive --- Track 01 Attached Paper (Partial Working Draft)}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across $970$ strictly pre-1925 public-domain parallel passages spanning four historical eras ($\sim 3000\ \mathrm{BCE}$ to $1925\ \mathrm{CE}$) evaluated on four open-weight models (\texttt{Qwen3.5-0.8B}, \texttt{Llama-3-3B}, \texttt{Qwen3.5-4B}, \texttt{Qwen2.5-7B}; Quincy V100, $148.25\ \mathrm{s}$, receipt \texttt{att-3aecfa91}), averaging orthogonal witnesses of the same underlying text cancelled single-translator bias on $4/4$ models ($+6.4$ to $+11.9\ \mathrm{pp}$ on six-witness \textit{Odyssey} leave-one-translation-out) and lifted matched-$N{=}36$ cross-model retrieval on unseen canons by $1.62\times$ ($26.94\%$ vs.\ $16.67\%$ single-era mean). On the same silicon run, all four zero-shot cross-era transfer and linear routing gates failed ($23.1\%$--$27.6\%$ cross-era $k{=}64$ retrieval; $51.45\%$ flat linear era-bank routing across $k{=}16..64$). These four failures demonstrate empirically that engineering teams cannot interpolate missing eras, scripts, or living cultural registers from neighboring high-resource data. Building a minimal-bias Kaleidoscope Sparse Human Prior requires coordinated participation across every subfield of anthropology under community custody and strict falsification (\texttt{FERM}). \texttt{certifies\_zero\_unknowns: false}.
+\end{abstract}
+
+\section{Lead Result: Four Failures With the Same Geometric Shape}
+
+Our four-era live-silicon dip-stick (\texttt{Atlas3DSS/human-text-strata}, \texttt{att-3aecfa91}) passed $7/11$ pre-registered gates and failed $4/11$:
+
+\begin{itemize}
+  \item \textbf{Kaleidoscope variance cancellation (\texttt{E2\_G2}, \texttt{E4\_G3 PASS}):} Averaging five orthogonal pre-1925 \textit{Odyssey} translations (Chapman 1616, Pope 1725, Cowper 1791, Leconte 1867 French, Butcher \& Lang 1879, Butler 1900) beat single-witness retrieval of the held-out sixth edition on $4/4$ models ($40.83\% \to 52.78\%$ on \texttt{Llama-3-3B}; $42.78\% \to 54.17\%$ on \texttt{Qwen2.5-7B}; $48.61\% \to 55.56\%$ on \texttt{Qwen3.5-4B}; $42.22\% \to 48.61\%$ on \texttt{Qwen3.5-0.8B}). At matched $N{=}36$, multi-era calibration hit $26.94\%$ on unseen canons (\textit{Quran}, \textit{Diamond Sutra}, \textit{Vedanta}), beating every individual era ($9.44\%$ Bible, $16.11\%$ Odyssey, $24.44\%$ Bronze).
+  \item \textbf{Stemma and two-sided noise cone (\texttt{E3\_G1/G2}, \texttt{E4\_G1 PASS}):} Latin-Vulgate-derived \textit{Douay-Rheims 1582} sat closer to \textit{Latin Vulgate} than \textit{KJV 1611} on $4/4$ models (\texttt{Qwen3.5-4B}: $95.45\%$ Latin-to-English retrieval). Both left-wing physical erasure (cuneiform lacunae) and right-wing synthetic lexical bloat decayed cosine monotonically on $4/4$ models, with physical erasure cutting $2\times$--$3\times$ harder than filler bloat.
+\end{itemize}
+
+All four failures exhibited the identical cross-era curvature wall:
+
+\begin{table}[h!]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{0.26\textwidth}rrX@{}}
+\toprule
+\textbf{Pre-Registered Gate} & \textbf{Measured} & \textbf{Bar} & \textbf{Failure Shape} \\
+\midrule
+\texttt{E1\_G2}: Eras 02+03 $\to$ Era 01 & $27.64\%$ & $\ge 75\%$ & \texttt{FLOP}: Disjoint Bronze/Cuneiform chart breaks linear $O(k)$ (\texttt{A1}). \\
+\texttt{E2\_G3}: Eras 01+03 $\to$ Era 02 & $27.25\%$ & $\ge 80\%$ & \texttt{FLOP}: Same inter-era curvature break. \\
+\texttt{E3\_G3}: Eras 01+02 $\to$ Era 03 & $23.11\%$ & $\ge 80\%$ & \texttt{FLOP}: Same inter-era curvature break. \\
+\texttt{E4\_G2}: $0.8\mathrm{B} \to$ Monoliths & $51.45\%$ & $\ge 85\%$ & \texttt{FLOP}: Flat across $k \in \{16,32,48,64\}$ ($0.00\ \mathrm{pp}$ rank gain). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+MLP weight quantization (\texttt{att-3aecfa91}) additionally distorted historical and linguistic strata asymmetrically by $3\times$--$5\times$ (\texttt{Llama-3-3B} INT4 distortion: $0.2478$ on \textit{KJV 1611} vs.\ $0.0602$ on Bronze Age; \texttt{Qwen3.5-4B} INT3 peaked on Classical Chinese \textit{Tao} at $0.2418$ vs.\ $0.1213$ on \textit{Quran} \textit{Sale}).
+
+\section{Mechanism: Why Engineering Alone Cannot Fill Missing Charts}
+
+\begin{enumerate}
+  \item \textbf{Local charts do not extrapolate across missing seams (\texttt{A1}).} Inside a calibrated local chart, $2.125\ \mathrm{KB}$ $O(k)$ transitions retain $97.1\%$--$100.0\%$ hub accuracy (\texttt{att-6f531e65}). Across uncalibrated eras or disjoint semantic domains, accuracy falls to $23.1\%$--$27.6\%$ (or $65.28\%$ on emotion-to-abstract transfer).
+  \item \textbf{Projection erasure is irreversible.} When a cultural tradition, spoken language, or signing variety lies in the kernel of observation ($S \subseteq \ker(\Pi)$), the Data Processing Inequality enforces $I(S; Z) \le I(S; Y) = 0$. Scaling parameters cannot synthesize absent local flat maps; models backfill missing cultures with majority training priors (\texttt{Propp-31}/\texttt{Campbell-17} score $0.0\%$ on \textit{Kishotenketsu} and \textit{Qasida}, \texttt{att-f0900c06}).
+  \item \textbf{Bias cancels only across genuinely orthogonal witnesses.} Orthogonal multi-era diversity beat single-era volume at matched $N{=}36$ by $1.62\times$.
+\end{enumerate}
+
+\section{Call to Action Across All Modalities, Subfields, and Precision Budgets}
+
+Text is only one slice of human expression. Spoken audio, singing, music, visual art, images, textiles, architecture, gesture, movement, and signing face the exact same local-chart curvature (\texttt{A1}) and $\ker(\Pi)$ erasure limits when omitted or flattened. Machine learning engineers cannot invent missing human local charts. We need anthropologists, linguists, ethnomusicologists, visual anthropologists, archaeologists, philologists, Deaf scholars, and Indigenous data stewards working together across every precision budget (all TLPQ) to locate gaps and hold custody of local maps:
+
+\begin{itemize}
+  \item \textbf{Spoken audio, song, music \& linguistic anthropology:} Community-custodied audio/prosody flat maps, bidirectional personal glossaries, and $13$--$18\ \mathrm{KB}$ articulatory adapters for tonal and endangered languages hit first by low-bit quantization.
+  \item \textbf{Visual art, images, craft \& built space:} Community-governed visual and material reference banks preventing majority-trained vision and diffusion models from overwriting local motif grammar.
+  \item \textbf{Sign linguistics, dance \& movement:} Community-governed 2.5D/3D animated signing and movement interfaces rather than text-notation flattening that excludes $99.99\%$ of signers.
+  \item \textbf{Socio-cultural anthropology \& legal pluralism:} Non-Western narrative attractors (\texttt{Atlas-8}), kinship alliance graphs, and local legal contact-zone seams audited blindly under \texttt{FERM}.
+  \item \textbf{Archaeology, epigraphy \& paleoanthropology:} Left-tail witness horizons (\texttt{IntCal20} calibration plateaus, fragmentary bone null-spaces, pre-1925 philological parallel stacks stripped of modern celebrity/pose noise).
+  \item \textbf{Ethics, IRB \& community sovereignty:} Hard \texttt{consent=False -> 0} extracted bits enforcement (\texttt{CARE}/\texttt{OCAP}/\texttt{AIATSIS}/\texttt{Te Mana Raraunga}) paired with deterministic zero-LLM wearable voice exit interviews (four fixed non-leading questions transcribed locally via \texttt{Atlas Ears} and classical NLP, zero generative LLMs).
+\end{itemize}
+
+\section{Absolute Right to Withhold and Plain-Language Information Theory}
+
+Every human expressive modality should be preserved and made accessible only where a community chooses to share it. Keeping knowledge strictly inside a community is an absolute cultural right, with zero coercion and zero extraction. Informed choice requires stating the information-theoretic trade-off plainly in everyday words, never as a threat: if living transmission breaks and no copy survives in any record $Y$, then $I(S; Z) \le I(S; Y) = 0$---no future model can guess or rebuild what was never recorded, and it will only fill the blank with whatever outside majority it already knows. Communities that wish to preserve a modality for their own descendants without releasing a single byte to outsiders may hold offline copies under their own lock and key; communities that choose zero recording are honored unconditionally.
+
+\noindent\textbf{Operating invariants:} Zero enclosure on shared $0$--$4$ bit plumbing (\texttt{Atlas3DSS/frm-tools}, \texttt{Atlas3DSS/human-text-strata}); full community custody on living local flat maps (communities may publish only blinded nogood signals with zero raw data export); assume default error ($S{=}0$) and report every \texttt{FLOP} alongside every \texttt{PASS}. \texttt{certifies\_zero\_unknowns: false}.
+
+\end{document}

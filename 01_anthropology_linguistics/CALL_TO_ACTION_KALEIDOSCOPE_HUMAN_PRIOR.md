@@ -1,0 +1,82 @@
+# Why Anthropology Is Required at the Architecture Layer: A Call to Build the Kaleidoscope Sparse Human Prior
+
+**Document Status:** Standalone Attached Paper (Partial Working Draft, Track 01 Anthropology & Linguistics, `2026-12-20`)  
+**Author:** William Tatum (`Atlas3DSS`, UNLV Interdisciplinary Master's Thesis Archive)  
+**Primary Live-Silicon Evidence:** `att-3aecfa91` ([`Atlas3DSS/human-text-strata`](https://github.com/Atlas3DSS/human-text-strata), `4` open-weight models, `970` pre-1925 parallel passages, `7/11 PASS` + `4/11 FLOP`); `att-6f531e65` (`A1` OOD curvature drop); `att-f0900c06` (`Atlas-8` vs `Propp-31`/`Campbell-17`).  
+**Epistemic Boundary:** `certifies_zero_unknowns: false`.
+
+---
+
+## 1. Lead Result: Four Failures With the Same Geometric Shape
+
+Across `970` strictly pre-1925 public-domain parallel passages spanning four historical eras (`~3000 BCE` to `1925 CE`) evaluated on four open-weight models (`Qwen3.5-0.8B`, `Llama-3-3B`, `Qwen3.5-4B`, `Qwen2.5-7B`; Quincy V100, `148.25 s`, `att-3aecfa91`), two results landed side by side.
+
+First, combining orthogonal witnesses of the same underlying text measurably reduced single-translator and single-era bias:
+
+- **Six-witness *Odyssey* Leave-One-Translation-Out (`E2_G2 PASS`, `4/4` models):** Averaging five orthogonal pre-1925 translations (`Chapman 1616`, `Pope 1725`, `Cowper 1791`, `Leconte 1867 French`, `Butcher & Lang 1879`, `Butler 1900`) beat single-witness top-1 retrieval of the held-out sixth edition on every model (`Qwen3.5-0.8B`: `42.22% -> 48.61%`; `Llama-3-3B`: `40.83% -> 52.78%`, `+11.95 pp`; `Qwen3.5-4B`: `48.61% -> 55.56%`; `Qwen2.5-7B`: `42.78% -> 54.17%`, `+11.39 pp`).
+- **Matched-`N=36` multi-era transfer (`E4_G3 PASS`):** Holding calibration budget fixed at `N=36`, a multi-era Kaleidoscope bank hit `26.94%` cross-model `k=32` (`0.562 KB` INT4) retrieval on unseen canons (*Quran* + *Diamond Sutra* + *Vedanta*), beating every individual single-era bank (`9.44%` Bible, `16.11%` Odyssey, `24.44%` Bronze; `+10.28 pp` / `1.62x` over the `16.67%` single-era mean).
+- **Historical stemma recovery (`E3_G1`, `E3_G2 PASS`):** On `4/4` models, Latin-Vulgate-derived *Douay-Rheims 1582* sat closer to *Latin Vulgate* than *KJV 1611* (`Qwen3.5-4B` hit `95.45%` Latin-to-English chapter retrieval); *Quran* *Sale 1734* vs *Rodwell 1861* hit `78.6%-92.9%`.
+
+Second, **four pre-registered transfer gates failed with the exact same geometric shape**:
+
+| Gate (`att-3aecfa91`) | Measured Result | Threshold | Failure Shape |
+|---|---:|---:|---|
+| `E1_G2`: Eras `02+03 ->` unseen Era `01` (Bronze/Cuneiform, `k=64`, `2.125 KB`) | `27.64%` INT4 (`28.47%` FP32) | `>= 75%` | **FLOP:** Disjoint era bends off the trained chart (`A1`). |
+| `E2_G3`: Eras `01+03 ->` unseen Era `02` (Axial Classical, `k=64`, `2.125 KB`) | `27.25%` INT4 (`27.78%` FP32) | `>= 80%` | **FLOP:** Same inter-era curvature break. |
+| `E3_G3`: Eras `01+02 ->` unseen Era `03` (Manuscript Codex, `k=64`, `2.125 KB`) | `23.11%` INT4 (`22.92%` FP32) | `>= 80%` | **FLOP:** Same inter-era curvature break. |
+| `E4_G2`: `0.8B` micro-kernel `->` `3B/4B/7B` monolith linear era-bank router | `51.45%` flat across `k=16..64` | `>= 85%` | **FLOP:** Adding linear rank `16 -> 64` gave `0.00 pp` gain. |
+
+Earlier single-era runs exposed the same boundary inside modern English: calibrating `k=64` strictly on emotion words and evaluating disjoint abstract words dropped retrieval from `91.0%` to `65.28%` (`att-6f531e65`), and MLP fake-quantization (`att-3aecfa91`) distorted strata unevenly by `3x-5x` (`Llama-3-3B` INT4 distortion: `0.2478` on *KJV 1611* vs `0.0602` on Bronze Age; `Qwen3.5-4B` INT3 peaked on Classical Chinese *Tao* at `0.2418` vs `0.1213` on *Quran* *Sale*).
+
+---
+
+## 2. Mechanism: Why Machine Learning Alone Cannot Interpolate Missing Cultures
+
+The failures above point to three direct structural constraints:
+
+1. **Missing eras and cultures break linear chart extrapolation (`A1`).** Inside a calibrated local chart, `2.125 KB` `O(k)` transitions hit `97.1%-100.0%` hub retention (`att-6f531e65`). Across an uncalibrated era or cultural seam, accuracy collapses to `23.1%-27.6%`. An engineering team cannot extrapolate an unrecorded human register, oral grammar, or historical stratum from neighboring high-resource data.
+2. **Projection erasure is mathematically irreversible (`ker(Pi)`).** When a living language, signing variety, ritual genre, or historical context is excluded from observation (`S subseteq ker(Pi)`), the Data Processing Inequality forces `I(S; Z) <= I(S; Y) = 0`. No parameter count increase recovers zero mutual information; the model fills the hole with its majority training prior. That is why Eurocentric folklore typologies (`Propp-31`, `Campbell-17`) score `0.0%` on *Kishotenketsu* and *Qasida* (`att-f0900c06`), and why English-calibrated MLP sockets degrade `12` non-English languages `4x-6x` (`att-9ebeaecb`).
+3. **Orthogonal witnesses cancel bias only when they actually exist in the bank.** The `1.62x` matched-`N=36` Kaleidoscope gain proves that **diversity of genuinely orthogonal local charts beats raw sample volume inside one narrow stratum**. A single-lab dataset built on modern English web scrape sits inside the right-hand post-Gutenberg bloat wing, where paraphrase noise drowns local invariants.
+
+---
+
+## 3. The Call Out: We Need You
+
+Machine learning engineers cannot build a low-bias **Kaleidoscope Sparse Human Prior** by themselves. We have deterministic plumbing (`Atlas3DSS/frm-tools`, `Atlas3DSS/human-text-strata`, `0/80`-hallucination local `Atlas Ears`, zero-LLM wearable capture), and our own silicon measurements prove that plumbing fails (`23.1%-27.6%`) wherever human local charts are missing.
+
+**We need anthropology across every subfield and every precision budget (all TLPQ) to locate the gaps, hold the consent boundaries, and build the missing local charts together.**
+
+### Concrete Gap Map: Every Human Expressive Modality (Not Text Alone)
+
+Text is only one slice of human expression. Spoken audio, singing, music, visual art, textiles, architecture, gesture, movement, and signing obey the exact same local-chart curvature (`A1`) and `ker(Pi)` erasure constraints when omitted or flattened into majority training distributions.
+
+| Gap / Missing Modality | Subfield / Steward Needed | What Breaks Without Them | Concrete Deliverable Under FERM |
+|---|---|---|---|
+| **Spoken audio, song, music & tonal languages** | Linguistic anthropologists, ethnomusicologists, phonologists, community speakers | Global tokenizers & INT3/INT4 bulk quantization erase tonal, prosodic, and articulatory distinctions first (`3x-5x` asymmetric distortion). | Community-custodied audio/prosody flat maps, bidirectional personal glossaries, and `13-18 KB` articulatory adapters (`Atlas Ears` + PanPhon-24). |
+| **Visual art, images, craft, textiles & built space** | Visual anthropologists, art historians, craft stewards, museum archivists | Diffusion (`DiT`/`ViT`) and vision encoders trained on majority web scrapes overwrite local motif grammar, geometry, and material context. | Community-governed visual/material reference banks with explicit provenance and non-extractive custody rules. |
+| **Visual-spatial signing, dance & movement (`Auslan`, `ASL`, village sign)** | Deaf scholars, clinical SLPs, sign linguists, movement scholars | Text notation (`SignWriting`, `Stokoe`) locks out `99.99%` of signers; 1D token streams collapse 2.5D/3D spatial grammar. | Community-governed 2.5D/3D animated signing and movement interfaces with zero forced text reduction. |
+| **Non-Western narrative, legal & kinship structures** | Socio-cultural anthropologists, folklorists, legal pluralists | Universal templates (`Propp-31`, `Campbell-17`, state-legibility flattening) score `0%` on local attractors and contact zones. | Multi-attractor formal benchmarks (`Atlas-8`, Kariera/Kachin kinship graphs, legal-pluralism seams) audited blindly under `FERM`. |
+| **Pre-print, dead-script & material witness horizons** | Archaeologists, epigraphers, paleoanthropologists, philologists | Left-tail physical erasure degrades representations `2x-3x` harder than filler bloat; single-point reconstructions hide `ker(Pi)` plateaus and chimeras. | Verified left-tail witness bounds (`IntCal20` plateaus, fragmentary bone null-spaces, parallel pre-1925 / cuneiform / manuscript strata stripped of modern pose). |
+| **Bias-free participant feedback & community sovereignty** | Ethicists, Indigenous data stewards (`CARE`/`OCAP`/`AIATSIS`/`Te Mana Raraunga`), IRB specialists | Human interviewers introduce leading cues; generative LLMs hallucinate and rewrite participant voices; extractive scraping violates refusal rights. | Hard `consent=False -> 0` extracted bits gates and **deterministic zero-LLM wearable voice exit interviews** (`4` preset non-leading questions via `Atlas Ears` + classical NLP; see [`FERM_ZERO_LLM_VOICE_EXIT_INTERVIEW_PROTOCOL.md`](FERM_ZERO_LLM_VOICE_EXIT_INTERVIEW_PROTOCOL.md)). |
+
+---
+
+## 4. Operating Rules & Plain-Language Sovereignty (Zero Threat, Zero Coercion)
+
+1. **Every culture's absolute right to withhold:** Every human expressive modality (text, audio, music, images, craft, signing, movement) should be preserved and made accessible *only* where a community chooses to share it. Keeping knowledge completely private to the community is an absolute right (`consent=False -> 0` extracted bits, zero exceptions).
+2. **Plain-language information theory, never a threat:** Informed refusal and informed preservation both require explaining the exact information-theoretic cost plainly, without pressure, sales pitch, or technical jargon:
+   - *In pure information theory:* If living transmission breaks and no copy survives in any record `Y`, then `I(S; Z) <= I(S; Y) = 0`. No future model can guess or rebuild what was never recorded; it can only fill the blank with whatever outside majority it already knows.
+   - *In everyday words:* Keeping a tradition private is always your right. If you want it to survive for your own grandchildren without sharing a single word, sound, or image with outsiders, you can hold an offline copy strictly under your own lock and key. If you choose not to record it at all, that choice is respected unconditionally with zero pressure and zero extraction.
+3. **Zero enclosure on the shared base layer:** All calibration harnesses, statistical ratchets, and `0-4` bit local-chart primitives stay open and inspectable (`Atlas3DSS/frm-tools`, `Atlas3DSS/human-text-strata`). Communities can hold living local flat maps offline and, if they wish, publish only a blinded pass/fail nogood signal (`0` raw bytes exported).
+4. **Assume default error (`S = 0`) and strip modern pose:** Every proposed chart bank, routing rule, or prior reduction is pre-registered before evaluation and reported verbatim whether it passes or flops (`4/11 FLOP` stays on the front page). Calibration reagents keep ancient source texts and strictly pre-1925 philological witnesses (accepting meat loss to exclude modern celebrity, guru, televangelist, and ideological-bloat noise), while preserving names and formal logic where structural mechanisms remain relevant.
+
+---
+
+## 5. Immediate Entry Points to Find and Close Gaps
+
+- **Audit the `4/11` cross-era breaks and add a missing era or language canon:** [`Atlas3DSS/human-text-strata`](https://github.com/Atlas3DSS/human-text-strata) (`era-01` through `era-04`).
+- **Navigate open `[00]` unknowns across Experiments `1`-`10`:** [`Atlas3DSS/frm-experiment-viewer`](https://github.com/Atlas3DSS/frm-experiment-viewer).
+- **Inspect or challenge the underlying five conservation inequalities (`A1`-`A9`):** [`Atlas3DSS/quotient-manifold-bridges`](https://github.com/Atlas3DSS/quotient-manifold-bridges).
+- **Verify zero-LLM ethnographic exit-interview and consent rules:** [`FERM_ZERO_LLM_VOICE_EXIT_INTERVIEW_PROTOCOL.md`](FERM_ZERO_LLM_VOICE_EXIT_INTERVIEW_PROTOCOL.md) and [`Atlas3DSS/frm-tools`](https://github.com/Atlas3DSS/frm-tools).
+
+- `certifies_zero_unknowns: false`
