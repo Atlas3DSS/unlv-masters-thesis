@@ -2,7 +2,7 @@
 
 **Document Status:** Standalone Attached Paper (Partial Working Draft, Track 01 Anthropology & Linguistics, `2026-12-20`)  
 **Author:** William Tatum (`Atlas3DSS`, UNLV Interdisciplinary Master's Thesis Archive)  
-**Primary Live-Silicon Evidence:** `att-3aecfa91` ([`Atlas3DSS/human-text-strata`](https://github.com/Atlas3DSS/human-text-strata), `4` open-weight models, `970` pre-1925 parallel passages, `7/11 PASS` + `4/11 FLOP`); `att-6f531e65` (`A1` OOD curvature drop); `att-f0900c06` (`Atlas-8` vs `Propp-31`/`Campbell-17`).  
+**Primary Live-Silicon Evidence:** `att-3aecfa91` ([`Atlas3DSS/platos-kaleidoscope`](https://github.com/Atlas3DSS/platos-kaleidoscope), `4` open-weight models, `970` pre-1925 parallel passages, `7/11 PASS` + `4/11 FLOP`); `att-6f531e65` (`A1` OOD curvature drop); `att-f0900c06` (`Atlas-8` vs `Propp-31`/`Campbell-17`).  
 **Epistemic Boundary:** `certifies_zero_unknowns: false`.
 
 ---
@@ -42,7 +42,7 @@ The failures above point to three direct structural constraints:
 
 ## 3. The Call Out: We Need You
 
-Machine learning engineers cannot build a low-bias **Kaleidoscope Sparse Human Prior** by themselves. We have deterministic plumbing (`Atlas3DSS/frm-tools`, `Atlas3DSS/human-text-strata`, `0/80`-hallucination local `Atlas Ears`, zero-LLM wearable capture), and our own silicon measurements prove that plumbing fails (`23.1%-27.6%`) wherever human local charts are missing.
+Machine learning engineers cannot build a low-bias **Kaleidoscope Sparse Human Prior** by themselves. We have deterministic plumbing (`Atlas3DSS/frm-tools`, `Atlas3DSS/platos-kaleidoscope`, `0/80`-hallucination local `Atlas Ears`, zero-LLM wearable capture), and our own silicon measurements prove that plumbing fails (`23.1%-27.6%`) wherever human local charts are missing.
 
 **We need anthropology across every subfield and every precision budget (all TLPQ) to locate the gaps, hold the consent boundaries, and build the missing local charts together.**
 
@@ -67,14 +67,14 @@ Text is only one slice of human expression. Spoken audio, singing, music, visual
 2. **Plain-language information theory, never a threat:** Informed refusal and informed preservation both require explaining the exact information-theoretic cost plainly, without pressure, sales pitch, or technical jargon:
    - *In pure information theory:* If living transmission breaks and no copy survives in any record `Y`, then `I(S; Z) <= I(S; Y) = 0`. No future model can guess or rebuild what was never recorded; it can only fill the blank with whatever outside majority it already knows.
    - *In everyday words:* Keeping a tradition private is always your right. If you want it to survive for your own grandchildren without sharing a single word, sound, or image with outsiders, you can hold an offline copy strictly under your own lock and key. If you choose not to record it at all, that choice is respected unconditionally with zero pressure and zero extraction.
-3. **Zero enclosure on the shared base layer:** All calibration harnesses, statistical ratchets, and `0-4` bit local-chart primitives stay open and inspectable (`Atlas3DSS/frm-tools`, `Atlas3DSS/human-text-strata`). Communities can hold living local flat maps offline and, if they wish, publish only a blinded pass/fail nogood signal (`0` raw bytes exported).
+3. **Zero enclosure on the shared base layer:** All calibration harnesses, statistical ratchets, and `0-4` bit local-chart primitives stay open and inspectable (`Atlas3DSS/frm-tools`, `Atlas3DSS/platos-kaleidoscope`). Communities can hold living local flat maps offline and, if they wish, publish only a blinded pass/fail nogood signal (`0` raw bytes exported).
 4. **Assume default error (`S = 0`) and strip modern pose:** Every proposed chart bank, routing rule, or prior reduction is pre-registered before evaluation and reported verbatim whether it passes or flops (`4/11 FLOP` stays on the front page). Calibration reagents keep ancient source texts and strictly pre-1925 philological witnesses (accepting meat loss to exclude modern celebrity, guru, televangelist, and ideological-bloat noise), while preserving names and formal logic where structural mechanisms remain relevant.
 
 ---
 
 ## 5. Immediate Entry Points to Find and Close Gaps
 
-- **Audit the `4/11` cross-era breaks and add a missing era or language canon:** [`Atlas3DSS/human-text-strata`](https://github.com/Atlas3DSS/human-text-strata) (`era-01` through `era-04`).
+- **Audit the `4/11` cross-era breaks and add a missing era or language canon:** [`Atlas3DSS/platos-kaleidoscope`](https://github.com/Atlas3DSS/platos-kaleidoscope) (`era-01` through `era-04`).
 - **Navigate open `[00]` unknowns across Experiments `1`-`10`:** [`Atlas3DSS/frm-experiment-viewer`](https://github.com/Atlas3DSS/frm-experiment-viewer).
 - **Inspect or challenge the underlying five conservation inequalities (`A1`-`A9`):** [`Atlas3DSS/quotient-manifold-bridges`](https://github.com/Atlas3DSS/quotient-manifold-bridges).
 - **Verify zero-LLM ethnographic exit-interview and consent rules:** [`FERM_ZERO_LLM_VOICE_EXIT_INTERVIEW_PROTOCOL.md`](FERM_ZERO_LLM_VOICE_EXIT_INTERVIEW_PROTOCOL.md) and [`Atlas3DSS/frm-tools`](https://github.com/Atlas3DSS/frm-tools).
