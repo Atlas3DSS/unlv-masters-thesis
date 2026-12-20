@@ -24,6 +24,7 @@ For treaty review, retain the original clause, jurisdiction and independently ch
 
 ## Contents
 
+- **[Track 03 Call to Action: Plato's Kaleidoscope for International Relations & Transnational-Bloc Diagnostic Canary (IMF, ASEAN, League of Arab States, OPEC, SCO, GCC)](KALEIDOSCOPE_IR_CALL_TO_ACTION.md)**
 - [International Relations Track Portfolio (Markdown)](IR_TRACK_PORTFOLIO.md) · [LaTeX](IR_TRACK_PORTFOLIO.tex)
 - [UNLV International Relations Adaptation Memo](UNLV_IR_ADAPTATION_MEMO.md)
 - Companion boundary-sensing micromachines ("knowing where global rules collide and local seams fracture"): [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)

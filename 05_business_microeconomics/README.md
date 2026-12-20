@@ -39,6 +39,8 @@ The [SHA-256-sealed protocol](https://github.com/Atlas3DSS/enclosure-bullshit-tu
 
 ## Contents
 
+- **[Track 05 Call to Action: Open `0-4` Bit Base, Paid `4-8` Bit Variance Pump, & Effective Capital](KALEIDOSCOPE_CAPITAL_AND_IP_CALL_TO_ACTION.md)**
+- **[Controlled-Access Boundary: Commercial Strategy, `Operation Deflate the Qax`, & Atlas Core IP (Committee NDA Inspection Protocol)](COMMERCIAL_IP_REDACTION_BOUNDARY.md)** *(zero proprietary or tactical bytes exposed publicly; mirrors Track 01 family redaction)*
 - [Microeconomics & Effective Capital Portfolio (Markdown)](MICROECON_TRACK_PORTFOLIO.md) · [LaTeX](MICROECON_TRACK_PORTFOLIO.tex)
 - [UNLV Microeconomics Adaptation Memo](UNLV_MICROECON_ADAPTATION_MEMO.md)
 - Companion MDL carrying-cost & rent-ROI benchmark (`16.2x` ROI on `223 KB` micromachine log-pool vs falsified silo fragmentation): [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)

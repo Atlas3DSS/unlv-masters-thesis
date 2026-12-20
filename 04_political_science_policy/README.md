@@ -30,6 +30,7 @@ For example, a verified overdue electricity bill must remain visible even when t
 
 ## Contents
 
+- **[Track 04 Call to Action: Civic Kaleidoscope, Municipal Arrears Audits, & Zero-LLM Constituent Verification](KALEIDOSCOPE_CIVIC_CALL_TO_ACTION.md)**
 - [Political Science & Public Administration Portfolio (Markdown)](POLISCI_TRACK_PORTFOLIO.md) · [LaTeX](POLISCI_TRACK_PORTFOLIO.tex)
 - [UNLV Political Science Adaptation Memo](UNLV_POLISCI_ADAPTATION_MEMO.md)
 - Companion diagnostic boundary monitors (identifying high-entropy jurisdictional seams vs low-entropy local equilibria): [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas)
