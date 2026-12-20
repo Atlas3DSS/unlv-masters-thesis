@@ -40,11 +40,22 @@ The failures above point to three direct structural constraints:
 
 ---
 
-## 3. The Call Out: We Need You
+## 3. Why Preserving Variance Is an Irreproducible `4-8` Bit Pump
 
-Machine learning engineers cannot build a low-bias **Kaleidoscope Sparse Human Prior** by themselves. We have deterministic plumbing (`Atlas3DSS/frm-tools`, `Atlas3DSS/platos-kaleidoscope`, `0/80`-hallucination local `Atlas Ears`, zero-LLM wearable capture), and our own silicon measurements prove that plumbing fails (`23.1%-27.6%`) wherever human local charts are missing.
+Commercial AI labs scrape high-volume, homogenized majority web text. They **cannot afford** to discover or synthesize genuine low-resource human variance: doing so requires decades of localized fieldwork, artistic craft, embodied mastery, clinical practice, and community trust, while iterative self-training collapses tail variance (`Shumailov et al. 2024`).
 
-**We need anthropology across every subfield and every precision budget (all TLPQ) to locate the gaps, hold the consent boundaries, and build the missing local charts together.**
+Preserving orthogonal human variance under community custody is therefore not passive salvage: **it is a high-leverage entropy and variance pump for the entire `4-8` bit creative, analytical, and human-interface layer** (`1.62x` matched-`N=36` Kaleidoscope gain in `att-3aecfa91`), supplying genuine structural diversity that dense monolith pipelines cannot replicate at any compute budget.
+
+This also closes the macroeconomic feedback loop against a passive behavioral sink (Calhoun's *Universe 25* / post-ZIRP homogenization). If automated systems only recycle their own output while removing paid human roles, both representation tails (`Shumailov et al. 2024`) and social agency collapse together. Because commercial models cannot afford to manufacture real embodied cultural, artistic, and linguistic variance, compensating human creators, practitioners, and stewards for genuine variance is the structural input that keeps both the `4-8` bit economy and living culture out of collapse.
+
+## 4. Per-Track Calls to Action: We Need You Across Every Modality
+
+Machine learning engineers have deterministic `0-4` bit plumbing (`Atlas3DSS/frm-tools`, `Atlas3DSS/platos-kaleidoscope`, `0/80`-hallucination local `Atlas Ears`, zero-LLM wearable capture), and our own silicon measurements prove that plumbing drops to `23.1%-27.6%` wherever human local charts are missing. **Each Track 01 sub-discipline holds its own direct call to action:**
+
+1. **Outer Wrapper Call to Action : Geertzian Topological Studies (`FERM`):** Calling out ethnographers, archaeologists, paleoanthropologists, legal pluralists, and Indigenous data stewards. Locate missing cultural, legal-pluralism, and deep-time material seams (`23.1%-27.6%` cross-era breaks, `73.48%` bone `ker(Pi)`, `IntCal20` plateaus), enforce hard `consent=False -> 0` bit custody, and deploy zero-LLM 4-question wearable exit interviews so researcher and LLM bias stay out of participant testimony.
+2. **Sub-Track 01A Call to Action : Linguistics & Textual Strata (`Gutenberg` Line):** Calling out linguists, phonologists, lexicographers, and philologists. Find and preserve endangered grammatical, tonal, and fine articulatory variance (Southern African Khoisan/Bantu tongue clicks, oral registers, pre-1925 parallel canons) before flat BPE and `3x-5x` asymmetric INT3/INT4 quantization erase them.
+3. **Sub-Track 01B Call to Action : The Arts & Expressive Media (`Plato` Line):** Calling out musicians, ethnomusicologists, visual artists, weavers, architects, storytellers, and paleoartists. Find and preserve microtonal/overtone acoustics (Australian Aboriginal vocal/*yidaki* traditions), non-Western narrative attractors (`Atlas-8`), craft/textile motif grammar, and 3D viewing-scale visual meaning (pointillism's discrete dots only carry what the artist meant from 3D viewing distance). Artists and art historians hold the irreplaceable `4-8` bit variance pump that commercial scraping can never afford to build.
+4. **Sub-Track 01C Call to Action : Embodied & Spatial Kinesthetics:** Calling out Deaf scholars, clinical speech-language pathologists (Australian SLP / native Auslan signing), dancers, choreographers, gymnasts, ballet practitioners, Māori *haka* custodians, Ethiopian *eskista* and Middle Eastern *raqs sharqi* artists, and classical Greek movement scholars. Preserve high-DOF 2.5D/3D macro- and micro-movement variance without letting 1D text notation (`99.99%` signer exclusion) flatten embodied meaning.
 
 ### Concrete Gap Map: Every Human Expressive Modality (Human Expressivity Is Rarely 1D)
 
@@ -61,7 +72,7 @@ Text is only one narrow slice. Human expressivity is rarely 1D: even pointillism
 
 ---
 
-## 4. Operating Rules & Plain-Language Sovereignty (Zero Threat, Zero Coercion)
+## 5. Operating Rules & Plain-Language Sovereignty (Zero Threat, Zero Coercion)
 
 1. **Every culture's absolute right to withhold:** Every human expressive modality (text, audio, music, images, craft, signing, movement) should be preserved and made accessible *only* where a community chooses to share it. Keeping knowledge completely private to the community is an absolute right (`consent=False -> 0` extracted bits, zero exceptions).
 2. **Plain-language information theory, never a threat:** Informed refusal and informed preservation both require explaining the exact information-theoretic cost plainly, without pressure, sales pitch, or technical jargon:
@@ -72,7 +83,7 @@ Text is only one narrow slice. Human expressivity is rarely 1D: even pointillism
 
 ---
 
-## 5. Immediate Entry Points to Find and Close Gaps
+## 6. Immediate Entry Points to Find and Close Gaps
 
 - **Audit the `4/11` cross-era breaks and add a missing era or language canon:** [`Atlas3DSS/platos-kaleidoscope`](https://github.com/Atlas3DSS/platos-kaleidoscope) (`era-01` through `era-04`).
 - **Navigate open `[00]` unknowns across Experiments `1`-`10`:** [`Atlas3DSS/frm-experiment-viewer`](https://github.com/Atlas3DSS/frm-experiment-viewer).
