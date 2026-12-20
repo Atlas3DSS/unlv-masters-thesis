@@ -11,6 +11,7 @@ Independent convergence is common in interdisciplinary work. We credit upstream 
 - **Sociolinguistics, Phonology, and Kinship Economics:** William Labov (2001), Sali Tagliamonte & Alexandra D'Arcy (2009), Schulz et al. (*Science* 2019, Western kinship & psychology), Bittles & Black (*PNAS* 2010), Avner Greif (institutional kinship/coalitions), Hamamy (2012).
 - **Comparative Folklore & Narrative Grammar:** Vladimir Propp (1928), Joseph Campbell (1949), Hans-Jörg Uther (ATU index), Jamie Tehrani (2013, phylogenetic analysis of ATU-333 *Little Red Riding Hood*).
 - **Sign-Language Notation & Lexicography:** William Stokoe (1960/1970s), Valerie Sutton (SignWriting / FSW), Prillwitz et al. (HamNoSys), Trevor Johnston (*Signs of Australia* & Auslan Signbank), SignBank+ corpus.
+- **Contact Zones, Legal Pluralism, State Legibility, & Culinary Flavor Networks:** Fredrik Barth (1969, *Ethnic Groups and Boundaries*), Boaventura de Sousa Santos (1977, *Pasargada Law* on Rio de Janeiro favela legal pluralism), Sally Engle Merry (1988, *Legal Pluralism*), Mary Louise Pratt (1991, *Arts of the Contact Zone*), James C. Scott (1998, *Seeing Like a State*), Yong-Yeol Ahn, Sebastian E. Ahnert, James P. Bagrow, & Albert-Laszlo Barabasi (*Sci. Rep.* 2011, flavor networks across `56,498` recipes), Anupam Jain, Rakhi N K, & Ganesh Bagler (2015, negative flavor pairing in Indian cuisine).
 
 ## 2. Political Science, Microeconomics, and International Relations
 
