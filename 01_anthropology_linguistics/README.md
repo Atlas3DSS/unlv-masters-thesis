@@ -20,6 +20,11 @@ No dense universal cultural prior is locally exact. Physical, biological, and co
 - [Paper 1: Pre-Unseal Draft (PDF)](PAPER1_FERM_PREUNSEAL_DRAFT_HUMAN_READABLE.pdf)
 - [UNLV IRB Questions (`Q1–Q3` + Pass-1 Kills `K1–K5`)](irb_questions/TOP_PAGE_SUMMARY.md)
 - [Folklore Narrative Atomics Digest](FOLKLORE_NARRATIVE_ATOMICS_DIGEST.md) · [Empirical Maps](folklore_atlas_empirical_maps.png) · [ATU-333 Plot](red_riding_hood_global_atu333_analysis.png) · [CSV](folklore_atlas_table.csv)
+- [Autoethnography — Extropian Kopimism, "Monkey Centaur" Praxis, & FERM (Pahrump, NV, 2026)](autoethnography/README.md):
+  - [Public Family-Redacted Fieldnotes Corpus (`444` verbatim entries; `64` family-context redactions + `1` private 3P redaction)](autoethnography/ETHNOGRAPHIC_FIELDNOTES_PUBLIC_REDACTED.md)
+  - [Monkey Centaur & FERM Artifacts Corpus (`centaur-toolkit`, `FERM`, `PVF-T-0`, `eacc-monkey-digest`)](autoethnography/MONKEY_CENTAUR_AND_FERM_CORPUS.md)
+  - [Non-Clinical Member-Checking Guide (`12` neutral triangulation questions)](autoethnography/AUTOETHNOGRAPHY_MEMBER_CHECK_GUIDE_20261211.md)
+  - [Author Narrative & Post-Hoc Reflexive Analysis (Locked Unwritten Placeholder Until Bubble Exit)](autoethnography/AUTHOR_NARRATIVE_AND_POSTHOC_ANALYSIS_PLACEHOLDER.md)
 - [Curated Bibliography (`references.bib`)](references.bib)
 
 <details>

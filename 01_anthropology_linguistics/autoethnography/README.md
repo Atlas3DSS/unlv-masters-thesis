@@ -1,0 +1,26 @@
+# Autoethnography — Extropian Kopimism, "Monkey Centaur" Praxis, and FERM at the Onset of High-Agency AI (Pahrump, Nevada, 2026)
+
+This directory contains the **autoethnographic component** of the UNLV Anthropology Master's Thesis (`01_anthropology_linguistics`), documenting the lived experience, epistemic tools, and contemporaneous field notes of conducting high-cadence human-AI research from **Pahrump, Nevada in 2026**.
+
+## 1. Researcher Positionality & Material Conditions
+
+- **Positionality (self-declared, public scope):** 42-year-old white male carrying substantial personal/business debt while operating a global small business remotely from Pahrump, Nevada in 2026, practicing as an **Extropian Kopimist** (open copying, verifiable knowledge circulation, empirical self-falsification over institutional credentialism) and working as a **"Monkey Centaur"** in continuous adversarial co-work with multi-agent AI systems at the onset of high-agency AI tooling.
+- **Family & Household Context:**
+
+> [REDACTED — personal family context omitted from public archive; available only upon request for scholarly validation.]
+
+- **Epistemic Boundary (`author != auditor`):** All field notes and autoethnographic materials in this directory carry **zero formal empirical audit weight** in the technical/quantitative benchmarks of `02_machine_learning/`. They are primary qualitative anthropological data documenting how hypotheses are formed, challenged, falsified, and emotionally processed inside a live human-AI cognitive loop.
+
+## 2. Three-Layer Autoethnographic Architecture
+
+To prevent retrospective smoothing and preserve strict anthropological separation between in-bubble raw observation and out-of-bubble theoretical synthesis, this section is partitioned into three distinct layers:
+
+| Layer | Status | File | Description |
+|---|---|---|---|
+| **Layer 1: Contemporaneous Field Notes** | **Public (Family-Redacted)** | [ETHNOGRAPHIC_FIELDNOTES_PUBLIC_REDACTED.md](ETHNOGRAPHIC_FIELDNOTES_PUBLIC_REDACTED.md) | `444` verbatim timestamped entries (`2026-11-28` – `2026-12-19`) preserved unedited except for fail-closed redaction of `64` family-referencing sections and `1` private third-party exchange (`[REDACTED — personal family context omitted from public archive; available only upon request for scholarly validation.]`) plus local filesystem path neutralization. |
+| **Layer 2: Monkey Centaur & FERM Praxis Corpus** | **Public & Indexed** | [MONKEY_CENTAUR_AND_FERM_CORPUS.md](MONKEY_CENTAUR_AND_FERM_CORPUS.md) | Complete index of the lived operational artifacts produced inside the human-AI dance: `centaur-toolkit`, `FERM` (`ferm-falsified-bundles`, `frm-falsified-maybes`, `frm-tools`), `PVF-T-0`, `eacc-monkey-digest`, `monkey-musings`, `atlas-falsification-ledger`, and the non-clinical [Member-Checking Guide](AUTOETHNOGRAPHY_MEMBER_CHECK_GUIDE_20261211.md). |
+| **Layer 3: Author Narrative & Post-Hoc Reflexive Analysis** | **Unwritten (Locked Until Bubble Exit)** | [AUTHOR_NARRATIVE_AND_POSTHOC_ANALYSIS_PLACEHOLDER.md](AUTHOR_NARRATIVE_AND_POSTHOC_ANALYSIS_PLACEHOLDER.md) | Deliberately held unwritten while the author remains inside the active 2026 research sprint; will be authored post-exit to analyze somatic limits, ego-vs-falsification dynamics, debt/small-business material constraints, and Extropian Kopimist praxis without contaminating real-time field data. |
+
+## 3. Privacy & Scholarly Validation Protocol
+
+All personal family references (including non-sensitive everyday mentions) are omitted from this public GitHub archive by direct author directive (`2026-12-19`). Unredacted primary records for those blocks exist solely in private archival custody and are available exclusively to UNLV thesis committee members or qualified scholarly reviewers under controlled validation agreements.
