@@ -22,4 +22,6 @@ International equilibria obey sparse global constraints (terrain, deterrence, al
 
 The IR track tests whether sparse global nogood barriers paired with local historical/statutory flat maps avoid the blind-spot shocks created by averaging heterogeneous treaty and coalition regimes into a smooth "fat middle." All confirmatory hypothesis tests remain locked behind a Holm-Bonferroni family-wise error barrier until formal unsealing.
 
+**Curvature & Branch-Cut Corollary (`H^1 != 0`):** When interstate or regional regimes exhibit non-zero preference/constraint curvature or non-Abelian cycle holonomy (`Condorcet 1785`; `Arrow 1951`; sheaf cohomology obstruction `H^1(G, F) != 0`, `Hansen & Ghrist 2021`), no single globally flat treaty section (`H^0`) exists without contradiction or collapse. Just as spherical time zones require an explicit International Date Line discontinuity so local calendars work on both sides, stable regional/global governance requires **explicit, audited branch cuts** (bounded jurisdictional carve-outs, treaty reservations, or sunset exceptions that accept a known local discrepancy in the open) rather than pretending a uniform flat rule has zero seams.
+
 </details>

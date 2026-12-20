@@ -23,4 +23,6 @@ Aggregate national indicators cannot tell an oversight body which municipality p
 
 Every empirical test in this track uses publicly verifiable primary accounts, statutory filings, and archived inspection ledgers audited under pre-committed kill rules. Where primary data fail to reject a simpler baseline, the null result is logged permanently in [`06_falsification_and_prior_updates/`](../06_falsification_and_prior_updates/README.md).
 
+**Institutional Branch-Cut Corollary (`H^1 != 0`):** Whenever overlapping municipal, provincial, and national constraints carry non-zero curvature or non-transitive preferences (`Condorcet 1785`; `Arrow 1951`; `Hansen & Ghrist 2021` `H^1 != 0`), forcing one globally flat statute either hides local defaults or triggers systemic failure at the seams. Explicit, audited local carve-outs and ledger-reconciled jurisdictional branch cuts ("accepting a bounded, visible local exception so the regional/global rule stays non-singular") are the exact institutional analog of a branch cut on a curved manifold (e.g., the International Date Line on `S^2`).
+
 </details>
