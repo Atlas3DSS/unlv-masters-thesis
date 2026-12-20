@@ -1,6 +1,6 @@
 {
   "schema_version": "unlv_masters_thesis_provenance/v1",
-  "updated_utc": "2026-12-20T00:30:00Z",
+  "updated_utc": "2026-12-20T00:32:00Z",
   "certifies_zero_unknowns": false,
   "blinding_policy": "Zero blinded evaluation metrics, zero blind vault files, and zero private internal strategies are included anywhere in this public repository.",
   "pinned_public_corpora": {
@@ -179,6 +179,27 @@
       "status": "2_SURVIVED_1_FALSIFIED_8_BRINE_POOLED",
       "summary": "V2 remakes: T2-V2 Gain Switch SURVIVED (95.75% vs 66.25% = +29.5pp, 5.55 vs 7.04 steps); T3-V2 O(1) VL Hash SURVIVED on Decode/M81 (100% parity with O(N^2) 88.33% pass@16 at 8.65x fewer ops; Prefill diversity confirmed worse 12 vs 25 Hub); T1-V2 FALSIFIED (-58.0%<60% p99 despite +31.2% throughput -> Brine Pool).",
       "artifact_sha256": "att-ba6dde49"
+    },
+    {
+      "study_id": "PVFT-MALL-KV-01",
+      "date_utc": "2026-12-20T00:07:08Z",
+      "status": "VERIFIED_MIXED_1_SURVIVED_3_FALSIFIED",
+      "summary": "Live frozen Qwen3.5-4B (fp32, V100, att-efaa49f5): G1 Dead-Mall FALSIFIED (1.53x < 5x), G1B Non-Sink Dead-Mall FALSIFIED (0.11x opposite sign), G2 Pashigian-Gould Anchor-Spillover FALSIFIED (corr=0.9801 w/ H2O, lost 13/16 prose docs to H2O & 15/16 w/ rec20), G3 Strip-Mall PVS Direct Bay SURVIVED (43.8% vs 9.4% Hybrid +34.4pp; 31.2% vs 12.5% Pure-TOCK McNemar p=0.0391, beating full_100 Pure-TOCK 28.1%). Repo: Atlas3DSS/atlas-sacred-wuu-kv-falsifier.",
+      "artifact_sha256": "58cbca54ab1c72090e832a314123bac36d37e761f3d51be1e5cd3749a2bbe577"
+    },
+    {
+      "study_id": "PVFT-D4-E8-POLYTOPE-KV-01",
+      "date_utc": "2026-12-20T00:22:09Z",
+      "status": "VERIFIED_0_OF_6_COMPOUND_GATES_WITH_MECHANISMS",
+      "summary": "Live frozen Qwen3.5-4B (fp32, V100, 40 arms, att-7726e764): 0/6 strict compound gates survived. Killed G6 Gnomonic Cube-Map (byte-identical to absmax scalar Z at higher 2.250 vs 1.805 b/d) and standalone Half-Cube (0/32 recall). Isolated raw 24-Cell (1.7557 vs 1.8454 Hadamard+Cube, 16/16 docs, no Hadamard), Conway-Sloane E8 det=1 (-15.32% b2 K/V MSE, -39% excess NLL, 11/32 vs 6/32 Hybrid at lower 1.184 vs 1.286 b/d), and raw Fischer PVQ K=16 (2.982 b/d) halving blk8 MSE without Hadamard. Repo: Atlas3DSS/atlas-sacred-wuu-kv-falsifier.",
+      "artifact_sha256": "682709d4d4e01a0ad8a6c9f7aa90fca007a3b969292f564edc1b11778a176abc"
+    },
+    {
+      "study_id": "PVFT-INVERSE-ANCHOR-KV-01",
+      "date_utc": "2026-12-20T00:24:28Z",
+      "status": "VERIFIED_0_OF_3_INVERSE_GATES_DECONFOUNDED",
+      "summary": "Live frozen Qwen3.5-4B (fp32, V100, 29 arms, att-bb08e441): G1 FALSIFIED_POSITION_BIAS \u2014 position-normalizing M_j=D_j/(L-j) flipped position corr (-0.5935->+0.3895) and reversed 5% eviction damage 13.8x (0.173x->2.393x). Bonus fix: sink4_posnorm_high_25 achieved lowest 25%-KV prose NLL (1.80763) beating H2O (1.83863), SnapKV-obs16 (1.82967), and StreamingLLM (1.81952). Repo: Atlas3DSS/atlas-sacred-wuu-kv-falsifier.",
+      "artifact_sha256": "f3d10599be3b4ce078014083c3b32ffdd5513615be982fa581cbb5ddd6bc310d"
     }
   ],
   "sealed_blind_studies_zero_bits_exposed": [

@@ -37,7 +37,7 @@ Cognitive and anthropological analogies are stated strictly as **architectural i
 ### 4. Cryptographic Provenance & `0`-Bit Blinding Boundary (`provenance/`)
 
 - **What breaks without it:** Living thesis drafts drift silently from reported numbers, and leaking confirmatory blind metrics invalidates pre-registered evaluations.
-- **What it does:** Pins all `61` repository files in [provenance/SHA256SUMS.txt](provenance/SHA256SUMS.txt) and catalogs all `3` verified public studies plus `3` strictly sealed blind suites (`0` unblinded bits exposed) in [provenance/VERIFIED_RECEIPTS_MANIFEST.json](provenance/VERIFIED_RECEIPTS_MANIFEST.json) with `certifies_zero_unknowns: false`.
+- **What it does:** Pins all `61` repository files in [provenance/SHA256SUMS.txt](provenance/SHA256SUMS.txt) and catalogs all `26` verified public studies plus `3` strictly sealed blind suites (`0` unblinded bits exposed) in [provenance/VERIFIED_RECEIPTS_MANIFEST.json](provenance/VERIFIED_RECEIPTS_MANIFEST.json) with `certifies_zero_unknowns: false`.
 - **How to use it:** Run `sha256sum -c provenance/SHA256SUMS.txt` from the repository root or parse [provenance/VERIFIED_RECEIPTS_MANIFEST.json](provenance/VERIFIED_RECEIPTS_MANIFEST.json).
 
 ### Repository Map
@@ -48,7 +48,7 @@ Cognitive and anthropological analogies are stated strictly as **architectural i
 - [`04_political_science_policy/`](04_political_science_policy/README.md): Statutory & municipal reconciliation portfolio & UNLV memo.
 - [`05_business_microeconomics/`](05_business_microeconomics/README.md): Local-context capital portfolio & UNLV memo.
 - [`06_falsification_and_prior_updates/`](06_falsification_and_prior_updates/README.md): Prior-Update Log (all killed hypotheses) & Prior-Art Lineage.
-- [`provenance/`](provenance/README.md): Receipts manifest (`3` public studies, `3` sealed blind suites), blinding boundary, [`SHA256SUMS.txt`](provenance/SHA256SUMS.txt).
+- [`provenance/`](provenance/README.md): Receipts manifest (`26` public studies, `3` sealed blind suites), blinding boundary, [`SHA256SUMS.txt`](provenance/SHA256SUMS.txt).
 
 ### Opt-In Verification & Companion Tools
 
@@ -63,7 +63,7 @@ Every file in this repository is plain Markdown, LaTeX, PDF, CSV, PNG, JSON, or 
 
 ## Verified Results, Receipts & Committee Orientation
 
-### Verified Public Results & Honest Falsifications (`provenance/VERIFIED_RECEIPTS_MANIFEST.json`, `3` Public Studies)
+### Verified Public Results & Honest Falsifications (`provenance/VERIFIED_RECEIPTS_MANIFEST.json`, `26` Public Studies)
 
 | Domain | Verified Public Result | Falsification / Confound Exposed |
 |---|---|---|
@@ -77,7 +77,7 @@ Every file in this repository is plain Markdown, LaTeX, PDF, CSV, PNG, JSON, or 
 - `uncheatable_eval_dec2026_v1`: `57` frozen post-cutoff Dec 2026 documents (`sha256 = 3dbd7d9d360e9bc47f0c2af1a4f83e12b5ba47ea81352a535a4ece8a0f0da288`).
 - `atlas_trunk_gate_telemetry_schema_v1`: JSON Schema Draft 2020-12 (`sha256 = 4189597c8b523fc4c537f9360824d8f702660729d89a2a7a7dfd24624f9bec44`).
 - `qwen3_5_4b_config`: `Qwen/Qwen3.5-4B` (`upstream_sha = 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`, `config_sha256 = ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670`).
-- Receipts manifest: [`provenance/VERIFIED_RECEIPTS_MANIFEST.json`](provenance/VERIFIED_RECEIPTS_MANIFEST.json) (`schema_version: unlv_masters_thesis_provenance/v1`, `3` public studies, `3` sealed blind suites, `certifies_zero_unknowns: false`).
+- Receipts manifest: [`provenance/VERIFIED_RECEIPTS_MANIFEST.json`](provenance/VERIFIED_RECEIPTS_MANIFEST.json) (`schema_version: unlv_masters_thesis_provenance/v1`, `26` public studies, `3` sealed blind suites, `certifies_zero_unknowns: false`).
 
 ```bash
 sha256sum -c provenance/SHA256SUMS.txt
