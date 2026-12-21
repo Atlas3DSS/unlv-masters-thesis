@@ -74,3 +74,10 @@ Strip away narrative prose and every system in this thesis factors into four ext
 - **Epistemic Boundary:** `certifies_zero_unknowns: false`.
 
 </details>
+
+---
+
+## `2026-12-21` Addendum: Reverse Dicke Collapse (`n > 3 -> 3 / 2` Above Fuzz $\varepsilon$) & Tetrahedral Pairwise Sheaf Holonomy
+
+- **Reverse Dicke Collapse:** Given any $n$-gon manifold ($n > 3$), elementary chord/vertex collapses ($n \to n - 1$, Meisters 1975; Whitehead 1939; Forman 1998; Garland & Heckbert 1997) commit iff opposite-polarity probing produces zero fringe above persistence fuzz $\varepsilon$ (Edelsbrunner, Letscher & Zomorodian 2002; Shannon 1959 $R(D)$) and introduces zero new $H^1$ obstruction, halting at the irreducible **Triad (`3`)** (smallest non-zero holonomy / mediation loop; Peirce 1890s CP 1.345; Simmel 1908) or **Dyad (`2`)** (smallest 1-bit Dicke differential; Bateson 1972) rather than forcing a blind $2 \to 1$ collapse to a contrast-free Monad (`1`).
+- **Tetrahedral 4-Ratchet Pairwise-Only Sheaf (`K_4` / $n = 3f + 1 = 4$):** Executable implementation and `9/9` unit-test suite in [`Atlas3DSS/dickes-switch`](https://github.com/Atlas3DSS/dickes-switch) (`main @ 53aa30f`, `att-817754a7`): `6` pairwise seams with zero unmediated 3-way overlaps outside the stateless Dead-Center Control Harness (User + Operator), classifying every round into `GLOBAL_SECTION_WIN_CLOSE`, `SINGLE_BYZANTINE_ISOLATED`, or `H1_OBSTRUCTION_FAIL_CLOSE` via exact $\mathbb{Z}_2$ Čech 1-cocycle holonomy (`certifies_zero_unknowns: false`).
