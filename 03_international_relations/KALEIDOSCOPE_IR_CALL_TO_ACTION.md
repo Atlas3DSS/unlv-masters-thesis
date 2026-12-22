@@ -2,7 +2,7 @@
 
 **Document Status:** Standalone Attached Call-to-Action Note (Track 03 International Relations, `2026-12-20`)  
 **Author:** William Tatum (`Atlas3DSS`, UNLV Interdisciplinary Master's Thesis Archive)  
-**Primary Evidence:** `att-3aecfa91` ([`Atlas3DSS/platos-kaleidoscope`](https://github.com/Atlas3DSS/platos-kaleidoscope), `4` models, `970` pre-1925 passages, `7/11 PASS` + `4/11 FLOP`); `att-2b4c77b2` ([`Atlas3DSS/enclosure-bullshit-tunnel`](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel), `7/7` Dual-Tunnel + zero-axiom Lean 4 Theorems 1-8).  
+**Primary Evidence:** `att-3aecfa91` ([`Atlas3DSS/platos-kaleidoscope`](https://github.com/Atlas3DSS/platos-kaleidoscope), `4` models, `970` pre-1925 passages, `7/11 PASS` + `4/11 FAIL`); `att-2b4c77b2` ([`Atlas3DSS/enclosure-bullshit-tunnel`](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel), `7/7` Dual-Tunnel + zero-axiom Lean 4 Theorems 1-8).  
 **Blinding & Epistemic Boundary:** `7/8` `BRINE-MAPS` confirmatory vaults (`PREREG-02..08`) remain strictly `0`-bit sealed (`certifies_zero_unknowns: false`).
 
 ---

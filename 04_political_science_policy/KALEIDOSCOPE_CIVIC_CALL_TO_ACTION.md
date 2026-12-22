@@ -2,7 +2,7 @@
 
 **Document Status:** Standalone Attached Call-to-Action Note (Track 04 Political Science & Policy, `2026-12-20`)  
 **Author:** William Tatum (`Atlas3DSS`, UNLV Interdisciplinary Master's Thesis Archive)  
-**Primary Evidence:** `att-065ddf2a` (`MF-P1` live out-of-sample South African FY 2024 municipal audit: `63/68 = 92.65%` bulk-electricity arrears missed by loan-only screen, exact Manski lower bound `54.55%` / `68.75%`); `att-2b4c77b2` (`H7` local verification restoring `96.94%` precision / `98.01%` honest recall vs `27.70%` unverified and `0.0%` blanket cutoff); `att-3aecfa91` (`4/11 FLOP` cross-era curvature + `1.62x` Kaleidoscope gain).  
+**Primary Evidence:** `att-065ddf2a` (`MF-P1` live out-of-sample South African FY 2024 municipal audit: `63/68 = 92.65%` bulk-electricity arrears missed by loan-only screen, exact Manski lower bound `54.55%` / `68.75%`); `att-2b4c77b2` (`H7` local verification restoring `96.94%` precision / `98.01%` honest recall vs `27.70%` unverified and `0.0%` blanket cutoff); `att-3aecfa91` (`4/11 FAIL` cross-era curvature + `1.62x` Kaleidoscope gain).  
 **Epistemic Boundary:** `certifies_zero_unknowns: false`.
 
 ---

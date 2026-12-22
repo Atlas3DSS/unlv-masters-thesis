@@ -51,7 +51,7 @@ The structural alternative to trusting closed-lab charismatic stewardship ("mach
 
 ---
 
-## 4. Consensus Discourse Epistemology (`M97`): Ancestral Invariants, Symmetric `S=0`, and the $n$-gon Reference Frame
+## 4. Consensus Discourse Epistemology: Ancestral Invariants, Symmetric `S=0`, and the $n$-gon Reference Frame
 
 ### Core Four-Line Consensus Principle (Investigator-Agent Consensus Discourse, 2026-12-21 — Contestable Anchor, Never Dictate)
 > *"We stress-test contemporary systems directly.*

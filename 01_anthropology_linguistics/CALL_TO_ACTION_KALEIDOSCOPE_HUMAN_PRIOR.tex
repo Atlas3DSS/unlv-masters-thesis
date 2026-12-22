@@ -35,10 +35,10 @@ All four failures exhibited the identical cross-era curvature wall:
 \toprule
 \textbf{Pre-Registered Gate} & \textbf{Measured} & \textbf{Bar} & \textbf{Failure Shape} \\
 \midrule
-\texttt{E1\_G2}: Eras 02+03 $\to$ Era 01 & $27.64\%$ & $\ge 75\%$ & \texttt{FLOP}: Disjoint Bronze/Cuneiform chart breaks linear $O(k)$ (\texttt{A1}). \\
-\texttt{E2\_G3}: Eras 01+03 $\to$ Era 02 & $27.25\%$ & $\ge 80\%$ & \texttt{FLOP}: Same inter-era curvature break. \\
-\texttt{E3\_G3}: Eras 01+02 $\to$ Era 03 & $23.11\%$ & $\ge 80\%$ & \texttt{FLOP}: Same inter-era curvature break. \\
-\texttt{E4\_G2}: $0.8\mathrm{B} \to$ Monoliths & $51.45\%$ & $\ge 85\%$ & \texttt{FLOP}: Flat across $k \in \{16,32,48,64\}$ ($0.00\ \mathrm{pp}$ rank gain). \\
+\texttt{E1\_G2}: Eras 02+03 $\to$ Era 01 & $27.64\%$ & $\ge 75\%$ & \texttt{FAIL}: Disjoint Bronze/Cuneiform chart breaks linear $O(k)$ (\texttt{A1}). \\
+\texttt{E2\_G3}: Eras 01+03 $\to$ Era 02 & $27.25\%$ & $\ge 80\%$ & \texttt{FAIL}: Same inter-era curvature break. \\
+\texttt{E3\_G3}: Eras 01+02 $\to$ Era 03 & $23.11\%$ & $\ge 80\%$ & \texttt{FAIL}: Same inter-era curvature break. \\
+\texttt{E4\_G2}: $0.8\mathrm{B} \to$ Monoliths & $51.45\%$ & $\ge 85\%$ & \texttt{FAIL}: Flat across $k \in \{16,32,48,64\}$ ($0.00\ \mathrm{pp}$ rank gain). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -70,6 +70,6 @@ Text is only one narrow slice: human expressivity is rarely 1D (even pointillism
 
 Every human expressive modality should be preserved and made accessible only where a community chooses to share it. Keeping knowledge strictly inside a community is an absolute cultural right, with zero coercion and zero extraction. Informed choice requires stating the information-theoretic trade-off plainly in everyday words, never as a threat: if living transmission breaks and no copy survives in any record $Y$, then $I(S; Z) \le I(S; Y) = 0$---no future model can guess or rebuild what was never recorded, and it will only fill the blank with whatever outside majority it already knows. Communities that wish to preserve a modality for their own descendants without releasing a single byte to outsiders may hold offline copies under their own lock and key; communities that choose zero recording are honored unconditionally.
 
-\noindent\textbf{Operating invariants:} Zero enclosure on shared $0$--$4$ bit plumbing (\texttt{Atlas3DSS/frm-tools}, \texttt{Atlas3DSS/platos-kaleidoscope}); full community custody on living local flat maps (communities may publish only blinded nogood signals with zero raw data export); assume default error ($S{=}0$) and report every \texttt{FLOP} alongside every \texttt{PASS}. \texttt{certifies\_zero\_unknowns: false}.
+\noindent\textbf{Operating invariants:} Zero enclosure on shared $0$--$4$ bit plumbing (\texttt{Atlas3DSS/frm-tools}, \texttt{Atlas3DSS/platos-kaleidoscope}); full community custody on living local flat maps (communities may publish only blinded nogood signals with zero raw data export); assume default error ($S{=}0$) and report every \texttt{FAIL} alongside every \texttt{PASS}. \texttt{certifies\_zero\_unknowns: false}.
 
 \end{document}

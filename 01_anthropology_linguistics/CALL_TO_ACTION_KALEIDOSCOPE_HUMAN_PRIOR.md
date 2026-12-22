@@ -2,7 +2,7 @@
 
 **Document Status:** Standalone Attached Paper (Partial Working Draft, Track 01 Anthropology & Linguistics, `2026-12-20`)  
 **Author:** William Tatum (`Atlas3DSS`, UNLV Interdisciplinary Master's Thesis Archive)  
-**Primary Live-Silicon Evidence:** `att-3aecfa91` ([`Atlas3DSS/platos-kaleidoscope`](https://github.com/Atlas3DSS/platos-kaleidoscope), `4` open-weight models, `970` pre-1925 parallel passages, `7/11 PASS` + `4/11 FLOP`); `att-6f531e65` (`A1` OOD curvature drop); `att-f0900c06` (`Atlas-8` vs `Propp-31`/`Campbell-17`).  
+**Primary Live-Silicon Evidence:** `att-3aecfa91` ([`Atlas3DSS/platos-kaleidoscope`](https://github.com/Atlas3DSS/platos-kaleidoscope), `4` open-weight models, `970` pre-1925 parallel passages, `7/11 PASS` + `4/11 FAIL`); `att-6f531e65` (`A1` OOD curvature drop); `att-f0900c06` (`Atlas-8` vs `Propp-31`/`Campbell-17`).  
 **Epistemic Boundary:** `certifies_zero_unknowns: false`.
 
 ---
@@ -21,10 +21,10 @@ Second, **four pre-registered transfer gates failed with the exact same geometri
 
 | Gate (`att-3aecfa91`) | Measured Result | Threshold | Failure Shape |
 |---|---:|---:|---|
-| `E1_G2`: Eras `02+03 ->` unseen Era `01` (Bronze/Cuneiform, `k=64`, `2.125 KB`) | `27.64%` INT4 (`28.47%` FP32) | `>= 75%` | **FLOP:** Disjoint era bends off the trained chart (`A1`). |
-| `E2_G3`: Eras `01+03 ->` unseen Era `02` (Axial Classical, `k=64`, `2.125 KB`) | `27.25%` INT4 (`27.78%` FP32) | `>= 80%` | **FLOP:** Same inter-era curvature break. |
-| `E3_G3`: Eras `01+02 ->` unseen Era `03` (Manuscript Codex, `k=64`, `2.125 KB`) | `23.11%` INT4 (`22.92%` FP32) | `>= 80%` | **FLOP:** Same inter-era curvature break. |
-| `E4_G2`: `0.8B` micro-kernel `->` `3B/4B/7B` monolith linear era-bank router | `51.45%` flat across `k=16..64` | `>= 85%` | **FLOP:** Adding linear rank `16 -> 64` gave `0.00 pp` gain. |
+| `E1_G2`: Eras `02+03 ->` unseen Era `01` (Bronze/Cuneiform, `k=64`, `2.125 KB`) | `27.64%` INT4 (`28.47%` FP32) | `>= 75%` | **FAIL:** Disjoint era bends off the trained chart (`A1`). |
+| `E2_G3`: Eras `01+03 ->` unseen Era `02` (Axial Classical, `k=64`, `2.125 KB`) | `27.25%` INT4 (`27.78%` FP32) | `>= 80%` | **FAIL:** Same inter-era curvature break. |
+| `E3_G3`: Eras `01+02 ->` unseen Era `03` (Manuscript Codex, `k=64`, `2.125 KB`) | `23.11%` INT4 (`22.92%` FP32) | `>= 80%` | **FAIL:** Same inter-era curvature break. |
+| `E4_G2`: `0.8B` micro-kernel `->` `3B/4B/7B` monolith linear era-bank router | `51.45%` flat across `k=16..64` | `>= 85%` | **FAIL:** Adding linear rank `16 -> 64` gave `0.00 pp` gain. |
 
 Earlier single-era runs exposed the same boundary inside modern English: calibrating `k=64` strictly on emotion words and evaluating disjoint abstract words dropped retrieval from `91.0%` to `65.28%` (`att-6f531e65`), and MLP fake-quantization (`att-3aecfa91`) distorted strata unevenly by `3x-5x` (`Llama-3-3B` INT4 distortion: `0.2478` on *KJV 1611* vs `0.0602` on Bronze Age; `Qwen3.5-4B` INT3 peaked on Classical Chinese *Tao* at `0.2418` vs `0.1213` on *Quran* *Sale*).
 
@@ -79,7 +79,7 @@ Text is only one narrow slice. Human expressivity is rarely 1D: even pointillism
    - *In pure information theory:* If living transmission breaks and no copy survives in any record `Y`, then `I(S; Z) <= I(S; Y) = 0`. No future model can guess or rebuild what was never recorded; it can only fill the blank with whatever outside majority it already knows.
    - *In everyday words:* Keeping a tradition private is always your right. If you want it to survive for your own grandchildren without sharing a single word, sound, or image with outsiders, you can hold an offline copy strictly under your own lock and key. If you choose not to record it at all, that choice is respected unconditionally with zero pressure and zero extraction.
 3. **Zero enclosure on the shared base layer:** All calibration harnesses, statistical ratchets, and `0-4` bit local-chart primitives stay open and inspectable (`Atlas3DSS/frm-tools`, `Atlas3DSS/platos-kaleidoscope`). Communities can hold living local flat maps offline and, if they wish, publish only a blinded pass/fail nogood signal (`0` raw bytes exported).
-4. **Assume default error (`S = 0`) and strip modern pose:** Every proposed chart bank, routing rule, or prior reduction is pre-registered before evaluation and reported verbatim whether it passes or flops (`4/11 FLOP` stays on the front page). Calibration reagents keep ancient source texts and strictly pre-1925 philological witnesses (accepting meat loss to exclude modern celebrity, guru, televangelist, and ideological-bloat noise), while preserving names and formal logic where structural mechanisms remain relevant.
+4. **Assume default error (`S = 0`) and strip modern pose:** Every proposed chart bank, routing rule, or prior reduction is pre-registered before evaluation and reported verbatim whether it passes or flops (`4/11 FAIL` stays on the front page). Calibration reagents keep ancient source texts and strictly pre-1925 philological witnesses (accepting meat loss to exclude modern celebrity, guru, televangelist, and ideological-bloat noise), while preserving names and formal logic where structural mechanisms remain relevant.
 
 ---
 

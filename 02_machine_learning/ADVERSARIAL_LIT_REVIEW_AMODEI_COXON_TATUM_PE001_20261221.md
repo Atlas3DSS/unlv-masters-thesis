@@ -1,7 +1,7 @@
 # Adversarial Literature Review: Centralized Scaling, Competitive-Race Exit, and Factorized MDL Containment (Amodei, Coxon, and Tatum)
 
 - **Date:** 2026-12-21
-- **Methodological Anchor:** Coupled adversarial discourse modeled on **Jacob Robert Miller (2022, PhD, University of Zurich)**, *Essays on the Political Economy of the Mass Media* (explicit non-classical measurement error, hierarchical scale washout, and equilibrium selection bias applied symmetrically to every party), under **Consensus Discourse (`M97`)** (`S=0` anti-chronocentrism: neither recency, lab authority, nor personal authorship confers validity).
+- **Methodological Anchor:** Coupled adversarial discourse modeled on **Jacob Robert Miller (2022, PhD, University of Zurich)**, *Essays on the Political Economy of the Mass Media* (explicit non-classical measurement error, hierarchical scale washout, and equilibrium selection bias applied symmetrically to every party), under **Consensus Discourse** (`S=0` anti-chronocentrism: neither recency, lab authority, nor personal authorship confers validity).
 - **Epistemic Stamp:** `certifies_zero_unknowns: false`
 - **Resolution Rule:** No position is declared winner. Section 6 leaves the final empirical and architectural questions formally unresolved (`OPEN`) so the code, hashes, and measured silicon records speak for themselves.
 

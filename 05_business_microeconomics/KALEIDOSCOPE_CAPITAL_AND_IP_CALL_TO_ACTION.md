@@ -2,7 +2,7 @@
 
 **Document Status:** Standalone Attached Call-to-Action Note (Track 05 Business & Microeconomics, `2026-12-20`)  
 **Author:** William Tatum (`Atlas3DSS`, UNLV Interdisciplinary Master's Thesis Archive)  
-**Primary Evidence:** `att-2b4c77b2` (`H3`: `98.61%` orphan loss under 95-yr enclosure vs `53.26%` survival at 14-yr; `H4`: `1,608.14x` tail variance preserved via local records vs repeated averaging; `H5`: 5-yr escrow negative control `99.91%` preserved); `att-065ddf2a` (`MF-P1` live out-of-sample credit-screen failure: `92.65%` missed, `[54.55%, 92.65%]` Manski bound); `att-3aecfa91` (`1.62x` Kaleidoscope multi-witness gain + `4/11 FLOP` single-stratum breaks).  
+**Primary Evidence:** `att-2b4c77b2` (`H3`: `98.61%` orphan loss under 95-yr enclosure vs `53.26%` survival at 14-yr; `H4`: `1,608.14x` tail variance preserved via local records vs repeated averaging; `H5`: 5-yr escrow negative control `99.91%` preserved); `att-065ddf2a` (`MF-P1` live out-of-sample credit-screen failure: `92.65%` missed, `[54.55%, 92.65%]` Manski bound); `att-3aecfa91` (`1.62x` Kaleidoscope multi-witness gain + `4/11 FAIL` single-stratum breaks).  
 **Strategic IP & Privacy Boundary:** All Atlas 3DSS proprietary core IP and **`Operation Deflate the Qax`** tactical specifics are strictly redacted from public git and governed by [`COMMERCIAL_IP_REDACTION_BOUNDARY.md`](COMMERCIAL_IP_REDACTION_BOUNDARY.md) (committee inspection under NDA / scholarly validation only).  
 **Epistemic Boundary:** `certifies_zero_unknowns: false`.
 
