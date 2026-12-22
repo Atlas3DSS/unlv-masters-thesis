@@ -22,7 +22,7 @@ TEX_SOURCES := \
 	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex \
 	07_mathematics_quotient_manifold_bridges/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex
 
-.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste pdfs clean
+.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio pdfs clean
 
 help:
 	@printf "Targets:\n"
@@ -34,7 +34,7 @@ help:
 	@printf "  make pdfs              Compile the 7 LaTeX portfolios into $(BUILD_DIR)/\n"
 	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
 
-verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste
+verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio
 	@printf "ALL OFFLINE VERIFICATION CHECKS PASSED\n"
 
 verify-checksums:
@@ -57,6 +57,10 @@ verify-macro:
 verify-taste:
 	@$(PYTHON) -B 02_machine_learning/sheaf_research_taste_identifiability/experiments/verify_research_taste_identifiability.py >/dev/null
 	@printf "OK: Track 02 Research Taste Identifiability Sheaf passed (RT-T1..RT-T6)\n"
+
+verify-bio:
+	@$(PYTHON) -B 01_anthropology_linguistics/sheaf_bio_diphthong_local_chart/experiments/verify_bio_diphthongs.py >/dev/null
+	@printf "OK: Track 01 Biological Diphthong & Local-Chart Sheaf passed (ANT-T1..T6, WHALE-T1..T3)\n"
 
 pdfs:
 	@command -v $(TEX) >/dev/null 2>&1 || { printf "ERROR: %s not found. Install TeX Live >= 2023 (texlive-xetex, texlive-latex-recommended, texlive-latex-extra, texlive-science, texlive-publishers) or pass TEX=pdflatex.\n" "$(TEX)" >&2; exit 1; }
