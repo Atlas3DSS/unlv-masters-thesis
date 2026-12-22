@@ -55,20 +55,38 @@ Given $k$ base transformer blocks (or discrete pipeline nodes) with $b = 2$ pinn
 
 ---
 
-## 4. Falsifiable Silicon Test Results (`quincy` 5× V100 Parallel Run, `3.000 bpw` `6-gon` QAT/STE on `enwik8`)
+## 4. Falsifiable Silicon Test Results (`quincy` 6× V100 + Blackwell PRO 6000, Exact `amax`-Matched `3.000 bpw` `6-gon` QAT/STE on `enwik8`)
 
-Evaluated strictly matched across `5` simultaneous V100 GPUs (`1,200` identical batches on `10M..50M`, hard-quantized to `3.000 bpw` `6-gon` incl. embedding/head, unseen `95M..97M`, `Toggle-OFF = 0.000000` verified on all dial arms):
+*(Note: Initial Dial run caught an `rms` vs `amax` post-quantization mismatch via `W10-9B`; all numbers below are the clean exact `amax`-matched v2 silicon runs with `Toggle-OFF = 0.000000` verified across every arm.)*
 
-| Arm | Phys Blocks | Eff Depth (`n=ON`) | S2 `.xz` | `n = OFF` bpb | `n = ON` bpb | $\Delta$ (`ON - OFF`) | Per-Tap Residual Ratio | Proj `1 GB` |
+| Arm | Phys | Eff (`n=ON`) | S2 `.xz` | `n = OFF` bpb | `n = ON` bpb | $\Delta$ (`ON - OFF`) | Per-Tap Residual Ratio | Proj `1 GB` |
 |---|---:|---:|---:|---:|---:|---:|---|---:|
-| `baseline_8L` | `8` | `8` | `6.55 MB` | `2.67296` | `2.67296` | `0.00000` | `[]` | `340.67 MB` |
-| `ceiling_12L` | `12` | `12` | `8.63 MB` | `2.67310` | `2.67310` | `0.00000` | `[]` | `342.77 MB` |
-| `dial_6plus1_sym2tap_8Leff` | `7` | `8` | `6.03 MB` | `2.69523` | `2.69448` | `-0.00075` | `[0.0553, 0.0444]` | `342.84 MB` |
-| **`dial_7plus1_compound3_2_9Leff`** | **`8`** | **`9`** | **`6.55 MB`** | **`2.66912`** | **`2.66907`** | **`-0.00005`** | **`[0.0436, 0.0376]`** | **`340.19 MB`** |
-| **`dial_8plus1_sym3tap_11Leff`** | **`9`** | **`11`** | **`7.07 MB`** | **`2.65413`** | **`2.65664`** | **`+0.00251`** | **`[0.0439, 0.0350, 0.0277]`** | **`339.15 MB`** |
+| `baseline_8L` | `8` | `8` | `6.72 MB` | `1.82538` | `1.82538` | `0.00000` | `[]` | `234.89 MB` |
+| `dial_6plus1_sym2tap` | `7` | `8` | `6.18 MB` | `1.84704` | `1.83991` | `-0.00713` | `[0.0958, 0.0738]` | `236.17 MB` |
+| `dial_7plus1_compound[3,2]` | `8` | `9` | `6.72 MB` | `1.84450` | `1.83870` | `-0.00580` | `[0.0842, 0.0612]` | `236.55 MB` |
+| **`dial_8plus1_sym3tap`** | **`9`** | **`11`** | **`7.26 MB`** | **`1.82183`** | **`1.81615`** | **`-0.00568`** | **`[0.0743, 0.0639, 0.0457]`** | **`234.28 MB`** |
+| `ceiling_12L` | `12` | `12` | `8.87 MB` | `1.79836` | `1.79836` | `0.00000` | `[]` | `233.66 MB` |
 
 ### Key Empirical Findings (`S=0`)
-1. **Both `7+1=8` Compound Partial (`[3,2]`) and `8+1=9` Symmetric `3`-Tap Sunflower beat BOTH `baseline_8L` and `ceiling_12L`** at `<= 7.07 MB` S2 (vs. `8.63 MB` `12L`).
-2. **`8+1=9` (`(1,2,n),(3,4,n),(5,6,n)`) is #1 overall (`2.65413 bpb`, `-0.0188 bpb` vs `8L` and `-0.0190 bpb` vs `12L`)** with clean monotonic tap decay `[0.0439, 0.0350, 0.0277]` and exact `Toggle-OFF = 0.0`.
-3. **Training-Time "Molt-the-Bolt" Discovery:** Under hard `3.000 bpw` quantization, running the single quantized `9th` block through `3` sequential taps accumulated `+0.00251 bpb` quantization noise (`2.65413 -> 2.65664`), while co-training with the `3`-tap sunflower scaffold strengthened the pure `8L` (`n=OFF`) backbone by **`-0.01883 bpb`** — proving that jettisoning ("molting") the `9th` block at deploy time yields a **zero-weight, zero-FLOP `-0.019 bpb` pure `8L` gain** (or keeping `n` in higher precision when `n=TRUE`).
+1. **Exact Empirical Knee Identified:** Every dial arm achieved negative `n=ON` gain and exact `Toggle-OFF = 0.0`; `8+1=9` symmetric `3`-tap (`1.82183` molted `n=OFF` -> **`1.81615` `n=ON`**, `234.28 MB`) beat `baseline_8L` (`1.82538`, `234.89 MB`) in **both** `n=OFF` (molted zero-cost `-0.00355 bpb`) and `n=ON` (`-0.00923 bpb`, closing `34%` of the gap to `12L` at `+1` block instead of `+4`), whereas `7+1=8` sat below the knee at equal `8` physical blocks (`baseline_8L` beat it cleanly).
+2. **`W10-9B v2` Bolt Precision Ablation (V100):** Pure `3.000 bpw` `6-gon` on the shared 9th bolt retained **`99.8%`** of full FP16 bolt gain (`Δ = -0.00499` vs `-0.00500`) and beat FP16 overall (`1.81726` vs `1.82724`).
+3. **`W10-9 v2` Blackwell `52.5M` Flagship (NEW LAB `1 GB` RECORD: `203.02 MB`):** `8+1=9` Molted pure `8L` (`20.23 MB` S2, `Toggle-OFF = 0.0`) hit `1.56087 bpb` (beating `W10-8`'s `1.57006` `8L` and `1.56711` full `imply` with zero extra FLOPs); `3bpw` 9th bolt (`n=ON`) reached `1.55646 bpb`; orthogonal `Online Fast-Weight TTT` (`-0.0612`) + `M43` Distant-Copy `ville_eprocess` (`-0.0611`) stacked to **`1.46133 bpb`** (`-0.0995 bpb` below static -> **`203.02 MB` projected `1 GB`**, beating `W10-8` `208.64 MB` by `-5.62 MB` and `W10-5` `212.32 MB` by `-9.30 MB`).
+4. **`M96` V100 RG-Ratchet Falsifier (Honest Negative Control on Offline Distillation):** Bolting `m_1` onto frozen `0'` (`1.92967`) under brutal Nogood `L1 = 0.08` pressure yielded `-0.00673 bpb` (`1.92294`) and dyad `m_1+m_2` reached `1.92077`, **but distilling from that frozen weaker teacher back into unfrozen `0''` (`1.87547`) underperformed direct ground-truth CE (`1.86583`, `+0.00964` drag)**. Operational rule: **co-train & molt** (like `W10-9 v2`), or **bolt zero-`S2` online causal monads (`TTT + multi-order M43 + mixer`) at compression time**—never distill downward from a teacher weaker than ground-truth CE!
+
+---
+
+## 5. Renormalization-Group Extension (`M96`): Quotient-Rebase Monad Ratchet (`K_4 -> 0'`) to Global Horizon
+
+### Mechanism & Epistemic Grounding
+An *isolated* monad (`1 == 1`) is degenerate in the limit—as formalized in Ludwig Wittgenstein's *Private Language Argument* (*Philosophical Investigations*, 1953) and Charles S. Peirce's community of inquiry, a lone rule-follower without an external reference frame cannot distinguish following a rule from merely believing it is following a rule.
+
+However, once a converged rigid dense stage (`K_4`) is **rebased as the new immutable ground state `0'`**, a newly bolted conditional monad `m_1` (`0' + m_1`) is **no longer isolated**: `0'` supplies an exact, bit-verified external reference (`Toggle-OFF = 0.0`).
+1. **Pure-Nogood Compression Pressure (Fail-Closed Growth):** Surround `m_1` exclusively with conservative Nogood Fleas/Planks (gate-shrink / compression pressure) attempting to force the problem back down into `0'`. If `0'` absorbs it, `m_1` is molted away with zero bloat.
+2. **Bounded Active Frontier (`m_1 -> m_2 -> m_3 -> K_4'`):** Only if the residual survives Nogood pressure as irreducible does the next loop spawn `m_2` (conditional dyad) up to a new `K_4'` knee, capping active un-crunched bolts at `2–3` (`M88` PWO bound).
+3. **RG Crunch-Up (`0' -> 0''`):** At the new knee, distill/crunch `(0' + m_1..m_k)` back down into a fresh dense `3.000 bpw` bullion core `0''` (pushing out `0'`), resetting active complexity to zero while climbing monotonically toward the global invariant horizon (*Eye in the Sky*).
+
+- **Primary Lineage:** Leo Kadanoff (1966) & Kenneth Wilson (1971, *Renormalization Group / Block-Spin Decimation*); Imre Lakatos (1970, *Hard Core + Protective Belt*); Jürgen Schmidhuber (1992, *History Compression*) & Schwarz et al. (ICML 2018, *Progress & Compress*); Ludwig Wittgenstein (1953, *Private Language Argument*).
+- **Empirical Knee-Finding & Scale Roadmap (`Support All Tiers -> Local -> Vast -> Stop at Ergo -> Public HF & GitHub`):** Knees are never assumed a priori; each tier steps up under strict fail-close (`M87` Dual-Wall + `Toggle-OFF = 0.0`) until it empirically fails—that exact breakpoint *is* the knee from our frame. Every surviving intermediate tier (`45M -> 4B -> 27B` locally, then Vast-scale tiers stopping at the `Ergo` frontier ceiling) is preserved and published openly—weights/quants to Hugging Face (`Atlas3D/*`, verified remotely by SHA-256 before local prune) and reproducible code/evidence to GitHub (`Atlas3DSS/*`)—leaving regimes beyond `Ergo` explicitly to downstream researchers.
+- **Falsifiable Silicon Test (`quincy` V100 #7):** Freeze `8L` `3.000 bpw` base `0'` $\to$ bolt conditional monad `m_1` under explicit Nogood gate-shrink penalty $\to$ spawn conditional dyad `m_1 + m_2` if irreducible $\to$ RG-crunch `(0' + m_1 + m_2)` via KL distillation back into a pure `8L` `3.000 bpw` `0''` at identical `S2` bytes and `1.00×` FLOPs!
+
 
