@@ -22,6 +22,8 @@ It uses the quantitative falsification tests of ML while keeping the **local hum
 
 It explicitly articulates in a falsifiable way **why** a thin (`ee-nah`) **global sparse prior** is still necessary as the shared scaffold for real human cross-cultural communication and exchange.
 
+The same topological mechanism explains why communities sitting on identical bottom-layer economic realities (rural Nevada, rural Georgia, rural Appalachia, and working-poor urban districts) are repeatedly pitted against one another along orthogonal surface axes (`race`, `region`, `red/blue`, `urban/rural` — *Du Bois 1935*; *Roemer 1998*; *Alesina et al. 1999*): **Geertzian Topological Studies** preserves local variance as primary while exposing when different surface labels share the exact same underlying structural manifold ([Track 08](08_macroeconomics_monetary_efficiency/FED_CENTURY_TINBERGEN_AND_COMPUTE_EFFICIENCY_SYNTHESIS.md)).
+
 > **Ethnographic Note (`2026-12-22`, Author Positionality — `author != auditor`, zero empirical audit weight):** Calling this *"Geertzian Topological Studies"* deliberately sits on a live disciplinary seam that invites pushback from both sides — cultural anthropologists who associate topology with universalist flattening, and ML researchers who treat local particularity as noise. Approaching acoustic and pixel manifolds from an outsider craft vantage (anthropology, flute notation of discrete lines and dots, and physical four-mat picture framing at viewing distance) exposed why the global sparse prior remains structurally incomplete even after Plato's Keys, and why formal mathematics belongs back in anthropology to protect local priors as primary without severing cross-cultural exchange.
 
 ### Closed Structural and Economic Loop
