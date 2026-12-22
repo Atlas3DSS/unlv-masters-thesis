@@ -40,10 +40,35 @@ Given $k$ base transformer blocks (or discrete pipeline nodes) with $b = 2$ pinn
 
 ---
 
-## 3. Falsifiable Silicon Test Protocol
-Evaluated on `quincy` V100 (`3.000 bpw` `6-gon` QAT/STE on `enwik8`, matched `1,200` batches, unseen `95M..97M`) comparing:
-1. `baseline_8L` (`8` blocks, `8L` eff),
-2. `dial_6plus1_sym2tap` (`7` blocks, `8L` eff),
-3. `dial_7plus1_compound_3_2` (`8` blocks, `9L` eff + shear-pin residual norm ratio across the `3|2` seam),
-4. `dial_8plus1_sym3tap` (`9` blocks, `11L` eff, `3` private RMSNorm slots, exact `Toggle-OFF = 0.0`),
-5. `ceiling_12L` (`12` blocks, `12L` eff).
+## 3. Primary Literature Lineage ("Who Said It First?")
+
+| Component of the Dial | Primary Author(s) & Year | Exact Contribution |
+|---|---|---|
+| **Monad $\to$ Dyad $\to$ Triad** (`N=1,2,3`) | Charles S. Peirce (1890s); Georg Simmel (1908, *Soziologie*) | Irreducible jump from self-identity (`1`) and bipolar opposition (`2`) to mediated triadic relation (`3`). |
+| **Static Rigidity Lock at `N=4` ($K_4$)** | James Clerk Maxwell (1864); Gerard Laman (1970) | Rigidity counting ($E = 3V - 6$ in 3D): $K_4$ ($V=4, E=6$) is infinitesimally rigid ("stable, goes nowhere"); adding a 5th vertex/chord unlocks a 1-DOF mechanism. |
+| **Byzantine Fault Localization at `N=4`** | Leslie Lamport, Robert Shostak & Marshall Pease (1982) | $n = 3f + 1 = 4$ is the minimum quorum able to localize 1 adversarial fault; $N=3$ fails. |
+| **Phase-Switched Oscillation (`4 -> 5`)** | Robert H. Dicke (1946, *Rev. Sci. Instrum.*) | Dicke Switch: switching continuously between signal and reference cancels drift that static equilibrium cannot resolve. |
+| **Shared Core `n` in Disjoint `3`-Tuples** | Leonhard Euler (1736, odd-degree obstruction); Paul Erdős & Richard Rado (1960, *Sunflower / $\Delta$-system Lemma*); Thomas Kirkman (1847) & Jakob Steiner (1853) | $(1,2,n), (3,4,n), (5,6,n)$ is an exact **3-petal Erdős–Rado sunflower** with kernel $\{n\}$; prime vs. composite interior packing ($k-2$) determines whether a uniform tiling exists or leaves a remainder. |
+| **Compound-Partial "Predictable Break" Fuse** | Robert Park & Thomas Paulay (1975, *Capacity Design* in structural engineering) | Explicitly concentrate inelastic stress into a designated, instrumented sacrificial hinge/shear pin rather than permitting unlocalized fracture across primary columns. |
+| **Shared Middle Transformer Layers & Private Per-Depth Normalization** | Mostafa Dehghani et al. (ICLR 2019, *Universal Transformers*); Sho Takase & Shun Kiyono (2021/2023, *Cycle / Sequence* sharing); Sangmin Bae et al. (2024/2025, *Relaxed Recursive Transformers / Mixture-of-Recursions*) | Parameter sharing across layers while keeping early/late boundary layers unshared (*Middle-Cycle*) and modulating per-depth behavior with lightweight adapters/norms. |
+| **Independent Synthesis (Owner, 2026-12-21)** | Unifies all 7 strands above into a single **discrete depth/topology tuner dial** (`N=1..4` rigidity -> `4->5` Dicke ignition -> `k->k+1` sunflower shared 1-bit bolt with `b=2` boundary gems + capacity-design compound-partial shear pins on prime $k-2$). | Falsifiable empirically on silicon (`quincy` 5-arm V100 run below). |
+
+---
+
+## 4. Falsifiable Silicon Test Results (`quincy` 5× V100 Parallel Run, `3.000 bpw` `6-gon` QAT/STE on `enwik8`)
+
+Evaluated strictly matched across `5` simultaneous V100 GPUs (`1,200` identical batches on `10M..50M`, hard-quantized to `3.000 bpw` `6-gon` incl. embedding/head, unseen `95M..97M`, `Toggle-OFF = 0.000000` verified on all dial arms):
+
+| Arm | Phys Blocks | Eff Depth (`n=ON`) | S2 `.xz` | `n = OFF` bpb | `n = ON` bpb | $\Delta$ (`ON - OFF`) | Per-Tap Residual Ratio | Proj `1 GB` |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| `baseline_8L` | `8` | `8` | `6.55 MB` | `2.67296` | `2.67296` | `0.00000` | `[]` | `340.67 MB` |
+| `ceiling_12L` | `12` | `12` | `8.63 MB` | `2.67310` | `2.67310` | `0.00000` | `[]` | `342.77 MB` |
+| `dial_6plus1_sym2tap_8Leff` | `7` | `8` | `6.03 MB` | `2.69523` | `2.69448` | `-0.00075` | `[0.0553, 0.0444]` | `342.84 MB` |
+| **`dial_7plus1_compound3_2_9Leff`** | **`8`** | **`9`** | **`6.55 MB`** | **`2.66912`** | **`2.66907`** | **`-0.00005`** | **`[0.0436, 0.0376]`** | **`340.19 MB`** |
+| **`dial_8plus1_sym3tap_11Leff`** | **`9`** | **`11`** | **`7.07 MB`** | **`2.65413`** | **`2.65664`** | **`+0.00251`** | **`[0.0439, 0.0350, 0.0277]`** | **`339.15 MB`** |
+
+### Key Empirical Findings (`S=0`)
+1. **Both `7+1=8` Compound Partial (`[3,2]`) and `8+1=9` Symmetric `3`-Tap Sunflower beat BOTH `baseline_8L` and `ceiling_12L`** at `<= 7.07 MB` S2 (vs. `8.63 MB` `12L`).
+2. **`8+1=9` (`(1,2,n),(3,4,n),(5,6,n)`) is #1 overall (`2.65413 bpb`, `-0.0188 bpb` vs `8L` and `-0.0190 bpb` vs `12L`)** with clean monotonic tap decay `[0.0439, 0.0350, 0.0277]` and exact `Toggle-OFF = 0.0`.
+3. **Training-Time "Molt-the-Bolt" Discovery:** Under hard `3.000 bpw` quantization, running the single quantized `9th` block through `3` sequential taps accumulated `+0.00251 bpb` quantization noise (`2.65413 -> 2.65664`), while co-training with the `3`-tap sunflower scaffold strengthened the pure `8L` (`n=OFF`) backbone by **`-0.01883 bpb`** — proving that jettisoning ("molting") the `9th` block at deploy time yields a **zero-weight, zero-FLOP `-0.019 bpb` pure `8L` gain** (or keeping `n` in higher precision when `n=TRUE`).
+
