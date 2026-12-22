@@ -1,0 +1,7 @@
+# Chair 03: Eugene Meyer (September 16, 1930 – May 10, 1933)
+
+- **Regime & Crisis:** The Great Contraction—waves of bank runs, 25% unemployment, ~30% money-supply collapse, and Britain's 1931 departure from gold.
+- **Distilled Revealed Behavior:** Adhered to Real-Bills liquidationism and gold-standard defense (even hiking discount rates in October 1931 after Britain left gold), treating falling nominal credit demand as evidence that monetary conditions were already "easy."
+- **Where Meyer Was Right:** Understood that institutional creditworthiness and sovereign reserve backing matter in panic regimes (later championed the Reconstruction Finance Corporation).
+- **Where the Regime Broke:** By letting deflation drive real interest rates to `+8%..+10%`, the regime turned **`no preference` (cash hoarding)** into an absorbing black hole (`M-T5`: `no_preference_hoard` dominates `local_use_utility`), wiping out solvent local banks and communities (Friedman & Schwartz 1963).
+- **Adversarial Dialogue With Our 4-Instrument Thesis:** Meyer is the permanent falsifier against dogmatic hard-money austerity: crushing inflation or excess leverage by letting the nominal clearing system collapse destroys $U_{\text{loc}}$ even faster than inflation. **Surviving Kernel:** `No preference` must be **unpenalized ($r_{\text{real}} \approx r^* > 0$)**, never turned into a deflationary black hole ($r_{\text{real}} \gg U_{\text{loc}}$).

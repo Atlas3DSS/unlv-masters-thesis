@@ -1,0 +1,7 @@
+# Chair 01: Daniel R. Crissinger (May 1, 1923 – September 15, 1927)
+
+- **Regime & Crisis:** Post-WWI normalization, Real-Bills doctrine, 1924 & 1927 discount-rate cuts to support European gold-standard return (especially Britain's 1925 return at prewar parity) alongside surging U.S. stock-margin credit.
+- **Distilled Revealed Behavior:** Treated commercial-bill elasticity and international gold-flow coordination as primary while leaving equity-margin and call-money leverage in $\ker(\Pi_{\text{Fed}})$.
+- **Where Crissinger Was Right:** International monetary coordination matters because exchange-rate breakdown destroys cross-border trade (the thin global scaffold $P_{\text{mkt}}$).
+- **Where the Regime Broke:** The 1927 rate cut injected excess reserves into New York call-money markets, detaching financial $P_{\text{mkt}}$ valuations from underlying agricultural and industrial $U_{\text{loc}}$—an early Cantillon distortion.
+- **Adversarial Dialogue With Our 4-Instrument Thesis:** Crissinger would argue that restricting credit to fight New York equity speculation would have broken European gold parity and U.S. farm exports. **Surviving Kernel:** That exact dilemma is **Tinbergen's Rule (`M-T1`)** in 1927 dress—you cannot use one discount rate simultaneously for international parity and equity-margin restraint; you need orthogonal **collateral/margin haircuts** (later enacted as Regulation T in 1934).

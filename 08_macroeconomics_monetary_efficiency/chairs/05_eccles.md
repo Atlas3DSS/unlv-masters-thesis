@@ -1,0 +1,7 @@
+# Chair 05: Marriner S. Eccles (November 15, 1934 – January 31, 1948)
+
+- **Regime & Crisis:** Architect of the **Banking Act of 1935** (creating the modern FOMC), the premature 1936–1937 reserve-requirement hike (triggering the 1937–1938 recession), and the WWII Treasury yield-curve peg (1942–1948).
+- **Distilled Revealed Behavior:** Recognized countercyclical demand management before Keynes's *General Theory* was published, centralized FOMC governance, and later fought fiercely (post-1945) to escape the wartime Treasury bond peg.
+- **Where Eccles Was Right:** Saw clearly that aggregate credit contraction destroys local employment and that excess reserves are not automatically inflationary when local velocity is depressed—yet also proved (by fighting Truman to end the wartime peg) that permanent Treasury debt monetization turns the Fed into an "engine of inflation."
+- **Where the Regime Broke:** The 1936–1937 reserve-requirement hike misread precautionary bank liquidity (`no preference` buffers after 1933) as idle excess reserves, while the WWII peg locked the Fed into financing fiscal outlays directly.
+- **Adversarial Dialogue With Our 4-Instrument Thesis:** Eccles's own post-1945 warning is our strongest historical falsifier against putting a Citizen Dividend on the Fed's balance sheet (`M-T3`): once the Fed prints to fund fiscal promises, it loses control of the price level. **Surviving Kernel:** Central-bank independence and explicit fiscal separation are mandatory invariants.

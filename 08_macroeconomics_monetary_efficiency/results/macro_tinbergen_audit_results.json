@@ -1,0 +1,151 @@
+{
+  "schema": "pvft_macro_tinbergen_audit/v1",
+  "certifies_zero_unknowns": false,
+  "tests": {
+    "M_T1": {
+      "test_id": "M-T1_tinbergen_1952_rank_deficit_proof",
+      "target_vector_y": [
+        -1.5,
+        0.5,
+        -2.0,
+        1.0
+      ],
+      "fed_1_instrument_rate_only": {
+        "rank": 1,
+        "targets": 4,
+        "tinbergen_satisfied": false,
+        "best_u_rate_delta": 1.4254,
+        "irreducible_l2_residual": 2.2846,
+        "residual_by_target": [
+          0.3597,
+          -1.3552,
+          1.5011,
+          -1.0
+        ],
+        "rate_hike_needed_to_clear_gpu_waste_alone_pp": 5.714,
+        "resulting_employment_collateral_shock_pp": -3.429
+      },
+      "fed_2_instrument_rate_plus_qe": {
+        "rank": 2,
+        "targets": 4,
+        "tinbergen_satisfied": false,
+        "irreducible_l2_residual": 1.449,
+        "residual_by_target": [
+          0.6634,
+          -0.7986,
+          -0.1474,
+          -1.0
+        ]
+      },
+      "surviving_4_instrument_2_institution_architecture": {
+        "rank": 4,
+        "targets": 4,
+        "jacobian_det": 0.087413,
+        "tinbergen_satisfied": true,
+        "solution_u": [
+          -0.1134,
+          14.9327,
+          -11.8368,
+          5.1429
+        ],
+        "l2_residual": 0.0
+      },
+      "falsifies_single_institution_quad_mandate_at_fed": true,
+      "pass": true
+    },
+    "M_T2": {
+      "test_id": "M-T2_audited_s1_silicon_depreciation_and_compute_ratio",
+      "coreweave_s1_2024_audit_sensitivity": {
+        "reported_rev_b": 1.92,
+        "reported_net_loss_b": 0.8634,
+        "reported_capex_b": 8.66,
+        "reported_debt_b": 8.0,
+        "reported_gpu_useful_life_yr": 6.0,
+        "microsoft_customer_concentration_pct": 62.0,
+        "annual_dep_at_6yr_b": 1.443,
+        "annual_dep_at_3yr_b": 2.887,
+        "annual_dep_at_2p5yr_b": 3.464,
+        "unrecognized_annual_dep_gap_3yr_vs_6yr_b": 1.443,
+        "unrecognized_annual_dep_gap_2p5yr_vs_6yr_b": 2.021,
+        "yr3_book_vs_20pct_salvage_overstatement_x": 2.5,
+        "prudential_collateral_haircut_implied_pct": 60.0
+      },
+      "anthropic_s1_2026_compute_intensity": {
+        "rev_9m_2026_b": 33.2,
+        "rev_q3_2026_b": 17.0,
+        "compute_spend_q3_2026_b": 9.86,
+        "compute_share_of_q3_rev_pct": 58.0,
+        "non_cancelable_compute_commitments_b": 898.0,
+        "q3_compute_savings_at_15pct_layer0_offload_b": 1.479,
+        "q3_compute_savings_at_35pct_layer0_offload_b": 3.451,
+        "annualized_compute_savings_at_25pct_offload_b": 9.86
+      },
+      "pass": true
+    },
+    "M_T3": {
+      "test_id": "M-T3_monetized_fed_dividend_vs_real_sovereign_fund",
+      "horizon_years": 40,
+      "arm_a_fed_monetized_dividend": {
+        "annualized_excess_inflation_pct": 4.88,
+        "cumulative_price_level_multiplier": 6.72,
+        "yr40_real_value_of_1_dollar": 0.149,
+        "falsified_as_monetary_mandate": true
+      },
+      "arm_b_statutory_sovereign_permanent_fund": {
+        "annualized_monetary_inflation_added_pct": 0.0,
+        "yr10_real_dividend_pct_of_gdp": 0.499,
+        "yr40_real_dividend_pct_of_gdp": 1.692,
+        "yr40_corpus_pct_of_gdp": 46.65,
+        "preserves_central_bank_independence": true
+      },
+      "pass": true
+    },
+    "M_T4": {
+      "test_id": "M-T4_century_fed_chair_coverage_1923_2026",
+      "total_chairs_in_century": 15,
+      "first_chair": "Daniel R. Crissinger",
+      "latest_chair": "Kevin Warsh",
+      "missing_chair_dossier_files": [],
+      "pass": true
+    },
+    "M_T5": {
+      "test_id": "M-T5_monetary_diphthong_pmkt_vs_uloc_and_no_preference",
+      "regimes": {
+        "deflation_trap_1932_meyer": {
+          "real_policy_rate_pct": 9.0,
+          "no_preference_real_return_pct": 9.0,
+          "local_utility_real_return_pct": 3.5,
+          "speculative_pmkt_return_pct": 0.0,
+          "no_preference_penalized": false,
+          "dominant_capital_flow": "no_preference_hoard"
+        },
+        "stagflation_1974_burns": {
+          "real_policy_rate_pct": -4.0,
+          "no_preference_real_return_pct": -4.0,
+          "local_utility_real_return_pct": 3.5,
+          "speculative_pmkt_return_pct": 11.0,
+          "no_preference_penalized": true,
+          "dominant_capital_flow": "speculative_pmkt"
+        },
+        "zirp_tina_2010_2021_qe": {
+          "real_policy_rate_pct": -1.8,
+          "no_preference_real_return_pct": -1.8,
+          "local_utility_real_return_pct": 3.5,
+          "speculative_pmkt_return_pct": 14.2,
+          "no_preference_penalized": true,
+          "dominant_capital_flow": "speculative_pmkt"
+        },
+        "balanced_rstar_prudential": {
+          "real_policy_rate_pct": 2.0,
+          "no_preference_real_return_pct": 2.0,
+          "local_utility_real_return_pct": 3.5,
+          "speculative_pmkt_return_pct": -2.5,
+          "no_preference_penalized": false,
+          "dominant_capital_flow": "local_use_utility"
+        }
+      },
+      "pass": true
+    }
+  },
+  "all_tests_pass": true
+}

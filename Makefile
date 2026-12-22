@@ -22,7 +22,7 @@ TEX_SOURCES := \
 	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex \
 	07_mathematics_quotient_manifold_bridges/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex
 
-.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex pdfs clean
+.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro pdfs clean
 
 help:
 	@printf "Targets:\n"
@@ -34,7 +34,7 @@ help:
 	@printf "  make pdfs              Compile the 7 LaTeX portfolios into $(BUILD_DIR)/\n"
 	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
 
-verify: verify-checksums verify-manifest verify-csv verify-tex
+verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro
 	@printf "ALL OFFLINE VERIFICATION CHECKS PASSED\n"
 
 verify-checksums:
@@ -49,6 +49,10 @@ verify-csv:
 
 verify-tex:
 	@$(PYTHON) -B -c 'import sys; srcs = sys.argv[1:]; [None if (open(p, encoding="utf-8").read().count("\\begin{document}") == 1 and open(p, encoding="utf-8").read().count("\\end{document}") == 1) else (_ for _ in ()).throw(AssertionError(p)) for p in srcs]; print(f"OK: {len(srcs)} LaTeX source files checked")' $(TEX_SOURCES)
+
+verify-macro:
+	@$(PYTHON) -B 08_macroeconomics_monetary_efficiency/experiments/run_macro_tinbergen_gpu_audit.py >/dev/null
+	@printf "OK: Track 08 macro Tinbergen/S-1/SWF/15-chair/Monetary-Diphthong audit passed (M-T1..M-T5)\n"
 
 pdfs:
 	@command -v $(TEX) >/dev/null 2>&1 || { printf "ERROR: %s not found. Install TeX Live >= 2023 (texlive-xetex, texlive-latex-recommended, texlive-latex-extra, texlive-science, texlive-publishers) or pass TEX=pdflatex.\n" "$(TEX)" >&2; exit 1; }

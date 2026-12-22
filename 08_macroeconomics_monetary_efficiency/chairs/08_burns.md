@@ -1,0 +1,7 @@
+# Chair 08: Arthur F. Burns (February 1, 1970 – January 31, 1978)
+
+- **Regime & Crisis:** Collapse of Bretton Woods (1971), Nixon wage-price controls, 1973 oil shock, Great Stagflation, and Congressional passage of the **Federal Reserve Reform Act of 1977 (Pub. L. 95-188, Section 2A)** in direct response to monetary instability.
+- **Distilled Revealed Behavior:** Accommodated White House pre-election pressure in 1971–1972 while attributing rising inflation to non-monetary "cost-push" factors (unions, oil, food) outside monetary control—repeatedly carving real items out of "core" price indices.
+- **Where Burns Was Right:** Later acknowledged in his famous 1979 Per Jacobsson lecture (*The Anguish of Central Banking*) that entrenched political and social expectations make disinflation agonizing once credibility is lost.
+- **Where the Regime Broke:** Negative real rates (`-4%` in 1974, `M-T5`) punished `no preference` savers, destroyed long-horizon productive capital formation (`U_loc`), and showed the fatal cost of politicized central banking.
+- **Adversarial Dialogue With Our 4-Instrument Thesis:** Burns is the decisive empirical falsifier against giving an unelected Fed subjective mandates to judge "good vs wasteful" capitalism or distribute citizen checks: political pressure turns subjective mandates into election-cycle capture within one term. **Surviving Kernel:** Objective, narrow statutory rules (and Section 2A's explicit link to real productive potential) beat political discretion.

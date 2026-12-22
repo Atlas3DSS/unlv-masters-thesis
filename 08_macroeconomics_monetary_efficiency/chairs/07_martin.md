@@ -1,0 +1,7 @@
+# Chair 07: William McChesney Martin Jr. (April 2, 1951 – January 31, 1970)
+
+- **Regime & Crisis:** Nearly two decades spanning post-Accord reconstruction, Bretton Woods gold-dollar management, the "lean against the wind" doctrine ("take away the punch bowl just as the party gets going"), and late-1960s Vietnam / Great Society fiscal expansion.
+- **Distilled Revealed Behavior:** Treated preemptive tightening during booms as essential to protect long-run real purchasing power (`no preference` stability) and prevent speculative `P_mkt` booms from detaching from `U_loc`.
+- **Where Martin Was Right:** Delivered the longest stretch of low-inflation industrial growth in post-1951 U.S. history by refusing to treat booming equity/credit markets as a reason to keep real rates negative.
+- **Where the Regime Broke:** In 1965–1969, Lyndon Johnson's massive simultaneous fiscal deficits overwhelmed monetary restraint alone, seeding the 1970s inflation wave—demonstrating that even a disciplined central bank cannot neutralize unbounded fiscal stimulus single-handedly.
+- **Adversarial Dialogue With Our 4-Instrument Thesis:** Martin would endorse our real-rate discipline ($r \approx r^*$) and prudential punch-bowl posture against leveraged GPU credit loops, while warning that **fiscal discipline in Congress** is indispensable (`M-T1`). **Surviving Kernel:** Preemptive tightening beats post-crash bailouts, and monetary policy cannot substitute for fiscal honesty.
