@@ -33,6 +33,19 @@ Pure experience-near narrative (too close) drowns in anecdote and moralizing wit
 
 ---
 
+## 2B. Visual Proof Making the Link Concrete: Parrot-Cheek Checkerboard (`W10-21E v1`) ↔ Minab School Strike (`Row 11`)
+
+Humans understand spatial failure visually far faster than through tables of scalar numbers. Below is the exact `W10-21E v1` visual-QA plate captured on `2026-12-22` (`kodim23` parrot cheek, `wan_alpha_v2_vae_rgb`). **Every automated high-frequency scalar metric passed (`hf_lap_energy_ratio: 0.8849 -> 0.9986`; `Visual Diphthong JSD: -34.1%`)**—yet a single human glance caught an unmistakable checkerboard dot pattern on the cheek and rejected the artifact before release:
+
+![Live Visual-QA Falsification: W10-21E v1 Parrot-Cheek Checkerboard Caught by Human Inspection](../06_falsification_and_prior_updates/media/w10_21e_v1_parrot_cheek_visual_qa_catch.png)
+
+**The direct structural link to Row 11 (Feb. 28, 2026 Minab school strike):**
+- On a `512×512` photo, trusting automated scalar metrics over human ground-truth visual inspection produces a harmless, fixable checkerboard artifact.
+- On a machine-speed `~1,000`-target/24-hour targeting pipeline operating over stale geospatial records (a girls' elementary school separated years earlier from an adjacent older military compound), **the exact same refusal to ground automated scores in verified local human inspection turns an algorithmic defect into over 150 dead children—even when builders claim benevolent intent**.
+- This is why **Local Particularity & Human Perceptual Verification MUST stay primary over thin global priors (`Local Prior > Global Sparse Prior`)**—while keeping a **thin (`ee-nah`) global sparse floor** so cross-community legibility and treaty boundaries do not collapse into war.
+
+---
+
 ## 3. Synthesis: Keeping Human Valence and Math Locked Together
 
 Across all eleven rows, separating the two columns breaks truth:
