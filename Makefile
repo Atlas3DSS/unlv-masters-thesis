@@ -22,7 +22,7 @@ TEX_SOURCES := \
 	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex \
 	07_mathematics_quotient_manifold_bridges/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex
 
-.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments pdfs clean
+.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments verify-earth pdfs clean
 
 help:
 	@printf "Targets:\n"
@@ -34,7 +34,7 @@ help:
 	@printf "  make pdfs              Compile the 7 LaTeX portfolios into $(BUILD_DIR)/\n"
 	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
 
-verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments
+verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments verify-earth
 	@printf "ALL OFFLINE VERIFICATION CHECKS PASSED\n"
 
 verify-checksums:
@@ -77,6 +77,10 @@ verify-species-prior:
 verify-instruments:
 	@$(PYTHON) -B 01_anthropology_linguistics/sheaf_acoustic_instrument_atlas/experiments/verify_instrument_atlas_sheaf.py >/dev/null
 	@printf "OK: Track 01B 6-Category x 30-Instrument PhD Acoustic Atlas Sheaf passed (all 6 families + CARE/AIATSIS/ICIP)\n"
+
+verify-earth:
+	@$(PYTHON) -B 01_anthropology_linguistics/sheaf_music_of_earth_bioacoustic_atlas/experiments/verify_music_of_earth_sheaf.py >/dev/null
+	@printf "OK: Track 01 Music & Light of Earth Bioacoustic/Biophotonic Sheaf passed (MOE-T1..T5, 8 real WAVs)\n"
 
 pdfs:
 	@command -v $(TEX) >/dev/null 2>&1 || { printf "ERROR: %s not found. Install TeX Live >= 2023 (texlive-xetex, texlive-latex-recommended, texlive-latex-extra, texlive-science, texlive-publishers) or pass TEX=pdflatex.\n" "$(TEX)" >&2; exit 1; }
