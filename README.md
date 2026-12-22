@@ -15,7 +15,7 @@
 
 ### Executive Summary (What This Thesis Is)
 
-The global sparse prior misses a tremendous amount of local subspace variance on the manifold. Writing as an anthropologist — and a flutist who thinks in lines and dots rather than pixels, who previously framed artwork by optically blending four fixed mottled mat boards at viewing distance — this thesis asks how anthropologists can use **Plato's Keys logic** to preserve local variance and prevent the collapse to the mean everywhere, as AI is doing to basic human expressive behavior in the same way social media flattened in-person social group behavior norms.
+The global sparse prior misses a tremendous amount of local subspace variance on the manifold. Writing as an anthropologist, and a flutist who thinks in lines and dots rather than pixels, who previously framed artwork by optically blending four fixed mottled mat boards at viewing distance, this thesis asks how anthropologists can use **SOTA ML tools** to preserve local variance and prevent the collapse to the mean everywhere, as AI is doing to basic human expressive behavior in the same way social media flattened in-person social group behavior norms.
 
 This work proposes **Geertzian Topological Studies**: a framework blending machine learning and anthropology in a way that **generalizes without assuming a universal**.
 
