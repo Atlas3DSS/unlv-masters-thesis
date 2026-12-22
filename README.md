@@ -12,6 +12,20 @@
 
 ## Plain-English Overview
 
+### Executive Summary (What This Thesis Is)
+
+Even with every Plato's Key trick, the global sparse prior still misses a tremendous amount of local subspace variance on the manifold. Writing as an anthropologist — and a flutist who thinks in lines and dots rather than pixels, who previously framed artwork by optically blending four fixed mottled mat boards at viewing distance — this thesis asks how anthropologists can use **Plato's Keys logic** to preserve local variance and prevent the collapse to the mean everywhere, as AI is doing to basic human expressive behavior in the same way social media flattened in-person social group behavior norms.
+
+This work proposes **Geertzian Topological Studies**: a framework blending machine learning and anthropology in a way that **generalizes without assuming a universal**.
+
+It uses the quantitative falsification tests of ML while keeping the **local human prior primary** rather than the sparse global one.
+
+It explicitly articulates in a falsifiable way **why** a thin (`ee-nah`) **global sparse prior** is still necessary as the shared scaffold for real human cross-cultural communication and exchange.
+
+> **Ethnographic Note (`2026-12-22`, Author Positionality — `author != auditor`, zero empirical audit weight):** Calling this *"Geertzian Topological Studies"* deliberately sits on a live disciplinary seam that invites pushback from both sides — cultural anthropologists who associate topology with universalist flattening, and ML researchers who treat local particularity as noise. Approaching acoustic and pixel manifolds from an outsider craft vantage (anthropology, flute notation of discrete lines and dots, and physical four-mat picture framing at viewing distance) exposed why the global sparse prior remains structurally incomplete even after Plato's Keys, and why formal mathematics belongs back in anthropology to protect local priors as primary without severing cross-cultural exchange.
+
+### Closed Structural and Economic Loop
+
 Across anthropology, linguistics, the arts, embodied kinesthetics, machine learning, international relations, political science, microeconomics, and mathematics, dense global smoothers fail at local boundaries. This living thesis repository tests one closed structural and economic loop: **an open, zero-enclosure `0-4` bit deterministic base paired with community-custodied local flat maps**, audited under a blind self-falsification protocol (**FERM**) so neither a human researcher nor an AI collaborator grades their own work. Because automated monoliths collapse tail variance (`Model Collapse`) and cannot afford to discover genuine embodied cultural, artistic, and linguistic variance, compensating human creators, practitioners, and stewards to generate and preserve that variance supplies the irreproducible `4-8` bit entropy pump that keeps both technical systems and human agency out of a passive behavioral sink (Calhoun's *Universe 25* / post-ZIRP homogenization).
 
 - **Who:** William Tatum, prospective interdisciplinary Master's candidate (archived under `Atlas3DSS`). Independent disciplinary faculty and external researchers are invited to audit primary drafts, inspect killed hypotheses, and expose theoretical or methodological blind spots.

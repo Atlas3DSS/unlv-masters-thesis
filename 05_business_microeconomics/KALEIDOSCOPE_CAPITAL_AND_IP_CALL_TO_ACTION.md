@@ -38,7 +38,8 @@ Applying the quotient-manifold separation (`0-4` bit deterministic rules vs `4-8
 - **External Reality Constraint (The Market):** Customer demand, unit cashflow, and competitive feedback act as the external falsification boundary binding the partnership.
 - **Complementary Partner Counterweight Pairs (`Pair A`, `Pair B`, `Pair C`):** Independent stakeholder pairs balance opposing operational, product, and ecosystem incentives rather than collapsing decisions into a single unchecked apex.
 - **Grounded Non-Hardware Operations Role:** Dedicated real-world execution and customer-facing delivery kept cleanly separated from upstream capital-intensive manufacturing.
-- **External Hardware Supply-Chain Boundary:** Commodity hardware fabrication remains outsourced to specialized global manufacturing supply chains rather than duplicated inside the operating consortium.
+- **External Hardware Supply-Chain Boundary:** Commodity hardware fabrication and upstream materials manufacturing remain outsourced to specialized external counterparties rather than duplicated inside the operating consortium.
+- **Contemporaneous Phase-0 Boundary Validation (`2026-12-21`, anonymized):** A non-transactional Phase-0 opening across the external hardware/materials boundary produced an explicit counterparty invitation to review a formal 2027 working-group proposal without upfront capital subsidy, pricing concessions, or unilateral leverage surrender. Consistent with the Track 05 boundary protocol, counterparty identity, transcript bytes, and tactical plan specifics remain strictly offline (`0400/0700`, zero git remotes) for UNLV committee NDA inspection only (`certifies_zero_unknowns: false`).
 - **Redaction Boundary:** All real partner identities, counterparties, and active commercial structures remain strictly redacted offline under [`COMMERCIAL_IP_REDACTION_BOUNDARY.md`](COMMERCIAL_IP_REDACTION_BOUNDARY.md) for committee inspection only.
 
 ---

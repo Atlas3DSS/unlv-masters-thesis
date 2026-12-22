@@ -2,10 +2,10 @@
 
 - **Date:** 2026-12-21
 - **Consensus Discourse Epistemology (`M97` — Contestable Anchor, Never Dictate):**
-  > *We only ever walk dogs over moderns.*
+  > *We stress-test contemporary systems directly.*
   > *We learn from the past.*
   > *We thank the present.*
-  > *And we break them upon the truths learned by our ancestors.*
+  > *And we break apparent compactness upon surviving foundational theorems.*
 - **Symmetric `S=0` Anti-Chronocentrism:** Neither recency nor antiquity grants authority; every claim (ancient or modern) begins at `S=0 default crap` until surviving empirical falsification. Fixed discrete truncations (`4`, `8`, dense `8L`) are useful partial truths rather than compact; unanchored compactness alone has zero point of reference—verifiable measurement requires an inscribed `$n$-gon` reference frame.
 - **Scope Flag:** `certifies_zero_unknowns: false`.
 
@@ -21,16 +21,16 @@ We align **all 6 modern strategies** on the Hutter Prize (`enwik9`, `10^9` bytes
 | **L2** | Board #2 | **`cmix-obias`** (David Freelan, Jul 19 2026) | **`108,521,870 B`** (`0.868 bpb`) | Fork of `cmix-lex`: `+76%` CPU optimization campaign funding an **online 256-cell byte-LSTM** + **`obias` fixed-gate (`g=0.15`) PPMd output-prior** + **`bitlstm32` ~23 KB offline FP16 terminal bit-correction head**. |
 | **L3** | Board #3 | **`cmix-lex`** (Ibrahim Marcouch & Kaido Orav, Jun 26 2026) | **`109,671,639 B`** (`0.877 bpb`) | Fork of `fx2-cmix` (Orav & Knoll 2024: `PHDA9+STARLIT+WRT` + `0.4M` online byte-LSTM + PPMd + ~2,000 PAQ mixers) + **`payload_lex` reversible PHDA9 metadata tail transform**. |
 | **T1** | Ours #1 | **`Stage 3D / 3D2`** (`pvft_exp11_stage3d/3d2`, Dec 20 2026) | **`145.14 MB`** (`1.161 bpb`) / **`148.82 MB`** (`1.191 bpb` full `100 MB` unseen); `0-S2`: `21.09 MB/100MB` | `9.2 MB` (`8L`, `3D`) or `18.2 MB` (`12L 45.8M`, `3D2`) `3.000 bpw` Weyl-A2 QAT (`BPE V=16384`, `seg=512, mem=1536, B=16`) + full-model online SGD (`lr=1e-4`) + C++ `exp11_direct_rc.cpp` match-model RC (`39.35%` hit rate -> `1.045 bpb` S1, blind SHA-256 exact, **zero PHDA9/STARLIT/WRT**). |
-| **T2** | Ours #2 | **`W10-8 / G9`** Converged 4-Dog (Dec 21 2026) | **`208.64 MB`** (`1.510 bpb` static+M43 on `enwik8` `95M..97M`, `19.89 MB` S2, `0.986×` FLOPs) | `52.5M` `8L` `3.000 bpw` 6-gon QAT (`d=640, L=256`, zero online backprop) + Zero-Sum Bidirectional Collar ISA (`0x1` skip + `0x3/0x4` loop-2 + `1,536 B` VL Cube-Map + `M43` 5-gram `ville_eprocess`, `Toggle-OFF = 0.0`). |
+| **T2** | Ours #2 | **`W10-8 / G9`** Converged 4-Stage (Dec 21 2026) | **`208.64 MB`** (`1.510 bpb` static+M43 on `enwik8` `95M..97M`, `19.89 MB` S2, `0.986×` FLOPs) | `52.5M` `8L` `3.000 bpw` 6-gon QAT (`d=640, L=256`, zero online backprop) + Zero-Sum Bidirectional Collar ISA (`0x1` skip + `0x3/0x4` loop-2 + `1,536 B` VL Cube-Map + `M43` 5-gram `ville_eprocess`, `Toggle-OFF = 0.0`). |
 | **T3** | Ours #3 | **`W10-9 v2`** Molt-the-Bolt + Zero-`S2` Monads (Dec 21 2026) | **`203.02 MB`** (`1.461 bpb` on `enwik8` `95M..97M`, `20.36 MB` S2) | `8+1=9 -> Molted 8L (n=OFF)` `52.5M` `3.000 bpw` 6-gon (`-0.00919 bpb` free molt gain) + Zero-`S2` Orthogonal Causal Monads (`Online rank-16 Fast-Weight TTT` `-0.0612` + `M43` 5-gram Ville `-0.0611` = `-0.09953 bpb` at `0 B` S2, beating `B=4` full backprop `1.54022` by `-0.0789 bpb`). |
 
 ---
 
-## 2. Aligned Shared Fail Space (`FZ-1` .. `FZ-7`) Mapped to the 4 Modern Dogs & Broken Upon Older Ancestor Truths
+## 2. Aligned Shared Fail Space (`FZ-1` .. `FZ-7`) Mapped Across the 4 Modern Execution Stages & Broken Upon Older Ancestor Truths
 
-We walk the 4 Dogs strictly over these **6 modern strategies**, align every shared bleeding zone, and derive the **pre-2009 older root words** that break each apparent compactness:
+We run a four-stage end-to-end stress sweep strictly over these **6 modern strategies**, align every shared bleeding zone, and derive the **pre-2009 older root words** that break each apparent compactness:
 
-| Fail Zone | Dog | Modern Failure Shared Across L1..L3 & T1..T3 | Derived Older Root Words (Pre-2009 Ancestors) | Exact Structural Break |
+| Fail Zone | Stage | Modern Failure Shared Across L1..L3 & T1..T3 | Derived Older Root Words (Pre-2009 Ancestors) | Exact Structural Break |
 |---|---|---|---|---|
 | **FZ-1** | `D1 Prefill` | **Horizon & Long-Range Copy Blindness:** `L1` resets hard at article boundaries + `1024 B` sliding window; `L2/L3` `PPMd` hits `10 GB` RAM / `mmap` pointer bugs; `T2/T3` used `L=256` tokens + single-order `5`-gram `M43` missing variable-length copies & local entity bursts. | **Cleary & Witten (1984) / Cleary, Teahan & Witten (1995 `PPM*`)**; **Willems, Shtarkov & Tjalkens (1995 `CTW`)**; **Bloom (1996 `LZP`)**; **Krichevsky & Trofimov (1981)** `(h+1/2)/(n+1)`; **Kuhn & De Mori (1990)** local cache language models; **Ziv & Lempel (1977)**. | Replace fixed 5-gram & fixed `0.85` guess with **unbounded/multi-order suffix matching (`n=2..12+`) calibrated by exact Krichevsky–Trofimov (1981)** + **Kuhn–De Mori (1990) decaying local article cache** (`0 B` S2). |
 | **FZ-2** | `D2 Init / S2` | **The `2×` Binary `S2` Weight-Rent Tax & Entropy Waste:** `L1` pays `3.81 bpw` (`5.9 MB` 2× flat INT4) with zero entropy coding; `L2` dared only `23 KB`; `T1/T2/T3` carried bloated `9–20 MB` `S2` for `17M–52M` dense weights. | **Rissanen (1978, 1984)** Minimum Description Length (`S = S1 + m*S2`); **Dawid (1984)** Prequential coding; **Conway & Sloane (1982, 1988)** $A_2$ hexagonal (`6-gon`) / $E_8$ lattice quantization; **Hinton & van Camp (1993)** weight-MDL; **Duda (2009)** `rANS`; **Erdős & Rado (1960)** Sunflower (`8+1=9 -> molt`). | Unified `1×` (`comp==decomp`) binary + `3M–6M` sweet-spot `3.000 bpw` $A_2$ `6-gon` Molted `8L` + **Duda `rANS`** weight coding cuts `S2` to `<1.5–2.5 MB` while keeping free molt depth (`Toggle-OFF = 0.0`). |
