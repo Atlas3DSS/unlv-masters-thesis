@@ -22,7 +22,7 @@ TEX_SOURCES := \
 	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex \
 	07_mathematics_quotient_manifold_bridges/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex
 
-.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio pdfs clean
+.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact pdfs clean
 
 help:
 	@printf "Targets:\n"
@@ -34,7 +34,7 @@ help:
 	@printf "  make pdfs              Compile the 7 LaTeX portfolios into $(BUILD_DIR)/\n"
 	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
 
-verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio
+verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact
 	@printf "ALL OFFLINE VERIFICATION CHECKS PASSED\n"
 
 verify-checksums:
@@ -61,6 +61,14 @@ verify-taste:
 verify-bio:
 	@$(PYTHON) -B 01_anthropology_linguistics/sheaf_bio_diphthong_local_chart/experiments/verify_bio_diphthongs.py >/dev/null
 	@printf "OK: Track 01 Biological Diphthong & Local-Chart Sheaf passed (ANT-T1..T6, WHALE-T1..T3)\n"
+
+verify-dicke:
+	@$(PYTHON) -B 07_mathematics_quotient_manifold_bridges/sheaf_dicke_folded_ipi_denoiser/experiments/verify_dicke_sheaf.py >/dev/null
+	@printf "OK: Track 07 Dicke Lock-In + Folded-IPI Minimal Sheaf passed (DFI-T1..T5)\n"
+
+verify-contact:
+	@$(PYTHON) -B 01_anthropology_linguistics/sheaf_contact_seams_vs_1bit_universal/experiments/verify_contact_sheaf.py >/dev/null
+	@printf "OK: Track 01 Contact Seams vs 1-Bit Universal & 3+5=8 Sign Union Sheaf passed (CS-T1..T6)\n"
 
 pdfs:
 	@command -v $(TEX) >/dev/null 2>&1 || { printf "ERROR: %s not found. Install TeX Live >= 2023 (texlive-xetex, texlive-latex-recommended, texlive-latex-extra, texlive-science, texlive-publishers) or pass TEX=pdflatex.\n" "$(TEX)" >&2; exit 1; }
