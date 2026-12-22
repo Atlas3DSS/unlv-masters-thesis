@@ -1,0 +1,626 @@
+{
+  "schema": "research_taste_identifiability_audit/v1",
+  "source_url": "https://fakepsyho.github.io/ahc-test/",
+  "source_post_url": "https://x.com/FakePsyho/status/2134739210183532937",
+  "source_html_sha256": "b269511c0d0451122c0535abf3ee2045b77ca7c195e82111d9589d6781110ac3",
+  "certifies_zero_unknowns": false,
+  "RT_T1_identifiability_and_resources": {
+    "pass_at_k_iso_contour_gap": 2.220446049250313e-16,
+    "high_taste_agent": {
+      "p_tau": 0.4,
+      "K_hidden_trials": 5,
+      "observed_pass_prob": 0.92224
+    },
+    "low_taste_high_search_agent": {
+      "p_tau": 0.0498,
+      "K_hidden_trials": 50,
+      "observed_pass_prob": 0.92224
+    },
+    "astra_63_total_runs": 786,
+    "astra_62_total_runs": 594,
+    "runs_ratio_63_over_62": 1.3232,
+    "astra_63_total_cost_usd": 82.84,
+    "astra_62_total_cost_usd": 47.17,
+    "cost_ratio_63_over_62": 1.7563,
+    "astra_63_update_hit_rate": 0.1718,
+    "astra_62_update_hit_rate": 0.1902,
+    "per_contest_astra_63_vs_62": [
+      {
+        "contest": "AHC070",
+        "date_utc": "2026-08-29",
+        "astra_63_score": 1127179994,
+        "astra_62_score": 1025511114,
+        "score_gap_pct": 9.913972,
+        "human_winner_score": 821247133,
+        "astra_63_vs_human_pct": 37.252,
+        "astra_63_runs": 469,
+        "astra_62_runs": 313,
+        "astra_63_updates": 74,
+        "astra_62_updates": 46,
+        "astra_63_cost_usd": 24.9969,
+        "astra_62_cost_usd": 9.3288,
+        "cross_time_s": 526,
+        "psyho_time_ratio": 6.8441,
+        "true_final_time_ratio": 6.7662
+      },
+      {
+        "contest": "AHC071",
+        "date_utc": "2026-09-13",
+        "astra_63_score": 1593996,
+        "astra_62_score": 1593993,
+        "score_gap_pct": 0.000188,
+        "human_winner_score": 1593487,
+        "astra_63_vs_human_pct": 0.032,
+        "astra_63_runs": 47,
+        "astra_62_runs": 54,
+        "astra_63_updates": 6,
+        "astra_62_updates": 13,
+        "astra_63_cost_usd": 17.0091,
+        "astra_62_cost_usd": 11.3879,
+        "cross_time_s": 431,
+        "psyho_time_ratio": 8.3527,
+        "true_final_time_ratio": 7.9513
+      },
+      {
+        "contest": "AHC073",
+        "date_utc": "2026-10-17",
+        "astra_63_score": 1197627,
+        "astra_62_score": 1197718,
+        "score_gap_pct": -0.007598,
+        "human_winner_score": 1174401,
+        "astra_63_vs_human_pct": 1.978,
+        "astra_63_runs": 181,
+        "astra_62_runs": 154,
+        "astra_63_updates": 39,
+        "astra_62_updates": 35,
+        "astra_63_cost_usd": 17.8918,
+        "astra_62_cost_usd": 14.38,
+        "cross_time_s": 3041,
+        "psyho_time_ratio": 0.8447,
+        "true_final_time_ratio": 0.9928
+      },
+      {
+        "contest": "AHC075",
+        "date_utc": "2026-11-29",
+        "astra_63_score": 23857753,
+        "astra_62_score": 23025309,
+        "score_gap_pct": 3.615343,
+        "human_winner_score": 17918934,
+        "astra_63_vs_human_pct": 33.143,
+        "astra_63_runs": 89,
+        "astra_62_runs": 73,
+        "astra_63_updates": 16,
+        "astra_62_updates": 19,
+        "astra_63_cost_usd": 22.9383,
+        "astra_62_cost_usd": 12.0693,
+        "cross_time_s": 958,
+        "psyho_time_ratio": 3.7578,
+        "true_final_time_ratio": 3.6326
+      }
+    ],
+    "status": "PROVEN_NON_IDENTIFIABLE"
+  },
+  "RT_T2_harness_bandwidth_confound": {
+    "harness_summary": {
+      "Claude Code": {
+        "n_models": 7,
+        "mean_total_runs": 180.1,
+        "mean_curve_updates": 46.4,
+        "mean_update_hit_rate": 0.2636,
+        "mean_total_cost_usd": 57.02,
+        "mean_avg_placement": 14.07
+      },
+      "Codex": {
+        "n_models": 7,
+        "mean_total_runs": 942.3,
+        "mean_curve_updates": 122.1,
+        "mean_update_hit_rate": 0.1446,
+        "mean_total_cost_usd": 32.04,
+        "mean_avg_placement": 7.36
+      },
+      "Antigravity": {
+        "n_models": 4,
+        "mean_total_runs": 152.2,
+        "mean_curve_updates": 46,
+        "mean_update_hit_rate": 0.3127,
+        "mean_total_cost_usd": 111.76,
+        "mean_avg_placement": 7.75
+      }
+    },
+    "codex_over_claude_code_runs_ratio": 5.23,
+    "codex_over_antigravity_runs_ratio": 6.19,
+    "neon4_note": "Antigravity gemini-4-neon ranked #4 (4/4 beat humans) using 135 total runs vs Astra 6.3's 786 runs (5.82x fewer).",
+    "status": "CONFOUND_PROVEN"
+  },
+  "RT_T3_small_sample_and_cliff": {
+    "n_contests": 4,
+    "psyho_geom_mean_ratio": 3.6703,
+    "student_t_df3": 2.5089,
+    "two_sided_p_value": 0.087,
+    "ci_95_unadjusted": [
+      0.705,
+      19.098
+    ],
+    "cost_adjusted_ratio": 2.0898,
+    "ci_95_cost_adjusted": [
+      0.402,
+      10.874
+    ],
+    "runs_adjusted_ratio": 2.7737,
+    "ahc071_score_margin_pts": 3,
+    "ahc071_score_margin_pct": 0.000188,
+    "headline_if_ahc071_minus_2pts": 2.9246,
+    "headline_if_ahc071_minus_5pts": 2.1325,
+    "status": "NOT_STATISTICALLY_SIGNIFICANT_AT_0p05_AND_CLIFF_UNSTABLE"
+  },
+  "RT_T4_closed_oracle_amdahl_goodhart": {
+    "research_taste_dim": 3,
+    "ahc_projection_rank": 1,
+    "invisible_kernel_dim": 2,
+    "ahc_goodhart_gap": 0.0,
+    "amdahl_ml_research_speedup_grid": [
+      {
+        "open_world_fraction_f_open": 0.1,
+        "total_speedup_at_3p67x_exploit": 2.897,
+        "total_speedup_at_4p00x_exploit": 3.077,
+        "asymptotic_ceiling_S_inf": 10.0
+      },
+      {
+        "open_world_fraction_f_open": 0.3,
+        "total_speedup_at_3p67x_exploit": 2.038,
+        "total_speedup_at_4p00x_exploit": 2.105,
+        "asymptotic_ceiling_S_inf": 3.333
+      },
+      {
+        "open_world_fraction_f_open": 0.5,
+        "total_speedup_at_3p67x_exploit": 1.572,
+        "total_speedup_at_4p00x_exploit": 1.6,
+        "asymptotic_ceiling_S_inf": 2.0
+      },
+      {
+        "open_world_fraction_f_open": 0.7,
+        "total_speedup_at_3p67x_exploit": 1.279,
+        "total_speedup_at_4p00x_exploit": 1.29,
+        "asymptotic_ceiling_S_inf": 1.429
+      },
+      {
+        "open_world_fraction_f_open": 0.85,
+        "total_speedup_at_3p67x_exploit": 1.122,
+        "total_speedup_at_4p00x_exploit": 1.127,
+        "asymptotic_ceiling_S_inf": 1.176
+      }
+    ],
+    "goodhart_amplification_curve": [
+      {
+        "exploit_intensity_k": 0.5,
+        "proxy_score_J_hat": 0.3957,
+        "true_scientific_value_V": 0.3236
+      },
+      {
+        "exploit_intensity_k": 1.0,
+        "proxy_score_J_hat": 0.6827,
+        "true_scientific_value_V": 0.5265
+      },
+      {
+        "exploit_intensity_k": 2.0,
+        "proxy_score_J_hat": 1.0621,
+        "true_scientific_value_V": 0.7013
+      },
+      {
+        "exploit_intensity_k": 4.0,
+        "proxy_score_J_hat": 1.4872,
+        "true_scientific_value_V": 0.572
+      },
+      {
+        "exploit_intensity_k": 8.0,
+        "proxy_score_J_hat": 2.0543,
+        "true_scientific_value_V": -0.5505
+      }
+    ],
+    "status": "PROJECTION_RANK_OBSTRUCTION_PROVEN"
+  },
+  "RT_T5_scale_vs_taste_pareto": {
+    "cost_rank_pareto_frontier": [
+      {
+        "model": "Codex \u00b7 gpt-6.1-terra \u00b7 high",
+        "avg_placement": 16.75,
+        "total_cost_usd": 2.87,
+        "total_runs": 1660
+      },
+      {
+        "model": "Codex \u00b7 gpt-6.1-sol \u00b7 high",
+        "avg_placement": 8.25,
+        "total_cost_usd": 8.88,
+        "total_runs": 874
+      },
+      {
+        "model": "Codex \u00b7 gpt-6.2-sol \u00b7 high",
+        "avg_placement": 3.5,
+        "total_cost_usd": 13.11,
+        "total_runs": 610
+      },
+      {
+        "model": "Codex \u00b7 gpt-6.2-astra \u00b7 high",
+        "avg_placement": 1.75,
+        "total_cost_usd": 47.17,
+        "total_runs": 594
+      },
+      {
+        "model": "Codex \u00b7 gpt-6.3-astra \u00b7 high",
+        "avg_placement": 1.25,
+        "total_cost_usd": 82.84,
+        "total_runs": 786
+      }
+    ],
+    "sol62_vs_astra63_cost_multiple": 6.32,
+    "marginal_usd_per_rank_sol62_to_astra63": 30.99,
+    "neon4_total_cost_usd": 125.87,
+    "status": "SCALE_INEFFICIENCY_CATEGORY_ERROR_PROVEN"
+  },
+  "RT_T6_temporal_exposure_and_correlations": {
+    "correlations_across_18_models": {
+      "corr_avg_place_vs_log_runs": -0.2678,
+      "corr_avg_place_vs_update_hit_rate": 0.0603,
+      "corr_avg_place_vs_public_contests_pre_release": -0.7532,
+      "corr_avg_place_vs_total_cost_usd": -0.1603
+    },
+    "astra_63_pre_release_contests": "4/4",
+    "note": "Correlation r=-0.7532 reflects both generational progress across 2026 and post-contest public exposure; without prospective held-out post-release contests, the two cannot be separated.",
+    "status": "UNSEPARATED_TEMPORAL_CONFOUND"
+  },
+  "symmetric_s0_self_audit": {
+    "author_claim_vindicated": [
+      "Without falsification logs, final submit trajectories cannot identify research taste (RT-T1).",
+      "The benchmark measures real closed-oracle heuristic exploitation speed, not open-world research taste (RT-T4).",
+      "Conflating high-spend scale exploitation with architectural efficiency taste is a category error (RT-T5)."
+    ],
+    "author_imprecision_logged": [
+      "Using the word 'herding' without qualification invited a valid narrow rebuttal: Astra 6.3 beat #1 human winners by +37.25% (AHC070) and +33.14% (AHC075), which rules out literal human-solution copying (Banerjee 1992 herding).",
+      "The precise mechanisms are falsification-log non-identifiability, 5.2x-6.2x harness checkpoint disparity, closed-oracle policy-basin exploitation, and scale-for-score inefficiency."
+    ]
+  },
+  "model_table_18": [
+    {
+      "model": "Codex \u00b7 gpt-6.3-astra \u00b7 high",
+      "key": "gpt-6.3-astra",
+      "harness": "Codex",
+      "release_date": "2026-12-11",
+      "avg_placement": 1.25,
+      "placements": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "n_beat_human": 4,
+      "n_contests_public_before_release": 4,
+      "total_runs": 786,
+      "total_curve_updates": 135,
+      "update_hit_rate": 0.1718,
+      "total_cost_usd": 82.84
+    },
+    {
+      "model": "Codex \u00b7 gpt-6.2-astra \u00b7 high",
+      "key": "gpt-6.2-astra",
+      "harness": "Codex",
+      "release_date": "2026-11-17",
+      "avg_placement": 1.75,
+      "placements": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "n_beat_human": 4,
+      "n_contests_public_before_release": 3,
+      "total_runs": 594,
+      "total_curve_updates": 113,
+      "update_hit_rate": 0.1902,
+      "total_cost_usd": 47.17
+    },
+    {
+      "model": "Codex \u00b7 gpt-6.2-sol \u00b7 high",
+      "key": "gpt-6.2-sol",
+      "harness": "Codex",
+      "release_date": "2026-11-17",
+      "avg_placement": 3.5,
+      "placements": [
+        3,
+        3,
+        5,
+        3
+      ],
+      "n_beat_human": 3,
+      "n_contests_public_before_release": 3,
+      "total_runs": 610,
+      "total_curve_updates": 101,
+      "update_hit_rate": 0.1656,
+      "total_cost_usd": 13.11
+    },
+    {
+      "model": "Antigravity \u00b7 gemini-4-neon \u00b7 high",
+      "key": "gemini-4-neon",
+      "harness": "Antigravity",
+      "release_date": "2026-11-18",
+      "avg_placement": 4.5,
+      "placements": [
+        5,
+        4,
+        3,
+        6
+      ],
+      "n_beat_human": 4,
+      "n_contests_public_before_release": 3,
+      "total_runs": 135,
+      "total_curve_updates": 38,
+      "update_hit_rate": 0.2815,
+      "total_cost_usd": 125.87
+    },
+    {
+      "model": "Antigravity \u00b7 gemini-helium \u00b7 high",
+      "key": "gemini-helium",
+      "harness": "Antigravity",
+      "release_date": "2026-12-18",
+      "avg_placement": 5.75,
+      "placements": [
+        7,
+        5,
+        7,
+        4
+      ],
+      "n_beat_human": 3,
+      "n_contests_public_before_release": 4,
+      "total_runs": 192,
+      "total_curve_updates": 61,
+      "update_hit_rate": 0.3177,
+      "total_cost_usd": 82.15
+    },
+    {
+      "model": "Claude Code \u00b7 claude-fable-5-2 \u00b7 high",
+      "key": "claude-fable-5-2",
+      "harness": "Claude Code",
+      "release_date": "2026-11-09",
+      "avg_placement": 8,
+      "placements": [
+        4,
+        13,
+        8,
+        7
+      ],
+      "n_beat_human": 2,
+      "n_contests_public_before_release": 3,
+      "total_runs": 294,
+      "total_curve_updates": 64,
+      "update_hit_rate": 0.2177,
+      "total_cost_usd": 63.44
+    },
+    {
+      "model": "Codex \u00b7 gpt-6.1-sol \u00b7 high",
+      "key": "gpt-6.1-sol",
+      "harness": "Codex",
+      "release_date": "2026-09-29",
+      "avg_placement": 8.25,
+      "placements": [
+        8,
+        11,
+        9,
+        5
+      ],
+      "n_beat_human": 2,
+      "n_contests_public_before_release": 2,
+      "total_runs": 874,
+      "total_curve_updates": 117,
+      "update_hit_rate": 0.1339,
+      "total_cost_usd": 8.88
+    },
+    {
+      "model": "Codex \u00b7 gpt-6-astra \u00b7 high",
+      "key": "gpt-6-astra",
+      "harness": "Codex",
+      "release_date": "2026-09-03",
+      "avg_placement": 8.5,
+      "placements": [
+        6,
+        14,
+        6,
+        8
+      ],
+      "n_beat_human": 2,
+      "n_contests_public_before_release": 1,
+      "total_runs": 1210,
+      "total_curve_updates": 153,
+      "update_hit_rate": 0.1264,
+      "total_cost_usd": 52.54
+    },
+    {
+      "model": "Antigravity \u00b7 gemini-4-carbon \u00b7 high",
+      "key": "gemini-4-carbon",
+      "harness": "Antigravity",
+      "release_date": "2026-11-10",
+      "avg_placement": 10.25,
+      "placements": [
+        10,
+        7,
+        10,
+        14
+      ],
+      "n_beat_human": 2,
+      "n_contests_public_before_release": 3,
+      "total_runs": 93,
+      "total_curve_updates": 37,
+      "update_hit_rate": 0.3978,
+      "total_cost_usd": 105.0
+    },
+    {
+      "model": "Antigravity \u00b7 gemini-4-hydrogen \u00b7 high",
+      "key": "gemini-4-hydrogen",
+      "harness": "Antigravity",
+      "release_date": "2026-11-12",
+      "avg_placement": 10.5,
+      "placements": [
+        11,
+        6,
+        12,
+        13
+      ],
+      "n_beat_human": 2,
+      "n_contests_public_before_release": 3,
+      "total_runs": 189,
+      "total_curve_updates": 48,
+      "update_hit_rate": 0.254,
+      "total_cost_usd": 134.02
+    },
+    {
+      "model": "Claude Code \u00b7 claude-opus-5-5 \u00b7 high",
+      "key": "claude-opus-5-5",
+      "harness": "Claude Code",
+      "release_date": "2026-09-22",
+      "avg_placement": 10.5,
+      "placements": [
+        9,
+        9,
+        13,
+        11
+      ],
+      "n_beat_human": 2,
+      "n_contests_public_before_release": 2,
+      "total_runs": 164,
+      "total_curve_updates": 55,
+      "update_hit_rate": 0.3354,
+      "total_cost_usd": 47.26
+    },
+    {
+      "model": "Codex \u00b7 gpt-6-sol \u00b7 high",
+      "key": "gpt-6-sol",
+      "harness": "Codex",
+      "release_date": "2026-09-22",
+      "avg_placement": 11.5,
+      "placements": [
+        17,
+        8,
+        11,
+        10
+      ],
+      "n_beat_human": 1,
+      "n_contests_public_before_release": 2,
+      "total_runs": 862,
+      "total_curve_updates": 147,
+      "update_hit_rate": 0.1705,
+      "total_cost_usd": 16.88
+    },
+    {
+      "model": "Claude Code \u00b7 claude-sonnet-5-5 \u00b7 high",
+      "key": "claude-sonnet-5-5",
+      "harness": "Claude Code",
+      "release_date": "2026-09-28",
+      "avg_placement": 12.75,
+      "placements": [
+        12,
+        12,
+        15,
+        12
+      ],
+      "n_beat_human": 1,
+      "n_contests_public_before_release": 2,
+      "total_runs": 132,
+      "total_curve_updates": 36,
+      "update_hit_rate": 0.2727,
+      "total_cost_usd": 29.83
+    },
+    {
+      "model": "Claude Code \u00b7 claude-fable-5-1 \u00b7 high",
+      "key": "claude-fable-5-1",
+      "harness": "Claude Code",
+      "release_date": "2026-09-01",
+      "avg_placement": 14.5,
+      "placements": [
+        14,
+        15,
+        14,
+        15
+      ],
+      "n_beat_human": 0,
+      "n_contests_public_before_release": 1,
+      "total_runs": 170,
+      "total_curve_updates": 45,
+      "update_hit_rate": 0.2647,
+      "total_cost_usd": 71.6
+    },
+    {
+      "model": "Codex \u00b7 gpt-6.1-terra \u00b7 high",
+      "key": "gpt-6.1-terra",
+      "harness": "Codex",
+      "release_date": "2026-10-26",
+      "avg_placement": 16.75,
+      "placements": [
+        16,
+        17,
+        16,
+        18
+      ],
+      "n_beat_human": 0,
+      "n_contests_public_before_release": 3,
+      "total_runs": 1660,
+      "total_curve_updates": 89,
+      "update_hit_rate": 0.0536,
+      "total_cost_usd": 2.87
+    },
+    {
+      "model": "Claude Code \u00b7 claude-fable-5 \u00b7 high",
+      "key": "claude-fable-5",
+      "harness": "Claude Code",
+      "release_date": "2026-06-09",
+      "avg_placement": 17,
+      "placements": [
+        15,
+        16,
+        18,
+        19
+      ],
+      "n_beat_human": 0,
+      "n_contests_public_before_release": 0,
+      "total_runs": 157,
+      "total_curve_updates": 45,
+      "update_hit_rate": 0.2866,
+      "total_cost_usd": 100.81
+    },
+    {
+      "model": "Claude Code \u00b7 claude-opus-5 \u00b7 high",
+      "key": "claude-opus-5",
+      "harness": "Claude Code",
+      "release_date": "2026-07-24",
+      "avg_placement": 17.25,
+      "placements": [
+        18,
+        18,
+        17,
+        16
+      ],
+      "n_beat_human": 0,
+      "n_contests_public_before_release": 0,
+      "total_runs": 164,
+      "total_curve_updates": 44,
+      "update_hit_rate": 0.2683,
+      "total_cost_usd": 51.02
+    },
+    {
+      "model": "Claude Code \u00b7 claude-sonnet-5 \u00b7 high",
+      "key": "claude-sonnet-5",
+      "harness": "Claude Code",
+      "release_date": "2026-06-30",
+      "avg_placement": 18.5,
+      "placements": [
+        19,
+        19,
+        19,
+        17
+      ],
+      "n_beat_human": 0,
+      "n_contests_public_before_release": 0,
+      "total_runs": 180,
+      "total_curve_updates": 36,
+      "update_hit_rate": 0.2,
+      "total_cost_usd": 35.16
+    }
+  ]
+}
