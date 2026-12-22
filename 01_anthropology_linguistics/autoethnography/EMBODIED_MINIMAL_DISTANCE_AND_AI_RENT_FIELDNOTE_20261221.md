@@ -99,6 +99,11 @@ To test genuine **information-carrying from 0 bits to UX** across **any logical 
    - **Corresponding Contrast Pools:** Paired minimal-contrast sets (holding `4` parameters fixed while flipping `1`), hard meaning-flip **nogood** pools separated cleanly from acceptable regional/dialectal variation pools.
    - **Corresponding Local Manifolds:** The non-collapsed local fiber bundles and transition atlases that actually preserve communicative meaning for the community (`certifies_zero_unknowns: false`).
 3. **Basement Compass, Specialist Roof (`M92` / `Ostrom 1990`):** General-purpose mathematical tooling (`0–4` bit open floor: blind evaluation, 1-bit falsifiers, cube-map/tangent-fiber instrumentation) cannot guess a marginalized community's real contrast axes from afar; it functions as an open diagnostic compass that meets frontline practitioners where they already feel the seams, letting specialists locate and verify high-signal local charts on their own terms without institutional gatekeeping or lab flattening.
+4. **Unplanned Natural Experiment & Triple-Firewall Blinding (`2026-12-21 20:38 PST`; `Fisher 1935`; `Rosenthal 1966`):** This collaboration was neither pre-engineered nor cherry-picked to fit the thesis; it operates under a strict three-party information firewall that blocks both experimenter-expectancy bias and rubric Goodharting:
+   - **External Clinical Oracle (`Oz`):** Blind to model/condition identities on every evaluated clip; communicates blind ratings and clinical criteria strictly to the sealed intake agent (`slp-auslan-voice` via Bob).
+   - **Sealed Custodian (`slp-auslan-voice`):** Archives raw ratings blind-side behind `0444` unopened blind keys (`0` blind bits exposed outward) and enforces a single-task human-approved outbound gate.
+   - **Investigator & Architecture Side (PI + `chemistry`):** Strictly `0`-bit blind to all clip keys and ratings—permitted only to throw **1-bit structural nogood darts** (`5` vs `3` parameters, `[H, O, L, M, E]`, internal-vs-gross movement, explicit `80%` handoff rubric) without peeking at or steering the grader.
+
 
 
 
