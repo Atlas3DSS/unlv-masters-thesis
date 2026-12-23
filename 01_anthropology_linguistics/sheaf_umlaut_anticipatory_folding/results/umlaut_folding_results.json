@@ -1,0 +1,91 @@
+{
+  "schema": "unlv_track01a_umlaut_anticipatory_folding/v1",
+  "certifies_zero_unknowns": false,
+  "UM_T1_germanic_corpus": {
+    "n_total_paradigms": 24,
+    "n_foldable_back_or_diphthong": 18,
+    "n_saturated_front_opaque": 6,
+    "n_complete_zero_suffix_en": 6,
+    "en_zero_suffix_mean_len_delta_chars": -0.333,
+    "de_saturated_front_mean_suffix_chars_required": 1.167,
+    "saturated_naive_peel_homophonic_merger_rate": 1.0,
+    "pass": true
+  },
+  "UM_T2_fractionalized_so2_folding": {
+    "n_trials": 200,
+    "bits_folded_per_stem": 4,
+    "trailing_suffix_tokens_after_peel": 0,
+    "max_sflat_rmsnorm_bleed": 0.0,
+    "max_norm_drift": 0.0,
+    "toggle_off_max_diff": 0.0,
+    "exact_recovery_rate": 1.0,
+    "pass": true
+  },
+  "UM_T3_nested_cubemap_lens_compression": {
+    "total_cubemap_patches": 1536,
+    "foldable_patches_zero_pointer": 1152,
+    "saturated_patches_explicit_pointer": 384,
+    "baseline_pointer_bits": 3072,
+    "umlaut_folded_pointer_bits": 864,
+    "net_bits_saved": 2208,
+    "pointer_bit_savings_pct": 71.88,
+    "extra_duplicate_trunk_weights_bytes": 0,
+    "silent_lens_misswitches": 0,
+    "pass": true
+  },
+  "UM_T4_rtl_opcode_and_yosys": {
+    "python_512": {
+      "cases": 512,
+      "checksum": 502128,
+      "toggle_off_viol": 0,
+      "stem_bleed_viol": 0,
+      "merger_escape_viol": 0,
+      "peels": 96,
+      "sat_guards": 96,
+      "opacity_warns": 48
+    },
+    "verilog_512": {
+      "cases": 512,
+      "checksum": 502128,
+      "toggle_off_viol": 0,
+      "stem_bleed_viol": 0,
+      "merger_escape_viol": 0,
+      "peels": 96,
+      "sat_guards": 96,
+      "opacity_warns": 48
+    },
+    "exact_parity": true,
+    "yosys_synthesis": {
+      "ice40_sb_lut4": 8,
+      "flip_flops": 0,
+      "cmos2_gates": 18,
+      "hardware_multipliers": 0
+    },
+    "pass": true
+  },
+  "UM_T5_capacity_merger_wall": {
+    "fiber_capacity_bits_k": 4,
+    "attempted_bits_C": 6,
+    "naive_unrecoverable_collisions_of_64": 48,
+    "naive_collision_rate": 0.75,
+    "guarded_silent_mergers": 0,
+    "pass": true
+  },
+  "UM_T6_diachronic_opacity_wall": {
+    "n_zero_suffix_opaque_pairs": 6,
+    "surface_flat_rule_trigger_recovery": 0,
+    "surface_flat_recovery_rate": 0.0,
+    "vl_provenance_recovery": 6,
+    "vl_provenance_recovery_rate": 1.0,
+    "pass": true
+  },
+  "gates": {
+    "UM_T1": true,
+    "UM_T2": true,
+    "UM_T3": true,
+    "UM_T4": true,
+    "UM_T5": true,
+    "UM_T6": true,
+    "all_6_gates_pass": true
+  }
+}

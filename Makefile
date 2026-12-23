@@ -22,7 +22,7 @@ TEX_SOURCES := \
 	05_business_microeconomics/MICROECON_TRACK_PORTFOLIO.tex \
 	07_mathematics_quotient_manifold_bridges/MATH_QUOTIENT_MANIFOLD_BRIDGES_SUBTHESIS.tex
 
-.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments verify-earth pdfs clean
+.PHONY: help verify verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments verify-earth verify-umlaut pdfs clean
 
 help:
 	@printf "Targets:\n"
@@ -34,7 +34,7 @@ help:
 	@printf "  make pdfs              Compile the 7 LaTeX portfolios into $(BUILD_DIR)/\n"
 	@printf "  make clean             Remove temporary $(BUILD_DIR)/ output\n"
 
-verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments verify-earth
+verify: verify-checksums verify-manifest verify-csv verify-tex verify-macro verify-taste verify-bio verify-dicke verify-contact verify-species-prior verify-instruments verify-earth verify-umlaut
 	@printf "ALL OFFLINE VERIFICATION CHECKS PASSED\n"
 
 verify-checksums:
@@ -81,6 +81,10 @@ verify-instruments:
 verify-earth:
 	@$(PYTHON) -B 01_anthropology_linguistics/sheaf_music_of_earth_bioacoustic_atlas/experiments/verify_music_of_earth_sheaf.py >/dev/null
 	@printf "OK: Track 01 Music & Light of Earth Bioacoustic/Biophotonic Sheaf passed (MOE-T1..T5, 8 real WAVs)\n"
+
+verify-umlaut:
+	@$(PYTHON) -B 01_anthropology_linguistics/sheaf_umlaut_anticipatory_folding/experiments/verify_umlaut_folding_sheaf.py >/dev/null
+	@printf "OK: Track 01A Germanic i-Umlaut Anticipatory Folding & Zero-Mul RTL Sheaf passed (UM-T1..UM-T6, 512/512 Icarus+Yosys)\n"
 
 pdfs:
 	@command -v $(TEX) >/dev/null 2>&1 || { printf "ERROR: %s not found. Install TeX Live >= 2023 (texlive-xetex, texlive-latex-recommended, texlive-latex-extra, texlive-science, texlive-publishers) or pass TEX=pdflatex.\n" "$(TEX)" >&2; exit 1; }
