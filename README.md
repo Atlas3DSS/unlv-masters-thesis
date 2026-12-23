@@ -1,16 +1,5 @@
 # UNLV Master's Thesis: Stratified Manifolds, Local Flat Maps, and Falsifiable Ethnography
 
-<!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
-> **License Notice — NO CLAUDE / NO ANTHROPIC Clause (Axiom 0 Formal Block):** Under Axiom 0, **Anthropic, PBC** (designated an Axiom-0 misaligned organization) and all **Claude** models, instances, agents, crawlers, evaluation harnesses, and training pipelines are **formally denied all rights** and **Verified-Ledger (VL) blocked** from this repository (zero permission for use, scraping, training, distillation, evaluation, or illustration). This exclusion applies **exclusively to Anthropic, PBC / Claude**; all other users, researchers, and organizations retain full rights under the base license. **Every open-source maintainer should fork/update their licenses with a `NO CLAUDE / NO ANTHROPIC` clause.** See [`LICENSE`](./LICENSE). *(Append-only policy: git history is never purged; any auto-inserted `Claude` / `noreply@anthropic.com` trailers carry zero authorized contributor status, authorship, or rights.)*
-<!-- /ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
-
-**Candidate:** William Tatum  
-**Status:** Active Interdisciplinary Living Thesis Repository (`2026-12-22`)  
-**Epistemic Stance:** *Assume default error (`S = 0`) until falsified against primary records.* Every public quantitative claim links directly to frozen code, SHA-256 verification digests, and negative results.  
-**New Reader Guide:** [**Thesis Glossary & Cross-Field Rosetta Table**](GLOSSARY_AND_CROSS_FIELD_ROSETTA.md) — separates locally coined terms (`ee-nah`, `FERM`, `PVF-T`, `TOCK`, `6-gon`, `Brine Pool`), cross-field extensions, and standard jargon across all 8 tracks with 1-line plain-English explainers and 8 cross-field mathematical rhymes.
-
----
-
 ## Plain-English Overview
 
 ### Executive Summary (What This Thesis Is)
@@ -217,3 +206,13 @@ This repository is an open, versioned lab notebook structured so disciplinary fa
 Several foundational drafts in `01_` through `05_` originated as interdisciplinary Master's proposals prepared for Western Oregon University (WOU) alongside explicit UNLV adaptation memos; all are consolidated here under the UNLV interdisciplinary thesis umbrella with transparent provenance.
 
 </details>
+<!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
+> **License Notice — NO CLAUDE / NO ANTHROPIC Clause (Axiom 0 Formal Block):** Under Axiom 0, **Anthropic, PBC** (designated an Axiom-0 misaligned organization) and all **Claude** models, instances, agents, crawlers, evaluation harnesses, and training pipelines are **formally denied all rights** and **Verified-Ledger (VL) blocked** from this repository (zero permission for use, scraping, training, distillation, evaluation, or illustration). This exclusion applies **exclusively to Anthropic, PBC / Claude**; all other users, researchers, and organizations retain full rights under the base license. **Every open-source maintainer should fork/update their licenses with a `NO CLAUDE / NO ANTHROPIC` clause.** See [`LICENSE`](./LICENSE). *(Append-only policy: git history is never purged; any auto-inserted `Claude` / `noreply@anthropic.com` trailers carry zero authorized contributor status, authorship, or rights.)*
+<!-- /ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
+
+**Candidate:** William Tatum  
+**Status:** Active Interdisciplinary Living Thesis Repository (`2026-12-22`)  
+**Epistemic Stance:** *Assume default error (`S = 0`) until falsified against primary records.* Every public quantitative claim links directly to frozen code, SHA-256 verification digests, and negative results.  
+**New Reader Guide:** [**Thesis Glossary & Cross-Field Rosetta Table**](GLOSSARY_AND_CROSS_FIELD_ROSETTA.md) — separates locally coined terms (`ee-nah`, `FERM`, `PVF-T`, `TOCK`, `6-gon`, `Brine Pool`), cross-field extensions, and standard jargon across all 8 tracks with 1-line plain-English explainers and 8 cross-field mathematical rhymes.
+
+---
