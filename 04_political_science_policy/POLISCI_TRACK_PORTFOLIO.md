@@ -2,7 +2,7 @@
 
 Thesis-Track Master Portfolio
 
-Prospective candidate William Tatum — submitted for first consideration to Western Oregon University for interdisciplinary, multi-department supervision.
+Prospective candidate William Tatum — submitted for interdisciplinary, multi-department supervision.
 
 ### Candidate Posture & Committee Mandate
 
@@ -20,11 +20,10 @@ A national debt total cannot tell a council which borrower paid its bank while l
 
 3. **Did usual auditors more often pass plants that failed a backcheck?** Using paired Gujarat inspection records, compare the pass rates among backcheck violations in the usual and reform arms. Reject an excess of at least 5 percentage points only if both the upper 95% confidence limit and the worst-case upper bound for missing pairs fall below 5 points.
 
-## Why These 3 + Vetted Options If We Are Wrong
 
 ### Main thesis proposal · Does a lender’s claim on municipal revenue change what loan arrears reveal about electricity debt?
 
-The proposal gives Western Oregon University first consideration. Its primary institutional question is ranked second here. The oversight question ranks first because a municipality with complete payment records can establish a miss even if it has only one loan. The institutional comparison needs two distinct loans with documented payment terms. A councillor’s actual knowledge would require separate evidence from meeting papers.
+The oversight question ranks first because a municipality with complete payment records can establish a miss even if it has only one loan. The institutional comparison needs two distinct loans with documented payment terms. A councillor’s actual knowledge would require separate evidence from meeting papers.
 
 McCubbins and Schwartz (1984) ask who has reason to alert an elected principal. A lender with first access to municipal receipts may have little reason to complain. Rodden (2006) supplies a rival explanation for continued lending. A creditor might expect another government to cover losses. An expected rescue, a guarantor’s actual payment and an executed revenue intercept leave different records. Section 48 permits an intercept. Only the signed instrument can establish priority for a particular loan. [McCubbins and Schwartz (1984)](https://doi.org/10.2307/2110792) [Rodden (2006)](https://www.cambridge.org/core/books/hamiltons-paradox/165995D3EAB511F97EC2A65246F985FF) [Text of the Act](https://www.gov.za/sites/default/files/gcis_document/201409/a56-03.pdf)
 
