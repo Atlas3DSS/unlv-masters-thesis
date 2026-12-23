@@ -2,15 +2,15 @@
 
 **Title:** Well-Meaning Sprawl and Falsifiable Defamiliarization: Testing the Falsifiable Ethnographic Research Method (FERM) in Human–AI Qualitative Inquiry  
 **Candidate:** William Tatum  
-**Institution and Degree:** Western Oregon University (WOU), Master of Science in Education (M.S.Ed.), Interdisciplinary Professional Studies (ED 603 Master's Thesis, non-licensure)  
+**Institution and Degree:** University of Nevada, Las Vegas (UNLV), Department of Anthropology — Master of Arts (M.A.) in Anthropology (Thesis Sub-Plan 1; interdisciplinary methodological focus)  
 **Focus:** Cultural Anthropology, Qualitative Research Methodology, and Graduate Research Pedagogy  
-**Committee (Western Oregon University Graduate Programs 2020, 14):** WOU College of Education Chair, WOU Social Science / Anthropology Faculty Member (pending Graduate Faculty verification), and Accredited External Anthropology or Qualitative-Methods Specialist
+**Committee:** UNLV Anthropology Faculty Chair (Principal Investigator of Record, permanent ≥ 50% FTE eligible faculty per UNLV PI Eligibility Policy), UNLV Anthropology Faculty Members, and UNLV Graduate College Representative (external discipline or qualitative-methods specialist)
 
 ---
 
 ## List of Abbreviations
 
-AI (Artificial Intelligence); CC-BY (Creative Commons Attribution); CFR (Code of Federal Regulations); CITI (Collaborative Institutional Training Initiative); CSCW (Computer-Supported Cooperative Work); DOI (Digital Object Identifier); ED (WOU Education prefix); FERM (Falsifiable Ethnographic Research Method); HCI (Human–Computer Interaction); HHS (U.S. Department of Health and Human Services); IRB (Institutional Review Board); LLM (Large Language Model); M.S.Ed. (Master of Science in Education); OSF (Open Science Framework); QDA (Qualitative Data Analysis); QDR (Qualitative Data Repository); R1–R4 (Framing Convergence, Scope-Sprawl Velocity, Residual Defect Rate, Direct Attention Cost); RQ1–RQ3 (Research Questions 1–3); SHA-256 (Secure Hash Algorithm 256-bit); STS (Science and Technology Studies); WOU (Western Oregon University).
+ACE (UNLV Account Credentials); AI (Artificial Intelligence); CC-BY (Creative Commons Attribution); CFR (Code of Federal Regulations); CITI (Collaborative Institutional Training Initiative); CSCW (Computer-Supported Cooperative Work); DOI (Digital Object Identifier); FERM (Falsifiable Ethnographic Research Method); FTE (Full-Time Equivalent); HCI (Human–Computer Interaction); HHS (U.S. Department of Health and Human Services); IRB (Institutional Review Board); LLM (Large Language Model); M.A. (Master of Arts); NHSR (Not Human Subjects Research); ORI-HS (UNLV Office of Research Integrity – Human Subjects); OSF (Open Science Framework); PI (Principal Investigator); QDA (Qualitative Data Analysis); QDR (Qualitative Data Repository); R1–R4 (Framing Convergence, Scope-Sprawl Velocity, Residual Defect Rate, Direct Attention Cost); RQ1–RQ3 (Research Questions 1–3); SHA-256 (Secure Hash Algorithm 256-bit); STS (Science and Technology Studies); UNLV (University of Nevada, Las Vegas).
 
 ---
 
@@ -30,7 +30,7 @@ In solitary qualitative work, high-cadence human–AI collaboration creates a fa
 
 ### 1.2 Anthropology Scope and Exploratory Sprawl
 
-This thesis is an **anthropology and qualitative-methodology study** of the **Falsifiable Ethnographic Research Method (FERM)**. A solo pre-enrollment pilot produced an expansive cross-domain corpus alongside hash-chained fieldnotes. Those outputs are **not** out-of-field claims for Anthropology or Education faculty to grade; they serve strictly as **primary ethnographic evidence** of how well-meaning sprawl unfolds under self-authored anti-bias rules.
+This thesis is an **anthropology and qualitative-methodology study** of the **Falsifiable Ethnographic Research Method (FERM)**. A solo pre-enrollment pilot produced an expansive cross-domain corpus alongside hash-chained fieldnotes. Those outputs are **not** out-of-field claims for Anthropology or interdisciplinary committee faculty to grade; they serve strictly as **primary ethnographic evidence** of how well-meaning sprawl unfolds under self-authored anti-bias rules.
 
 ### 1.3 Research Questions
 
@@ -38,9 +38,9 @@ This thesis is an **anthropology and qualitative-methodology study** of the **Fa
 2. **RQ2:** Across twelve rested, Institutional Review Board (IRB)-governed Anthropology and qualitative-methods blocks, does FERM reduce framing convergence, sprawl, and residual defects relative to cold single-pass cross-model review, and at what direct human attention cost?
 3. **RQ3:** Where do non-clinical accounts from affirmatively consented outside observers diverge from contemporaneous fieldnotes on pacing, legibility, and momentum?
 
-### 1.4 WOU Institutional Fit and Limitations
+### 1.4 UNLV Institutional Fit and Limitations
 
-Because WOU offers no standalone Anthropology Master's degree, its active **M.S.Ed. in Interdisciplinary Professional Studies** (45 credits, non-licensure, ED 603 6-credit Thesis) provides the chartered graduate home. Directly serving M.S.Ed. outcomes, this thesis advances graduate research training, qualitative methods pedagogy, and deterministic source-auditing beyond biased stylometric AI detectors (Liang et al. 2023). Per the *WOU Graduate Thesis Manual* (Western Oregon University Graduate Programs 2020, 14), the 3-member committee pairs a WOU Education Chair, a WOU Social Science / Anthropology member (pending Graduate Faculty verification, with qualitative-methods fallback), and one accredited external Anthropologist or methods specialist. All scripts run on candidate hardware, imposing zero cryptographic escrow or clerk work on faculty.
+The **UNLV Department of Anthropology M.A. (Thesis Sub-Plan 1)** provides the primary disciplinary home for this sociocultural and methodological study, pairing cultural anthropology and qualitative methods pedagogy with deterministic source-auditing beyond biased stylometric AI detectors (Liang et al. 2023). Under UNLV Graduate College policy, the thesis committee pairs a UNLV Anthropology Faculty Chair (serving as Principal Investigator of Record, permanent ≥ 50% FTE eligible faculty) with UNLV Anthropology committee members and a UNLV Graduate College Representative from an external discipline (e.g., Sociology, Psychology, Philosophy, or Computer Science). All verification scripts run on candidate hardware, imposing zero cryptographic escrow or clerk work on faculty.
 
 Three limitations bound the study: (1) Arm 2 observes one investigator (N = 1) across twelve blocks, testing within-subject comparative efficiency; (2) when LLMs assist brainstorming, pre-search timestamps establish human blindness only, never independence from pre-training weights; and (3) pacing and cognitive-load notes are qualitative self-reports, not clinical assessments.
 
@@ -79,7 +79,7 @@ FERM applies four modular rules: (1) **Conditional Local Pre-Registration** lock
 
 ### 3.2 Study Arm 1: Blinded vs. Anchored Counter-Reading on Public Archives
 
-Arm 1 runs strictly **after** WOU IRB's written *Human Subjects Research Determination Worksheet* ruling in Term 1.
+Arm 1 runs strictly **after** UNLV Office of Research Integrity – Human Subjects (ORI-HS) issues a written Excluded/Not Human Subjects Research (NHSR) or Cayuse IRB determination in Semester 1 (no student self-determination of exemption).
 
 - **Corpus and Contamination Control (N = 10):** Curate ten peer-reviewed, open-access qualitative social science studies from the Qualitative Data Repository (QDR), OSF, Zenodo, or Harvard Dataverse with Creative Commons Attribution (CC-BY) or openly licensed de-identified transcripts. Preventing pre-training memorization from compromising Arm 1A, select studies published **after** both models' training cutoffs (or exclude recognized studies via pre-registered memorization probe). Freeze DOIs, SHA-256 digests, codebook, and kill rules beforehand.
 - **Paired Cross-Family Design:** Run **two distinct open-weights LLM families** (temperature 0; max 10 candidates/study/arm): **Arm 1A (Blinded)** sees transcripts only (metadata and claims stripped); **Arm 1B (Anchored)** sees identical transcripts plus abstract and claims.
@@ -88,7 +88,7 @@ Arm 1 runs strictly **after** WOU IRB's written *Human Subjects Research Determi
 
 ### 3.3 Study Arm 2: IRB-Governed Prospective Study and Pilot Analysis
 
-- **Track 2A (Solo Pilot — Conditional on IRB Ruling):** Pre-enrollment sprawl logs (zero interviewees) stay untouched until WOU IRB rules under 45 CFR 46.102(e) (Not Human Subjects Research if self-only with zero identifiable third parties) or Expedited review (HHS 2018). Automated pre-screening pairs with mandatory **manual deductive-disclosure auditing** (Tolich 2010, 1599, 1606). **Fallback:** If disallowed, proceed on Arm 1 and Track 2B alone.
+- **Track 2A (Solo Pilot — Conditional on IRB Ruling):** Pre-enrollment sprawl logs (zero interviewees) stay untouched until UNLV ORI-HS / Cayuse IRB rules under 45 CFR 46.102(e) (Excluded/NHSR if outside the federal human-subjects definition with zero identifiable third parties), Exempt Category 4 (45 CFR 46.104(d)(4)), or Expedited review (HHS 2018). Automated pre-screening pairs with mandatory **manual deductive-disclosure auditing** (Tolich 2010, 1599, 1606). **Fallback:** If disallowed, proceed on Arm 1 and Track 2B alone.
 - **Track 2B (Prospective Rested Study):** Post-IRB approval, run twelve rested 90-minute synthesis blocks (zero overnight sessions, offline breaks) strictly on **Anthropology and qualitative-methods primary literature** across twelve distinct reading sets **randomly assigned beforehand** to Blocks 1–12. Managing carryover, Track 2B uses a **baseline-first A–B sequence** (Blocks 1–6: Baseline cold cross-model review; Blocks 7–12: Full FERM), reporting Blocks 1–6 trend diagnostics and sequence effects transparently. Both phases are graded post-hoc by the **identical deterministic verifier** for primary kill metric R3, while an **independent blind reader** (unaware of order or condition) audits a stratified 50% (6/12) condition-stripped subsample for R1, R2, and unsupported-claim ratings (reporting inter-rater agreement; no author self-blinding claimed):
   - **R1 (Framing Convergence):** Percentage of claim-bearing sentences inheriting unverified AI phrasing lacking a primary locator (pre-locked codebook, 50% blind-reader audited).
   - **R2 (Scope-Sprawl Velocity):** Separate sub-counts per 60 minutes of out-of-scope sub-topics and auxiliary drafts against pre-registered scope (50% blind-reader audited).
@@ -104,25 +104,24 @@ Arm 1 runs strictly **after** WOU IRB's written *Human Subjects Research Determi
 | Quote parity | Byte-exact substring and line-number script | Judge cultural idiom, irony, and substantive omission |
 | Citations and hygiene | Reference parity, DOI checks, terminology pre-screening | Assess literature depth and theoretical contribution |
 | Archival provenance | Public Git hashes and OSF timestamps | Spot-check 5–10 audit rows during proposal/defense |
-| Privacy and ethics | Automated pre-screening + manual Tolich audit | Standard WOU IRB determination and advisor review |
+| Privacy and ethics | Automated pre-screening + manual Tolich audit | Standard UNLV ORI-HS / Cayuse IRB determination and Faculty PI review |
 
 ---
 
-## 4. Ethics, Contribution, and Five-Term WOU Schedule
+## 4. Ethics, Contribution, and Four-Semester UNLV Schedule
 
-No Arm 1 archive scoring, Track 2A pilot analysis, or Track 2B/member-checking begins before written WOU IRB ruling via WOU Submittable (@mail.wou.edu), active **WOU CITI Group 1 (All WOU Researchers)** certification (≥ 80%) for candidate and Faculty Sponsor, and *Faculty Verification of Student Application* (Western Oregon University Graduate Programs 2020, 17–19; Western Oregon University Institutional Review Board 2026). LLMs are non-human sociotechnical instruments, not human subjects or co-authors.
+No Arm 1 archive scoring, Track 2A pilot analysis, or Track 2B/member-checking begins before written UNLV ORI-HS determination or approval via **UNLV Cayuse IRB** (submitted with an eligible permanent ≥ 50% FTE UNLV Faculty PI of Record certifying the protocol and the candidate listed as Student Investigator; zero student self-determination of exemption) and active **UNLV CITI Human Subjects (Social and Behavioral Research)** certification (3-year validity window) for both Faculty PI and Student Investigator (UNLV ORI-HS 2026). LLMs are non-human sociotechnical instruments, not human subjects or co-authors.
 
 This thesis contributes: (1) an ethnographic analysis of well-meaning sprawl; (2) a reproducible post-cutoff public-archive test of blinded LLM counter-reading (Arm 1); and (3) a controlled attention-cost evaluation of FERM against cold cross-model review (Arm 2). Negative outcomes bound where automated auditing fails.
 
-**Table 2. Five-Term WOU M.S.Ed. (45-Credit) Thesis Execution Schedule**
+**Table 2. Four-Semester UNLV M.A. Anthropology (Thesis Sub-Plan 1) Execution Schedule**
 
-| Term | Credits | WOU Milestones and Deliverables |
-|---|---|---|
-| **Term 1** | 1–9 | Complete core courses; file Program Plan; pass WOU CITI Group 1; with M.S.Ed. Program Advisor as IRB Faculty Sponsor, submit WOU IRB *Human Subjects Research Determination Worksheet* for Arm 1 before running models. |
-| **Term 2** | 10–18 | Confirm 3-member committee (Graduate Faculty approval) and file signed *Request to Conduct* (≤ 4-page attachment; Western Oregon University Graduate Programs 2015) before thesis analysis (Arm 2 awaits IRB approval); after Arm 1 IRB ruling, run Arm 1 and 20% double-coding. |
-| **Term 3** | 19–27 | Submit WOU IRB Protocol for Arm 2 (Track 2A ruling + Track 2B/RQ3 approval); finalize Arm 1 audit table and pre-register randomized Arm 2 reading sets. |
-| **Term 4** | 28–36 | Register ED 603 Thesis (3 cr); run IRB-approved Arm 2 blocks, 50% blind audit, and member-checking; draft Chapters 1–4; file Application for Graduation at Term 4 end (latest: Term 5 Week 2 Friday). |
-| **Term 5** | 37–45 | Register ED 603 Thesis (3 cr); submit Title Page by Week 6 (Spring); deliver manuscript (12-pt Times New Roman, ≤ 250-word plain abstract, Chicago Author-Date 17th ed.) ≥ 14 days pre-defense; defend by Week 10; submit signed forms, unbound ≥ 25% cotton bond (≥ 20 lb) library copy, and Exit Survey by Finals Week Wednesday (Western Oregon University Graduate Programs 2020, 8–9, 29–33). |
+| Semester | UNLV Milestones and Deliverables |
+|---|---|
+| **Semester 1** | Complete core Anthropology and methods coursework; complete UNLV CITI Human Subjects certification (3-year validity) and Cayuse orientation; confirm permanent ≥ 50% FTE UNLV Anthropology Faculty PI of Record and obtain written UNLV ORI-HS Excluded/NHSR or Cayuse IRB determination for Arm 1 before running models. |
+| **Semester 2** | Form UNLV M.A. Thesis Committee (Anthropology Chair/PI, UNLV Anthropology faculty members, and UNLV Graduate College Representative); pass formal **UNLV Anthropology Thesis Prospectus Defense**; after Arm 1 written ORI-HS determination, run Arm 1 and 20% independent double-coding; submit Cayuse IRB protocol for Arm 2 (Track 2A determination + Track 2B/RQ3 prospective review). |
+| **Semester 3** | Finalize Arm 1 audit table and pre-register randomized Arm 2 reading sets; upon written UNLV ORI-HS / Cayuse IRB approval, execute IRB-governed Arm 2 rested blocks, 50% blind audit, and consented non-clinical member-checking (RQ3). |
+| **Semester 4** | Draft full thesis manuscript per *UNLV Graduate College Thesis & Dissertation Formatting Guidelines*; deliver pre-defense manuscript to committee; complete formal M.A. thesis defense; submit signed approval forms and archival deposit via **UNLV OAsis** (`oasis.library.unlv.edu`) and Graduate College / ProQuest deposit workflow (UNLV Graduate College 2026). |
 
 ---
 
@@ -192,8 +191,6 @@ Suchman, Lucy A. 1987. *Plans and Situated Actions: The Problem of Human-Machine
 
 Tolich, Martin. 2010. "A Critique of Current Practice: Ten Foundational Guidelines for Autoethnographers." *Qualitative Health Research* 20 (12): 1599–1610. https://doi.org/10.1177/1049732310376076.
 
-Western Oregon University Graduate Programs. 2015. *Request to Conduct Graduate Thesis, Professional Project, or Action Research Project: Pre-Approval Form*. Monmouth: Western Oregon University. https://graduate.wou.edu/wp-content/uploads/2015/05/FPP_ThesisPreApproval.pdf.
+University of Nevada, Las Vegas (UNLV) Graduate College. 2026. *Thesis and Dissertation Formatting Guidelines and Institutional Repository (OAsis)*. Las Vegas: University of Nevada, Las Vegas. https://oasis.library.unlv.edu/.
 
-Western Oregon University Graduate Programs. 2020. *WOU Graduate Thesis Manual*. Monmouth: Western Oregon University. https://graduate.wou.edu/wp-content/uploads/2020/02/GradThesisManual.pdf.
-
-Western Oregon University Institutional Review Board. 2026. *IRB Submissions and Training Requirements*. Monmouth: Western Oregon University. https://wou.edu/irb/submissions/.
+University of Nevada, Las Vegas (UNLV) Office of Research Integrity – Human Subjects (ORI-HS). 2026. *Human Subjects Research Guidance, Cayuse IRB Submission, and Principal Investigator Eligibility*. Las Vegas: University of Nevada, Las Vegas. https://www.unlv.edu/research/ORI-HSR/getting-started; https://www.unlv.edu/research/ORI-HSR/submit.

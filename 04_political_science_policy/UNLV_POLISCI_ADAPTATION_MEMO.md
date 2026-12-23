@@ -1,8 +1,8 @@
-# Internal memorandum on a contingent UNLV application
+# UNLV Pathway & Research Oversight Memo — Political Science & Public Administration
 
-Western Oregon University has first consideration. Only an explicit WOU decline of the proposed pathway authorizes pursuing this contingency. A pending decision, a request for revisions or silence keeps it on hold. Until an explicit decline, keep this memorandum internal and make no inquiry, contact or submission to the University of Nevada, Las Vegas (UNLV).
+**Primary Institutional Target:** University of Nevada, Las Vegas (UNLV). This memorandum specifies degree alignment, empirical design commitments, and UNLV Cayuse IRB oversight for the Political Science & Public Administration thesis track.
 
-## Degree and supervision after a decline
+## Degree and supervision at UNLV
 
 Frame the application for the UNLV M.A. in Political Science, with comparative politics as the substantive field and political methodology as the supporting field. Confirm the thesis route and committee requirements for the intended cycle with the graduate coordinator. Seek a Political Science faculty principal investigator (PI) familiar with fiscal federalism or legislative oversight and a methods reader familiar with partial identification. A public finance reader could examine the distinction between collateral and an executed revenue intercept. [UNLV M.A. in Political Science](https://www.unlv.edu/degree/ma-political-science)
 
@@ -16,4 +16,4 @@ For the full census, report the fraction of municipalities with material electri
 
 ## Research review
 
-Once a UNLV faculty PI has agreed to supervise, complete the designated CITI training and work with the PI to seek a written determination through the UNLV Cayuse IRB process before collection or linkage. Include the public-source inventory, extraction fields, storage plan and restrictions on publication. Follow the reviewing office’s determination. Keep the employment inquiry addressed to WOU separate from any degree application. [UNLV human research guidance](https://www.unlv.edu/research/ORI-HSR/faq)
+Once a UNLV faculty PI has agreed to supervise, complete the designated CITI training and work with the PI to seek a written determination through the UNLV Cayuse IRB process before collection or linkage. Include the public-source inventory, extraction fields, storage plan and restrictions on publication. Follow the reviewing office’s determination. [UNLV human research guidance](https://www.unlv.edu/research/ORI-HSR/faq)

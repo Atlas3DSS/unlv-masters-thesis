@@ -18,7 +18,7 @@ Across anthropology, linguistics, the arts, embodied kinesthetics, machine learn
 
 - **Who:** William Tatum, prospective interdisciplinary Master's candidate (archived under `Atlas3DSS`). Independent disciplinary faculty and external researchers are invited to audit primary drafts, inspect killed hypotheses, and expose theoretical or methodological blind spots.
 - **What:** A versioned, documentation-and-provenance thesis archive organized into eight disciplinary tracks (`01_anthropology_linguistics/` through `08_macroeconomics_monetary_efficiency/`) plus cryptographic receipts (`provenance/`). It bundles formal Markdown and LaTeX portfolios, compiled FERM PDFs, IRB `Q1` to `Q3` audit packs, a `129 KB` BibTeX bibliography, comparative folklore data, family-redacted autoethnographic field notes, a public Prior-Update & Falsification Log, a prose-stripped minor mathematics sub-thesis, a 100-year Federal Reserve & behavioral-macroeconomics falsification track (`1923–2026`, all 15 Chairs), and SHA-256 digests pinning `27` public studies alongside `3` strictly sealed blind suites.
-- **Where:** Consolidated for interdisciplinary Master's review at the University of Nevada, Las Vegas (UNLV), integrating earlier Western Oregon University (WOU) proposal drafts with explicit UNLV adaptation memos. Contemporaneous autoethnographic field notes were recorded in Pahrump, Nevada.
+- **Where:** Consolidated for interdisciplinary Master's review at the University of Nevada, Las Vegas (UNLV). Contemporaneous autoethnographic field notes were recorded in Pahrump, Nevada.
 - **When:** Active living repository (autoethnographic entries span `2026-11-28` to `2026-12-19`; provenance manifest last updated `2026-12-20T01:55:00Z`).
 - **Why:** Single-template global models break on local boundaries: Eurocentric narrative typologies (`Propp-31`, `Campbell-17`) score `0%` on *Kishotenketsu* and *Qasida*, and English-calibrated MLP cleaving degrades non-English languages `4x` to `6x`. Selective publication also hides failed experiments and operator confounds. Publishing surviving measurements, falsified baselines, and tamper-evident hashes together keeps every empirical claim auditable.
 - **What-Not:**
@@ -62,7 +62,7 @@ This repository contains plain Markdown, LaTeX, BibTeX, PDF, CSV, PNG, JSON, and
 
 ### Data Provenance & Limitations
 
-- **Author-Generated Thesis Texts & Bibliographies (`01_` to `07_`):** Written by William Tatum. Foundational drafts in `01_` through `05_` originated as WOU interdisciplinary proposals and are accompanied by explicit UNLV adaptation memos. `01_anthropology_linguistics/references.bib` (`129 KB`) is compiled from primary bibliographic records.
+- **Author-Generated Thesis Texts & Bibliographies (`01_` to `07_`):** Written by William Tatum. Active disciplinary proposals and portfolios in `01_` through `05_` are structured for UNLV interdisciplinary Master's review alongside track-specific UNLV pathway and Cayuse IRB oversight memos. `01_anthropology_linguistics/references.bib` (`129 KB`) is compiled from primary bibliographic records.
 - **Folklore Empirical Artifacts (`01_anthropology_linguistics/`):**
   - `folklore_atlas_table.csv` contains `12` manually scored literary/folklore rows across `3` domains (`Fairies`, `Magic`, `Witchcraft`) measuring discrete ritual-ratchet (`M80`) vs continuous atmosphere (`M81`) regimes.
   - `FOLKLORE_NARRATIVE_ATOMICS_DIGEST.md` reports `Atlas-8` vs `Propp-31` and `Campbell-17` over `32` published global texts across `8` traditions (`p = 0.0002`, `att-f0900c06`). Limitation: `N = 32` is a targeted comparative falsification set exposing zero-coverage failure modes on non-Western structures, not an exhaustive global folklore census.
@@ -195,7 +195,7 @@ Every file in this repository is plain Markdown, LaTeX, BibTeX, PDF, CSV, PNG, J
 
 This repository is an open, versioned lab notebook structured so disciplinary faculty and external scholars can inspect primary proposals, verify where our own assumptions broke, identify theoretical or methodological blind spots we cannot see from inside our own loop, and check every quantitative claim against reproducible receipts.
 
-Several foundational drafts in `01_` through `05_` originated as interdisciplinary Master's proposals prepared for Western Oregon University (WOU) alongside explicit UNLV adaptation memos; all are consolidated here under the UNLV interdisciplinary thesis umbrella with transparent provenance.
+Active disciplinary proposals and portfolios across `01_` through `05_` are consolidated here for interdisciplinary Master's review at the University of Nevada, Las Vegas (UNLV), paired with track-specific UNLV pathway and Cayuse IRB oversight memos.
 
 </details>
 <!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->

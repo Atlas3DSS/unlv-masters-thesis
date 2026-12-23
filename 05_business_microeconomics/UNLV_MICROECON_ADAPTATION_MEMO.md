@@ -1,6 +1,6 @@
-# Contingent adaptation for UNLV graduate economics review
+# UNLV Pathway & Research Oversight Memo — Economics & Effective Capitalism
 
-Western Oregon University has the first opportunity to consider *Microeconomics: Effective Capitalism*. This adaptation would be used only following a WOU decline. It proposes no simultaneous application or transfer of participant records.
+**Primary Institutional Target:** University of Nevada, Las Vegas (UNLV). This memorandum specifies degree alignment, preserved empirical falsification commitments, and UNLV Cayuse IRB oversight for the *Microeconomics: Effective Capitalism* thesis track.
 
 ## M.A./M.S. Economics thesis request
 

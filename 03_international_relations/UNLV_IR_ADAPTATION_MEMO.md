@@ -1,10 +1,10 @@
-# Contingent adaptation for the University of Nevada, Las Vegas
+# UNLV Pathway & Research Oversight Memo — International Relations
 
-**Internal memorandum for the applicant.** Western Oregon University has first consideration. Activate the UNLV option only after WOU declines the proposed thesis pathway. A pending decision, a request for revisions or an unavailable assistantship leaves the option inactive.
+**Primary Institutional Target:** University of Nevada, Las Vegas (UNLV). This memorandum specifies degree alignment, preserved empirical falsification commitments, and UNLV Cayuse IRB oversight for the International Relations thesis track.
 
 ## Departmental fit and degree route
 
-If activated, approach the **M.A. in Political Science, International Relations concentration**. The program describes International Relations as a concentration and lists a post-bachelor’s professional paper track. Ask the graduate coordinator whether a supervised paper of the proposed scope is admissible, whether a thesis route is available for the entering cohort, and what examination and timetable apply. Seek a chair in international institutions, a methods reader familiar with spatial interference, and an environmental measurement reader if permitted. [UNLV degree requirements and tracks](https://www.unlv.edu/degree/ma-political-science)
+Approach the **M.A. in Political Science, International Relations concentration** at UNLV. The program describes International Relations as a concentration and lists a post-bachelor’s professional paper track. Confirm with the graduate coordinator whether a supervised paper of the proposed scope is admissible, whether a thesis route is available for the entering cohort, and what examination and timetable apply. Seek a chair in international institutions, a methods reader familiar with spatial interference, and an environmental measurement reader if permitted. [UNLV degree requirements and tracks](https://www.unlv.edu/degree/ma-political-science)
 
 ## Research commitments to carry forward
 

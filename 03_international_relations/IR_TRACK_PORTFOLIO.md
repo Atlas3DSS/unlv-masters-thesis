@@ -1,7 +1,7 @@
 # International Relations & Multilevel Governance (Fractal Government)
 
 Thesis-Track Master Portfolio · Prospective candidate William Tatum  
-Western Oregon University · First consideration for interdisciplinary, multi-department review.
+University of Nevada, Las Vegas (UNLV) · Interdisciplinary, multi-department thesis-track consideration.
 
 ## Candidate Posture & Committee Mandate
 
@@ -35,7 +35,7 @@ Before opening post-split measurements, require institutional overlap, credible 
 
 **Final Single Decisive Test Statement.** Reject if the upper bound on attenuation is below one point. A lower bound of at least one point supports the quantitative prediction. Attributing it to verification also requires dated evidence of a check and response before corrective action, and comparison with the three IR rivals above.
 
-*Provenance Note:* Consolidated from the original WOU/UNLV International Relations proposal (`WOU_IR_FRACTAL_GOV_PROPOSAL.md`) and five vetted empirical explainer dossiers (`03_1270_IR`, `08_1276_Conflict_Water`, `06_1274_Conflict_Ideology`, `07_1275_Conflict_Religion`, `10_1278_Conflict_Mining`); see also [UNLV_IR_ADAPTATION_MEMO.md](./UNLV_IR_ADAPTATION_MEMO.md) and [`Atlas3DSS/atlas-falsification-ledger`](https://github.com/Atlas3DSS/atlas-falsification-ledger).
+*Provenance Note:* Consolidated for UNLV interdisciplinary thesis review from the International Relations proposal and five vetted empirical explainer dossiers (`03_1270_IR`, `08_1276_Conflict_Water`, `06_1274_Conflict_Ideology`, `07_1275_Conflict_Religion`, `10_1278_Conflict_Mining`); see also [UNLV_IR_ADAPTATION_MEMO.md](./UNLV_IR_ADAPTATION_MEMO.md) and [`Atlas3DSS/atlas-falsification-ledger`](https://github.com/Atlas3DSS/atlas-falsification-ledger).
 
 ### International relations · Does a new municipal border shift pollution downstream?
 

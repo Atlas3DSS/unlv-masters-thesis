@@ -2,7 +2,7 @@
 
 Thesis-Track Master Portfolio
 
-Prospective candidate William Tatum — submitted for interdisciplinary, multi-department supervision.
+Prospective candidate William Tatum — submitted to the University of Nevada, Las Vegas (UNLV) for interdisciplinary, multi-department supervision.
 
 ### Candidate Posture & Committee Mandate
 
@@ -31,7 +31,7 @@ For question 2, mask payment outcomes when coding executed terms. Among borrower
 
 Rebuild the pairs for each admissible reading of the records, preserving shared totals and uncertain eligibility. Even a positive association permits selection by lender, loan purpose or reliability of receipts. If faculty prefer a narrower question, trace one dated payment warrant. Evidence that officials used money available to either creditor to pay an ordinary lender while an undisputed power bill was due would defeat the claim that binding priority explains every miss.
 
-*Provenance Note:* Consolidated from the original WOU/UNLV Political Science proposal (`WOU_POLISCI_EFFECTIVE_GOV_PROPOSAL.md`) and vetted empirical dossiers; see [POLISCI_TRACK_PORTFOLIO.tex](./POLISCI_TRACK_PORTFOLIO.tex) and [UNLV_POLISCI_ADAPTATION_MEMO.md](./UNLV_POLISCI_ADAPTATION_MEMO.md).
+*Provenance Note:* Consolidated for UNLV interdisciplinary thesis review from the Political Science proposal and vetted empirical dossiers; see [POLISCI_TRACK_PORTFOLIO.tex](./POLISCI_TRACK_PORTFOLIO.tex) and [UNLV_POLISCI_ADAPTATION_MEMO.md](./UNLV_POLISCI_ADAPTATION_MEMO.md).
 
 ### Final Single Decisive Test Statement
 
